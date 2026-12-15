@@ -362,17 +362,17 @@ const CAMPS = [
   { no:'00', name:'Base Camp', sub:'UX/UI Designer · 10 years', text:'기획부터 디자인, 퍼블리싱까지 10년 동안 웹과 앱을 만들었습니다. 조종사 프로필을 먼저 읽고, 위로 날아가며 캠프를 둘러보세요.',
     look:'slate', type:'rock', tent:0xEDEDE8, art:'base', log:PROFILE_LOG, go:[{label:'Pilot profile', log:true, enter:true},{label:'Main site', href:'index.html', line:true}] },
   { no:'01', name:'LG Apps', sub:'2026 · 기획, 디자인, 퍼블리싱', text:'앱스토어보다 기업 사이트처럼 보이던 LG Apps를 앱을 둘러보는 흐름 중심으로 다시 짰습니다.',
-    look:'rust', type:'gas', tent:0xD4FF2A, ring:true, img:'img/thumb-lg.jpg', ar:1644/1028, go:[{label:'Open case', href:'case-lgapps.html', enter:true}] },
+    look:'rust', type:'storm', r:6.4, tent:0xD4FF2A, ring:true, ringTilt:1.35, img:'img/thumb-lg.jpg', ar:1644/1028, go:[{label:'Open case', href:'case-lgapps.html', enter:true}] },
   { no:'02', name:'Seller Lounge', sub:'2025 · 화면 설계, UI 디자인', text:'webOS 앱 개발사가 쓰는 LG Seller Lounge의 메인부터 목록, 상세 화면까지 PC와 모바일로 설계했습니다.',
-    look:'teal', type:'ice', moons:1, tent:0xEDEDE8, img:'img/seller-main.jpg', ar:1800/1197, go:[{label:'Open case', href:'case-seller.html', enter:true}] },
+    look:'ocean', type:'ocean', r:5.2, moons:1, tent:0xEDEDE8, img:'img/seller-main.jpg', ar:1800/1197, go:[{label:'Open case', href:'case-seller.html', enter:true}] },
   { no:'03', name:'Dodam Harang', sub:'2023 · 기획, UX 설계, GUI', text:'반려생활 커뮤니티와 쇼핑을 한 앱에 담았습니다. 정보구조부터 판매자 센터까지 혼자 맡아 오픈했습니다.',
-    look:'sand', type:'rock', moons:2, tent:0xFF4A1C, img:'img/work-dodam.jpg', ar:2940/1260, go:[{label:'Open case', href:'case-dodam.html', enter:true}] },
+    look:'sand', type:'rock', r:4.6, moons:2, tent:0xFF4A1C, img:'img/work-dodam.jpg', ar:2940/1260, go:[{label:'Open case', href:'case-dodam.html', enter:true}] },
   { no:'04', name:'AI Lab', sub:'2023 — 현재 · 자동화, AI 툴', text:'다국어 검수, 업무 요청, QA처럼 손으로 하던 일을 AI와 Python 도구로 바꿨습니다.',
-    look:'lime', type:'ice', tent:0x8ee06a, art:'ai', log:AI_LOG, go:[{label:'Open log', log:true, enter:true}] },
+    look:'mint', type:'crystal', r:5, tent:0x8ee06a, art:'ai', log:AI_LOG, go:[{label:'Open log', log:true, enter:true}] },
   { no:'05', name:'Archive', sub:'이벤트, 캠페인, 앱, 패키지', text:'케이스로 다 풀지 못한 작업들입니다. 이벤트 페이지부터 캠페인 비주얼, 패키지까지 담았습니다.',
-    look:'rose', type:'gas', ring:true, moons:1, tent:0xEDEDE8, img:'img/work-thinq.jpg', ar:2940/1260, log:ARCHIVE_LOG, go:[{label:'Open archive', log:true, enter:true}] },
+    look:'gold', type:'gas', r:6, ring:true, ringCol:'#EDEDE8', ringW:.35, ringTilt:.9, moons:1, tent:0xEDEDE8, img:'img/work-thinq.jpg', ar:2940/1260, log:ARCHIVE_LOG, go:[{label:'Open archive', log:true, enter:true}] },
   { no:'06', name:'Last Camp', sub:'Contact', text:'여기까지 와 주셔서 고맙습니다. 메일이나 이력서로 편하게 연락 주세요.',
-    look:'dusk', type:'gas', tent:0xD4FF2A, ring:false, moons:1, art:'end',
+    look:'lava', type:'lava', r:5.4, tent:0xD4FF2A, ring:false, moons:1, art:'end',
     go:[{label:'Send an email', href:'mailto:a47956295@gmail.com?subject=Hiring%20inquiry', enter:true},{label:'Résumé ↓', href:'resume-kimsubin.pdf', download:'김수빈_이력서.pdf', line:true}] },
 ];
 const LAST = CAMPS.length - 1;
@@ -476,11 +476,21 @@ function resize(){
   rt.setSize(w, h); rtHi.setSize(W, H); post.material.uniforms.resHi.value.set(W, H); post.material.uniforms.res.value.set(w, h);
   camera.aspect = W / H;
   baseFov = W / H < .8 ? 66 : 50; camera.fov = baseFov;
-  // how wide a billboard may be and still fit the screen from the camera's resting spot at a camp (about 58 units away)
-  boardFitW = 2 * 58 * Math.tan(baseFov * Math.PI / 360) * (W / H) * 1.02;
-  boardFitH = 2 * 58 * Math.tan(baseFov * Math.PI / 360) * (H < 520 ? .62 : .8);   // short screens keep room for the HUD and card
-  boardLift = W / H < .8 ? 9 : H < 520 ? 3 : 0;   // on a tall phone screen, sit the board higher, clear of the camp card
   camera.updateProjectionMatrix();
+  fitBoards();
+}
+// size the billboard to the free space on screen: below the score line, above the camp card or the thumb controls,
+// and clear of the stick and fire button on a phone. Worked out in pixels, then turned into units at the camera's
+// resting distance from a board (about 58 units)
+function fitBoards(){
+  const W = innerWidth, H = innerHeight, upp = 2 * 58 * Math.tan(baseFov * Math.PI / 360) / H;
+  const phone = matchMedia('(pointer:coarse)').matches;
+  const top = (H < 520 ? 52 : 76) + 8;
+  const card = $('#card'), bottom = phone ? 62 : Math.min(card.offsetHeight + 28, H * .38);
+  const sides = phone ? 2 * 132 : W < 700 ? 32 : W * .14;
+  boardFitW = (W - sides) * upp;
+  boardFitH = (H - top - bottom - 16) * upp;
+  boardLift = (bottom - top) / 2 * upp;   // centre the board in the space that is left
 }
 addEventListener('resize', resize); resize();
 
@@ -509,8 +519,10 @@ function starLayer(n, spread, size, z0, z1, tint, clump){
   const pts = new THREE.Points(g, new THREE.PointsMaterial({ size, sizeAttenuation:false, vertexColors:true, fog:false }));
   scene.add(pts); return pts;
 }
-const farStars = starLayer(1300, 900, 1, -260, -120, .05, 0);
-const nearStars = starLayer(120, 600, 2, -110, -40, .08, 0);
+// phones: fewer and smaller stars, so the small screen stays calm behind the boards
+const phoneSky = matchMedia('(pointer:coarse)').matches || Math.min(innerWidth, innerHeight) < 560;
+const farStars = starLayer(phoneSky ? 650 : 1300, 900, 1, -260, -120, .05, 0);
+const nearStars = starLayer(phoneSky ? 50 : 120, 600, phoneSky ? 1 : 2, -110, -40, .08, 0);
 
 // ── camp builders ──
 const flat = (color, extra={}) => new THREE.MeshStandardMaterial({ color, flatShading:true, roughness:1, metalness:0, ...extra });
@@ -525,8 +537,13 @@ const PLANET_LOOKS = {
   lime:  ['#2a3a10', '#5d7a1e', '#a6c83a', '#e4ff8a'],
   rose:  ['#4a1f2a', '#8a3d4a', '#c87a7a', '#f2c8b8'],
   dusk:  ['#1b1d3a', '#3a3f6b', '#7a6b9a', '#d0b8c8'],
+  lava:  ['#140b09', '#3a1a12', '#ff5a1c', '#ffc04a'],
+  ocean: ['#0b2350', '#1f5fa0', '#3f8f4a', '#f2f6f8'],
+  mint:  ['#0f3a34', '#2c8a78', '#7fe0c4', '#e8fff6'],
+  gold:  ['#3a2a0c', '#8a6420', '#d9a83a', '#fff0b0'],
 };
-function planetMesh(r, look, { type = 'gas', rings = false, ringCol = '#EDEDE8', moons = 0, seed = Math.random() * 100, detail = 3 } = {}){
+function planetMesh(r, look, { type = 'gas', rings = false, ringCol = '#EDEDE8', ringTilt = 1.2, ringW = .7, moons = 0, seed = Math.random() * 100, detail = 3 } = {}){
+  if (type === 'crystal') detail = 1;
   const geo = new THREE.IcosahedronGeometry(r, detail), pos = geo.attributes.position, col = new Float32Array(pos.count * 3);
   const pal = PLANET_LOOKS[look].map(h => new THREE.Color(h)), v = new THREE.Vector3(), c = new THREE.Color();
   const pick = k => { k = Math.max(0, Math.min(.999, k)) * (pal.length - 1); const a = Math.floor(k); return c.copy(pal[a]).lerp(pal[a + 1], k - a); };
@@ -540,6 +557,20 @@ function planetMesh(r, look, { type = 'gas', rings = false, ringCol = '#EDEDE8',
       let k = .45 + Math.sin(v.x * 5 + seed) * Math.sin(v.y * 4 - seed) * Math.sin(v.z * 6 + seed * 2) * .9;
       for (const cr of craters){ const d = v.distanceTo(cr); if (d < .32) k = d < .2 ? .05 : .85; }
       pick(k);
+    } else if (type === 'storm'){   // banded giant with one big storm eye
+      const w = v.y * 4 + Math.sin(v.x * 3 + seed) * .25;
+      const eye = v.distanceTo(new THREE.Vector3(.35, -.25, .9).normalize());
+      pick(eye < .22 ? (eye < .1 ? .999 : .75) : Math.sin(w * 2.8) * .32 + .4);
+    } else if (type === 'ocean'){   // sea, a few green lands, white cloud streaks
+      const land = Math.sin(v.x * 3 + seed) * Math.sin(v.y * 4 - seed) * Math.sin(v.z * 3.5 + seed * 2) + Math.sin(v.x * 7 + v.z * 5) * .15;
+      const cloud = Math.sin(v.y * 11 + Math.sin(v.x * 5 + seed) * 2.2) > .86;
+      pick(cloud ? .999 : land > .12 ? .67 : .15 + (land + 1) * .12);
+    } else if (type === 'lava'){    // black crust split by glowing seams
+      const seam = Math.abs(Math.sin(v.x * 6 + seed) + Math.sin(v.y * 7 - seed) + Math.sin(v.z * 8 + seed * 2));
+      pick(seam < .3 ? .95 : seam < .5 ? .7 : .12 + Math.sin(v.x * 13 + v.y * 9) * .1);
+    } else if (type === 'crystal'){ // big facets, each its own shade
+      const f = Math.floor(i / 3), h = Math.sin(f * 12.9898 + seed * 78.233) * 43758.5453;
+      pick(.15 + (h - Math.floor(h)) * .84);
     } else {                        // ice: smooth body, white caps at the poles
       const cap = Math.abs(v.y) > .72 + Math.sin(v.x * 6 + seed) * .06;
       pick(cap ? .999 : .35 + Math.sin(v.y * 5 + v.x * 2 + seed) * .2);
@@ -547,16 +578,16 @@ function planetMesh(r, look, { type = 'gas', rings = false, ringCol = '#EDEDE8',
     col.set([c.r, c.g, c.b], i * 3);
   }
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors:true, flatShading:true, roughness:.95, metalness:0 }));
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors:true, flatShading:true, roughness:type === 'crystal' ? .35 : .95, metalness:type === 'crystal' ? .3 : 0, emissive:type === 'lava' ? 0x3a0c02 : 0x000000 }));
   if (rings){
-    const rg = new THREE.RingGeometry(r * 1.4, r * 2.1, 72, 4), rp = rg.attributes.position, rc = new Float32Array(rp.count * 3), rcol = new THREE.Color(ringCol);
+    const rg = new THREE.RingGeometry(r * 1.4, r * (1.4 + ringW), 72, 4), rp = rg.attributes.position, rc = new Float32Array(rp.count * 3), rcol = new THREE.Color(ringCol);
     for (let i = 0; i < rp.count; i++){
-      const d = (Math.hypot(rp.getX(i), rp.getY(i)) - r * 1.4) / (r * .7), band = .35 + .65 * Math.abs(Math.sin(d * 9 + seed));
+      const d = (Math.hypot(rp.getX(i), rp.getY(i)) - r * 1.4) / (r * ringW), band = .35 + .65 * Math.abs(Math.sin(d * 9 + seed));
       rc.set([rcol.r * band, rcol.g * band, rcol.b * band], i * 3);
     }
     rg.setAttribute('color', new THREE.BufferAttribute(rc, 3));
     const ring = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({ vertexColors:true, side:THREE.DoubleSide, transparent:true, opacity:.75, depthWrite:false }));
-    ring.rotation.set(1.2, .3, 0); m.add(ring);
+    ring.rotation.set(ringTilt, .3 - ringTilt * .25, 0); m.add(ring);
   }
   m.userData.moons = [];
   for (let j = 0; j < moons; j++){   // small moons that circle the planet
@@ -636,12 +667,13 @@ function makeCamp(camp, i){
   const side = i % 2 ? 1 : -1;
   const root = new THREE.Group(); root.position.set(routeX(i*GAP), i*GAP, 0); scene.add(root);
 
-  // the planet, with the camp on the face that looks at us
-  const R = 5.5;
-  const planet = planetMesh(R, camp.look, { type:camp.type, rings:camp.ring, ringCol:'#D4FF2A', moons:camp.moons || 0, seed:i * 7.3 });
+  // the planet, with the camp on top
+  const R = camp.r || 5.5;
+  const planet = planetMesh(R, camp.look, { type:camp.type, rings:camp.ring, ringCol:camp.ringCol || '#D4FF2A', ringW:camp.ringW || .7, ringTilt:camp.ringTilt || 1.2, moons:camp.moons || 0, seed:i * 7.3 });
   planet.position.set(side*31, -6, -4); root.add(planet);
-  const n = new THREE.Vector3(-side*.25, .2, 1).normalize();
-  const camp3 = new THREE.Group(); camp3.position.copy(n).multiplyScalar(R*.93); camp3.scale.setScalar(.6);
+  // the camp sits on the planet's top edge as we see it, so the tent stands upright against the sky
+  const n = new THREE.Vector3(-side*.1, .72, .7).normalize();
+  const camp3 = new THREE.Group(); camp3.position.copy(n).multiplyScalar(R*.97); camp3.scale.setScalar(.75);
   camp3.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), n); planet.add(camp3);
 
   const tent = new THREE.Mesh(new THREE.ConeGeometry(2.3, 3.2, 4), flat(camp.tent));
@@ -695,10 +727,12 @@ const passers = [];
 {
   // one planet in each gap between camps, on the side away from the next camp, well clear of the route
   const kinds = [
-    { look:'ice',  type:'ice',  rings:false, moons:0 },
-    { look:'rose', type:'gas',  rings:true,  moons:0 },
-    { look:'lime', type:'rock', rings:false, moons:1 },
-    { look:'rust', type:'rock', rings:false, moons:0 },
+    { look:'ice',   type:'ice',     rings:false, moons:0 },
+    { look:'rose',  type:'gas',     rings:true,  moons:0, ringCol:'#f2c8b8', ringTilt:1.5 },
+    { look:'lime',  type:'crystal', rings:false, moons:1 },
+    { look:'teal',  type:'ocean',   rings:false, moons:0 },
+    { look:'dusk',  type:'storm',   rings:true,  moons:0, ringCol:'#8fb7d2', ringW:.3, ringTilt:.7 },
+    { look:'lava',  type:'lava',    rings:false, moons:0 },
   ];
   for (let k = 0; k < LAST; k++){
     const y = (k + .5) * GAP, side = k % 2 ? -1 : 1, r = 2.6 + (k % 3) * 1.3, o = kinds[k % kinds.length];
@@ -821,7 +855,7 @@ function showCard(i){
     $('#cNo').textContent = `Camp ${c.no}`; $('#cName').textContent = c.name; $('#cSub').textContent = c.sub; $('#cText').textContent = c.text;
     $('#cGo').innerHTML = c.go.map(g => `<a class="key${g.line?' line':''}" href="${g.log ? '#log' : g.href}"${g.download?` download="${g.download}"`:''}>${g.label}${g.enter?' <kbd>↵</kbd>':''}</a>`).join('');
     card.querySelectorAll('a[href^="case-"], a[href="#log"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openLog(i); }));
-    card.classList.add('on');
+    card.classList.add('on'); fitBoards();
   }, 180);
   $('#campNo').textContent = `${c.no} / ${String(LAST).padStart(2,'0')}`;
   if (playing){
@@ -1182,7 +1216,7 @@ function frame(){
   camps.forEach((c, i) => {
     c.planet.rotation.y += c.planet.userData.spin * dt;
     c.board.position.y = c.board.userData.base + Math.sin(t * .8 + i) * .5;
-    c.board.scale.setScalar(Math.min(1, boardFitW / c.board.userData.w, boardFitH / c.board.userData.h));
+    { const k = Math.min(1.5, boardFitW / c.board.userData.w, boardFitH / c.board.userData.h); c.board.scale.setScalar(c.board.scale.x + (k - c.board.scale.x) * .2); }
     c.board.userData.tip.visible = Math.sin(t * 5 + i) > 0;
   });
   fires.forEach(f => {
