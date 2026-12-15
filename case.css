@@ -1,5 +1,5 @@
 @font-face{font-family:"Panchang";src:url("fonts/Panchang-Extrabold.woff2") format("woff2");font-weight:800;font-display:swap}
-:root{
+:root{color-scheme:only dark;
   --lime:#D4FF2A; --ink:#EDEDE8; --mute:#8C8C88; --line:#232323;
   --pad:clamp(20px,5vw,72px);
   --wide:"Panchang","Black Han Sans","Pretendard Variable",sans-serif;
@@ -61,7 +61,7 @@ a{color:inherit;text-decoration:none}
 
 .next{display:block;background:var(--lime);color:#000;padding:clamp(80px,10vw,140px) var(--pad);overflow:hidden}
 .next small{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.next strong{display:block;font-family:var(--wide);font-weight:800;font-size:max(40px,7vw);line-height:.95;margin-top:18px;white-space:nowrap;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.next strong{display:block;font-family:var(--wide);font-weight:800;font-size:max(26px,7vw);line-height:.95;margin-top:18px;white-space:nowrap;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .next:hover strong{transform:translateX(3%)}
 .next em{font-style:normal;display:inline-block;transition:transform .5s}
 .next:hover em{transform:translateX(20%)}

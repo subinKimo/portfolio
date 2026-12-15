@@ -101,10 +101,10 @@
     dot.classList.toggle('link', !!btn);
     dot.classList.toggle('aim', !!aim);
     lock.classList.toggle('big', !!proj);
+    lock.classList.toggle('dark', !!link?.closest('.contact, .next'));
     if (link !== target) {
       target = link || null;
       lock.classList.toggle('on', !!target);
-      lock.classList.toggle('dark', !!target?.closest('.contact, .next'));
       if (target) {
         lock.style.transition = 'none'; place(true); lock.offsetWidth;   // jump to the wide frame
         lock.style.transition = ''; place(false);                        // then close in
@@ -117,13 +117,13 @@
     if (still) return;
     const s = document.createElement('div');
     s.className = 'cur-shot'; s.style.translate = `${mx}px ${my}px`;
-    document.body.appendChild(s); s.addEventListener('animationend', () => s.remove());
+    (document.querySelector('dialog[open]') || document.body).appendChild(s); s.addEventListener('animationend', () => s.remove());
     // three shots, pang pang pang, straight up from the reticle
     const fx = mx, fy = my;
     for (let k = 0; k < 3; k++) setTimeout(() => {
       const b = document.createElement('div');
       b.className = 'cur-bullet'; b.style.translate = `${fx + (k - 1) * 4}px ${fy}px`;
-      document.body.appendChild(b); b.addEventListener('animationend', () => b.remove());
+      (document.querySelector('dialog[open]') || document.body).appendChild(b); b.addEventListener('animationend', () => b.remove());
     }, k * 75);
   });
   addEventListener('mouseup', () => dot.classList.remove('down'));
