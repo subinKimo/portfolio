@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kim Subin — UX/UI Designer</title>
+<meta name="claude:search" content="A UX/UI designer portfolio site. A fluorescent paper plane flies through a black starfield and opens into a large type poster as you scroll. Below are selected work, process, an archive list and a contact band.">
+<meta name="description" content="Portfolio of Kim Subin, a UX/UI designer with 10 years of planning, designing and publishing apps and websites.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/pretendard/pretendard.css">
+<style>
+@font-face{font-family:"Panchang";src:url("fonts/Panchang-Extrabold.woff2") format("woff2");font-weight:800;font-display:swap}
+:root{color-scheme:only dark;
+  --night:#0C0D10; --night-2:#16181D; --paper:#F3F2EE; --ink:#121212; --mute:#6E6C66; --line:#DCD9D1;
+  --hot:#FF4A1C; --soft:#9A9CA3;
+  --pad:clamp(20px,5vw,72px);
+  --display:"Inter Tight","Pretendard Variable",Pretendard,system-ui,sans-serif;
+  --text:"Pretendard Variable",Pretendard,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--text);background:var(--paper);color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--hot);outline-offset:4px;border-radius:4px}
+
+/* ── hero: a paper plane lands, opens into a poster, then gets crumpled and bounces off ── */
+.hero{position:relative;height:100svh;min-height:640px;background:#000;color:#F3F2EE;overflow:hidden;padding:0!important}
+.bar{position:absolute;inset:0 0 auto;display:grid;grid-template-columns:1fr auto;align-items:center;padding:26px var(--pad);font-size:13px;color:var(--soft);z-index:20}
+.bar a{color:#F3F2EE}
+.bar .end{grid-column:2;text-align:right;display:flex;gap:28px;justify-content:flex-end}
+.bar .end a{position:relative}
+.bar .end a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.bar .end a:hover::after{transform:scaleX(1);transform-origin:left}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bgfx{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.space-hero{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bgfx .grain{position:absolute;inset:-50%;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}100%{transform:translate(3%,3%)}}
+.bgfx .corner{position:absolute;font:700 12px/1.4 "Space Mono",monospace;letter-spacing:.06em;color:rgba(243,242,238,.45)}
+.bgfx .corner.l{left:var(--pad);bottom:26px}.bgfx .corner.r{right:var(--pad);bottom:26px;text-align:right}
+@media (max-width:860px){
+  .bgfx .corner{display:none}}
+@media (prefers-reduced-motion:reduce){.bgfx .grain{animation:none}}
+#paper{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.poster-still{position:absolute;left:50%;top:50%;height:66%;transform:translate(-50%,-48%);box-shadow:0 40px 80px -20px rgba(0,0,0,.7);z-index:1}
+.hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:12px;letter-spacing:.14em;color:var(--soft);z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hint i{width:1px;height:34px;background:linear-gradient(#9A9CA3,transparent);animation:drip 2.4s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ── body: same black as the hero, lime as the one accent, flat colour only ── */
+body{background:#000;color:#EDEDE8}
+:root{--lime:#D4FF2A;--line2:#232323;--mute2:#8C8C88;--mono:"Space Mono",ui-monospace,monospace;--wide:"Panchang","Pretendard Variable",sans-serif}
+section{padding:clamp(96px,12vw,170px) var(--pad)}
+.sec-top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-top:1px solid var(--line2);padding-top:18px;font:700 12px/1.4 var(--mono);letter-spacing:.06em;color:var(--mute2);text-transform:uppercase}
+.h2{font-family:var(--wide);font-weight:800;font-size:6.5vw;line-height:.92;letter-spacing:-.02em;margin-top:28px;text-transform:uppercase}
+
+/* work: two columns, the right one set lower */
+/* titles: under the reticle each letter trembles a little, every letter on its own beat */
+.ch{display:inline-block}
+.h2:hover .ch{animation:shiver .24s steps(2) infinite;animation-delay:calc(var(--i) * -37ms)}
+.h2:hover .ch:nth-child(3n){animation-duration:.3s}
+.h2:hover .ch:nth-child(3n+1){animation-duration:.2s}
+@keyframes shiver{0%{transform:translate(0,0)}25%{transform:translate(.5px,-.4px) rotate(.2deg)}50%{transform:translate(-.4px,.5px)}75%{transform:translate(.3px,.4px) rotate(-.2deg)}100%{transform:translate(-.5px,-.3px)}}
+@media (prefers-reduced-motion:reduce){.h2:hover .ch{animation:none}}
+.deck{margin-top:clamp(56px,7vw,100px);border-bottom:1px solid var(--line2)}
+.proj{display:grid;grid-template-columns:clamp(56px,8vw,140px) 1fr auto;column-gap:clamp(16px,2vw,32px);align-items:baseline;color:inherit;border-top:1px solid var(--line2);padding:clamp(24px,3vw,40px) 0 clamp(36px,4vw,64px)}
+.proj__n,.proj__y{font:700 12px/1.4 var(--mono);letter-spacing:.04em;color:var(--mute2)}
+.proj__y{text-align:right}
+.proj h3{font-family:var(--wide);text-transform:uppercase;font-weight:800;font-size:clamp(24px,3vw,52px);line-height:.95;letter-spacing:-.01em;transition:color .3s}
+.proj__media{grid-column:2/4;position:relative;aspect-ratio:21/9;margin-top:clamp(20px,2.4vw,36px);border:1px solid var(--line2);border-radius:4px;background:#0B0B0B;overflow:hidden;transition:border-color .3s}
+.proj__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.proj:hover .proj__media img{transform:scale(1.025)}
+.proj__media .slot{position:absolute;inset:0;display:grid;place-items:center;font:700 12px var(--mono);letter-spacing:.08em;color:#3A3A3A}
+.proj:hover .proj__media{border-color:var(--lime)}
+.proj p{grid-column:2/3;font-size:16px;line-height:1.75;color:var(--mute2);margin-top:20px;max-width:560px}
+
+/* process */
+#how{position:relative;overflow:hidden}
+#how>*:not(.space2){position:relative;z-index:1}
+.space2{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;-webkit-mask-image:linear-gradient(transparent,#000 120px,#000 calc(100% - 160px),transparent);mask-image:linear-gradient(transparent,#000 120px,#000 calc(100% - 160px),transparent)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px);margin-top:clamp(56px,7vw,100px)}
+.step{border-top:1px solid var(--line2);padding-top:28px}
+.step b{display:block;font-family:var(--wide);font-weight:800;font-size:clamp(56px,7vw,110px);line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--lime)}
+.step h3{font-size:22px;font-weight:700;margin-top:28px}
+.step p{font-size:16px;line-height:1.75;color:var(--mute2);margin-top:10px;max-width:340px}
+
+/* other work */
+.more{list-style:none;margin-top:clamp(56px,7vw,100px);border-top:1px solid var(--line2)}
+.more li{border-bottom:1px solid var(--line2)}
+.more__btn{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:60px 1fr 1fr;gap:20px;align-items:baseline;padding:22px 0;transition:color .25s,padding .3s}
+.more__btn:hover,.more__btn:focus-visible{color:var(--lime);padding-left:10px}
+.more__btn:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+.more li span:first-child{font:700 12px var(--mono);color:var(--mute2)}
+.more li span:nth-child(2){font-size:clamp(18px,1.8vw,24px);font-weight:600;letter-spacing:-.02em}
+.more li span:last-child{color:var(--mute2);font-size:15px;text-align:right}
+
+/* contact: one flat lime band (painted as an image too, so phone dark modes don't turn it dark green) */
+/* archive preview: a dark sheet with a thin lime edge, the page behind blurred */
+.peek{position:fixed;inset:0;margin:auto;padding:0;border:0;outline:none;background:transparent;color:#F3F2EE;width:min(1080px,92vw);height:fit-content;max-width:none;max-height:none;overflow:visible}
+.peek:focus,.peek:focus-visible{outline:none}
+.peek::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(14px) brightness(.6)}
+.peek__in{position:relative;outline:none;overscroll-behavior:contain;background:#151515;border:1px solid var(--lime);padding:clamp(20px,2.6vw,40px);max-height:88vh;overflow-y:auto;overflow-x:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.peek[open] .peek__in{animation:peek-in .55s cubic-bezier(.2,.8,.2,1)}
+.peek.closing .peek__in{animation:peek-out .3s cubic-bezier(.6,0,.8,.4) forwards}
+@keyframes peek-in{from{clip-path:inset(50% 0 50% 0);transform:rotate(-1.5deg) scale(.96)}to{clip-path:inset(0);transform:none}}
+@keyframes peek-out{to{clip-path:inset(50% 0 50% 0)}}
+.peek__top{display:flex;justify-content:space-between;align-items:center;gap:16px;font:700 12px/1.4 var(--mono);letter-spacing:.06em;color:var(--mute2);text-transform:uppercase}
+.peek__top button,.peek__nav button{all:unset;min-height:44px;display:inline-flex;align-items:center;font:700 12px var(--mono);letter-spacing:.08em;color:#F3F2EE;text-transform:uppercase}
+.peek__top button:hover,.peek__nav button:hover{color:var(--lime)}
+.peek h3{font-family:var(--wide);font-weight:800;text-transform:uppercase;font-size:clamp(26px,3.2vw,60px);line-height:.95;margin-top:18px;overflow-wrap:anywhere}
+.peek__meta{font:700 12px var(--mono);letter-spacing:.06em;color:var(--lime);margin-top:14px}
+.peek__gal{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:12px;margin-top:24px;height:min(46vh,440px)}
+.peek__gal div{position:relative;background:#0A0A0A;border:1px solid var(--line2)}
+.peek__gal div:first-child{grid-row:1/3}
+.peek__gal div::after{content:"IMAGE";position:absolute;inset:0;display:grid;place-items:center;font:700 12px var(--mono);letter-spacing:.08em;color:#444}
+.peek p{font-size:16px;line-height:1.75;color:var(--mute2);margin-top:22px;max-width:620px}
+.peek__nav{display:flex;justify-content:space-between;margin-top:18px;border-top:1px solid var(--line2);padding-top:6px}
+@media (max-width:860px){.peek h3{font-size:7.5vw}.peek__gal{grid-template-columns:1fr;grid-template-rows:none;height:auto}.peek__gal div{aspect-ratio:16/10}.peek__gal div:first-child{grid-row:auto}}
+@media (prefers-reduced-motion:reduce){.peek[open] .peek__in,.peek.closing .peek__in{animation:none}}
+.contact{overflow:hidden;background:var(--lime) url(img/lime.png) repeat;color:#000;-webkit-text-fill-color:#000;padding-bottom:36px}
+.contact .sec-top{border-color:rgba(0,0,0,.2);color:rgba(0,0,0,.6);-webkit-text-fill-color:rgba(0,0,0,.6)}
+.contact h2{font-family:var(--wide);font-weight:800;font-size:clamp(34px,13vw,230px);line-height:.88;letter-spacing:-.03em;margin-top:28px}
+.contact .line{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:56px}
+.contact p{font-size:18px;line-height:1.6;max-width:440px}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:22px 34px;border-radius:999px;background:#000;color:var(--lime);-webkit-text-fill-color:var(--lime);font-weight:700;font-size:16px;transition:transform .2s,gap .3s}
+.btn:hover{gap:22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn--line{background:transparent;color:#000;-webkit-text-fill-color:#000;box-shadow:inset 0 0 0 2px #000}
+.btn:active{transform:scale(.97)}
+.foot__play{text-decoration:underline;text-underline-offset:3px}.foot__play:hover{text-decoration-thickness:2px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:120px;padding-top:18px;border-top:1px solid rgba(0,0,0,.2);font:700 12px var(--mono);letter-spacing:.04em}
+
+/* big screens (2K, 4K): the big type keeps growing with the window, body copy and small labels only step up a little */
+@media (min-width:1800px){
+  :root{--pad:clamp(72px,4.5vw,150px)}
+  .bar{padding:30px var(--pad);font-size:14px}
+  .bgfx .corner,.hint,.sec-top,.proj__n,.proj__y,.more li span:first-child,.foot{font-size:13px}
+  section{padding:clamp(170px,9vw,240px) var(--pad)}
+  .proj h3{font-size:3vw}
+  .proj p,.step p{font-size:17px}.proj p{max-width:620px}.step p{max-width:400px}
+  .step b{font-size:5.5vw}.step h3{font-size:24px}
+  .more li span:nth-child(2){font-size:26px}.more li span:last-child{font-size:16px}
+  .contact h2{font-size:11vw}.contact p{font-size:19px;max-width:480px}
+  .btn{padding:24px 38px;font-size:17px}
+}
+@media (max-width:860px){
+  .h2{font-size:10vw}
+  .steps{grid-template-columns:1fr}
+  .proj{grid-template-columns:1fr auto}
+  .proj__n{grid-column:1}.proj__y{grid-column:2}
+  .proj h3{grid-column:1/3;margin-top:10px}
+  .proj__media,.proj p{grid-column:1/3}
+  /* phones: a tight crop of the cover, shown whole at its own height so the screens are big */
+  .proj__media{aspect-ratio:auto}.proj__media picture,.proj__media img{position:static;display:block;width:100%;height:auto}
+  .more__btn{grid-template-columns:40px 1fr}
+  .more li span:last-child{grid-column:2;text-align:left;margin-top:-10px}
+}
+/* scroll moments */
+@property --run{syntax:'<number>';inherits:false;initial-value:1}
+@property --fill{syntax:'<number>';inherits:false;initial-value:100}
+.steps{position:relative}
+.steps::before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--lime);transform-origin:left;transform:scaleX(var(--run));z-index:1}
+.step b{background:linear-gradient(90deg,var(--lime) calc(var(--fill) * 1%),transparent 0);-webkit-background-clip:text;background-clip:text}
+.contact h2{clip-path:inset(-20% -100vw 0 -20%);padding-bottom:.04em;white-space:nowrap}
+.contact h2 .cc{display:inline-block}
+@media (max-width:860px){.steps::before{display:none}}
+.peek__img{margin-top:24px;border:1px solid var(--line2);background:#0A0A0A}
+.peek__img img{display:block;width:100%;height:auto;max-height:56vh;object-fit:contain}
+</style>
+<script src="transition.js?v=1215190254"></script>
+</head>
+<body>
+<main id="top">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="bar">
+      <nav class="end" aria-label="Main"><a href="#work">Work</a><a href="#how">Process</a><a href="#contact">Contact</a><a href="play.html">Play ▶</a></nav>
+    </div>
+    <h1 class="sr" id="hero-h">Kim Subin, UX/UI designer portfolio</h1>
+    <div class="bgfx" aria-hidden="true">
+      <div class="grain"></div>
+      <div class="corner l">(PORTFOLIO)<br>2016 — 2026</div>
+      <div class="corner r">APP / WEB<br>UX/UI</div>
+    </div>
+    <canvas id="paper" aria-hidden="true"></canvas>
+    <div class="hint" aria-hidden="true">SCROLL<i></i></div>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <div class="sec-top"><span>(01) Work</span><span>03 Projects</span></div>
+    <h2 class="h2" id="work-h">Selected<br>Work</h2>
+    <div class="deck">
+      <a class="proj" href="case-lgapps.html">
+        <span class="proj__n">(01)</span><h3>LG Apps</h3><span class="proj__y">LG Electronics / 2026</span>
+        <div class="proj__media"><picture><source media="(max-width:860px)" srcset="img/work-lgapps-m.jpg"><img src="img/work-lgapps.jpg" alt="리뉴얼한 LG Apps 웹 스토어 메인 화면" loading="lazy" width="2100" height="900"></picture></div>
+        <p>기업 사이트처럼 보이던 앱스토어를 앱을 둘러보는 흐름 중심으로 다시 짰습니다. 기획서부터 디자인, 퍼블리싱까지 맡았습니다.</p>
+      </a>
+      <a class="proj" href="case-dodam.html">
+        <span class="proj__n">(02)</span><h3>Dodam Harang</h3><span class="proj__y">App · Admin / 2023</span>
+        <div class="proj__media"><picture><source media="(max-width:860px)" srcset="img/work-dodam-m.jpg"><img src="img/work-dodam.jpg" alt="도담하랑 시작, 커뮤니티, 프로필, 회원가입 화면" loading="lazy" width="2100" height="900"></picture></div>
+        <p>반려생활 공유 커머스 앱입니다. 정보구조부터 화면, 판매자 어드민까지 맡아 오픈했습니다.</p>
+      </a>
+      <a class="proj" href="case-seller.html">
+        <span class="proj__n">(03)</span><h3>Seller Lounge</h3><span class="proj__y">LG webOS / 2025</span>
+        <div class="proj__media"><picture><source media="(max-width:860px)" srcset="img/work-seller-m.jpg"><img src="img/work-seller.jpg" alt="LG Seller Lounge 메인 화면과 모바일 Partner Support 화면" loading="lazy" width="2100" height="900"></picture></div>
+        <p>webOS 앱 개발사가 쓰는 LG Seller Lounge 웹사이트의 화면을 디자인했습니다. 목록과 상세 화면을 PC와 모바일로 설계했습니다.</p>
+      </a>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <div class="sec-top"><span>(02) Process</span><span>Plan / Design / Build</span></div>
+    <h2 class="h2" id="how-h">Process</h2>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>Plan</h3><p>화면을 그리기 전에 지금 서비스의 문제와 사용자가 막히는 지점부터 정리합니다. 정보구조와 화면 설계서로 메뉴 하나의 동작까지 정해 둡니다.</p></div>
+      <div class="step"><b>02</b><h3>Design</h3><p>설계서를 화면으로 옮기고, 앱과 웹, PC와 모바일을 같은 규칙으로 맞춥니다. 사용자 화면과 운영자 화면을 함께 설계해 흐름이 끊기지 않게 합니다.</p></div>
+      <div class="step"><b>03</b><h3>Build</h3><p>디자인한 화면을 퍼블리싱까지 이어서 하고, 개발자와 같은 파일을 보며 맞춥니다.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="more-h">
+    <div class="sec-top"><span>(03) Archive</span><span>06 Works</span></div>
+    <h2 class="h2" id="more-h">Archive</h2>
+    <ul class="more">
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="work-petmon.jpg" data-alt="Petmon 사진 확인, 카드 완성 화면과 카드 디자인" data-desc="반려동물 사진 한 장을 AI가 도트 캐릭터로 바꾸고 도감과 카드로 모으는 앱입니다. 기획, UX/UI, AI 프롬프트 설계를 맡았습니다."><span>01</span><span>Petmon</span><span>Side project / AI</span></button></li>
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="work-thinq.jpg" data-alt="ThinQ 26도 챌린지 시즌2 키비주얼, 참여 방법, 경품 화면" data-desc="한국에너지공단과 함께한 여름 에너지 절약 이벤트의 모바일 페이지입니다. 참여 방법을 두 단계로 줄였습니다."><span>02</span><span>ThinQ 26°</span><span>KEA × LG ThinQ / Event</span></button></li>
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="arc-streaming.jpg" data-alt="빨간 선물 상자와 쿠폰이 있는 LG Streaming Week 배너 세 종류" data-desc="캠페인 기획과 키비주얼을 맡았습니다. LG 공식 홈페이지의 전 세계 메인 비주얼로 실렸습니다."><span>03</span><span>LG Streaming Week</span><span>Campaign / Key visual</span></button></li>
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="arc-gaming.jpg" data-alt="보라색 포털이 열리는 LG Gaming Portal 메인 비주얼과 앱 화면" data-desc="게이밍 포털의 메인 컨셉과 비주얼을 만들었습니다."><span>04</span><span>LG Gaming Portal</span><span>Concept / Visual</span></button></li>
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="arc-mungsim.jpg" data-alt="멍심 애견유치원 알림장 앱 화면" data-desc="애견유치원 알림장 앱입니다. 설계와 디자인을 맡았습니다."><span>05</span><span>Mungsim</span><span>App / UX·UI</span></button></li>
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="arc-package.jpg" data-alt="순수한 간식 파우치와 상자, 연어 파우더 병 패키지" data-desc="캐릭터와 재료 아이콘으로 반려동물 간식 패키지를 만들었습니다."><span>06</span><span>Sunsuhan Treats</span><span>Package</span></button></li>
+    </ul>
+  <dialog class="peek" aria-labelledby="peek-h">
+    <div class="peek__in">
+      <div class="peek__top"><span class="peek__no">(A-01) Archive</span><button type="button" class="peek__x">Close ×</button></div>
+      <h3 id="peek-h">Project Name 01</h3>
+      <div class="peek__meta">Campaign / Key visual</div>
+      <figure class="peek__img"><img alt="" src="" decoding="async"></figure>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <div class="peek__nav"><button type="button" class="peek__prev">← Prev</button><button type="button" class="peek__next">Next →</button></div>
+    </div>
+  </dialog>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="sec-top"><span>(04) Contact</span><span>Open to full-time roles</span></div>
+    <h2 id="contact-h">CONTACT</h2>
+    <div class="line">
+      <p>I’m looking for a full-time UX/UI role. Download my résumé, or send me an email.</p>
+      <div class="btns">
+        <a class="btn btn--line" href="resume-kimsubin.pdf" download="김수빈_이력서.pdf">Download résumé <span aria-hidden="true">↓</span></a>
+        <a class="btn" href="mailto:a47956295@gmail.com?subject=Hiring%20inquiry">Send an email <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="foot"><span>© 2026 Kim Subin</span><a class="foot__play" href="play.html">Take the tour as a game: Orbit Camp ▶</a><span>Product names and logos belong to their owners.</span></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module" src="paper.js?v=1215194430"></script>
+<script type="module" src="space.js?v=1215184801"></script>
+<script>
+(() => {
+  if (!window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+  // the rest runs once the titles are split into letters (script below)
+  window.__moments = () => {
+    // kept quiet on purpose: one rise per block, and only Process gets a real scroll moment
+    gsap.utils.toArray('.h2').forEach(h => gsap.from(h, { y: 30, opacity: 0, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } }));
+    gsap.utils.toArray('.proj').forEach(p => gsap.from(p, { y: 40, opacity: 0, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 88%' } }));
+    // process: a lime line runs along the steps and each number fills as the line reaches it
+    const steps = document.querySelector('.steps');
+    if (steps) {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: steps, start: 'top 80%', end: 'bottom 55%', scrub: .6 } });
+      tl.fromTo(steps, { '--run': 0 }, { '--run': 1, ease: 'none', duration: 3 }, 0);
+      steps.querySelectorAll('.step b').forEach((b, i) => tl.fromTo(b, { '--fill': 0 }, { '--fill': 100, ease: 'none', duration: .8 }, i * 1.05 + .1));
+    }
+    gsap.from('.more', { y: 24, opacity: 0, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: '.more', start: 'top 88%' } });
+    // contact: the word rises once, letter by letter, no spin
+    const c = document.querySelector('#contact-h');
+    if (c) {
+      c.setAttribute('aria-label', c.textContent.trim());
+      c.innerHTML = [...c.textContent.trim()].map(ch => `<span class="cc" aria-hidden="true">${ch}</span>`).join('');
+      gsap.from(c.querySelectorAll('.cc'), { yPercent: 100, duration: .9, stagger: .04, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 85%' } });
+    }
+  };
+})();
+</script>
+<script>
+// split titles into letters for the hover sweep; screen readers keep the plain title
+document.addEventListener('DOMContentLoaded', () => window.__moments?.());
+document.querySelectorAll('.h2').forEach(h => {
+  h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+  let n = 0;
+  const walk = node => [...node.childNodes].forEach(c => {
+    if (c.nodeType === 3) {
+      const f = document.createDocumentFragment();
+      for (const ch of c.textContent) {
+        if (ch.trim() === '') { f.append(ch); continue; }
+        const sp = document.createElement('span'); sp.className = 'ch'; sp.setAttribute('aria-hidden', 'true');
+        sp.style.setProperty('--i', n++); sp.textContent = ch; f.append(sp);
+      }
+      c.replaceWith(f);
+    } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+  });
+  walk(h);
+});
+</script>
+<script>
+// archive preview
+(() => {
+  const dlg = document.querySelector('.peek'); if (!dlg) return;
+  const rows = [...document.querySelectorAll('.more__btn')];
+  let cur = 0, opener = null;
+  const show = i => {
+    cur = (i + rows.length) % rows.length;
+    const [n, name, desc] = [...rows[cur].querySelectorAll('span')].map(x => x.textContent);
+    dlg.querySelector('.peek__no').textContent = `(A-${n}) Archive`;
+    dlg.querySelector('h3').textContent = name;
+    dlg.querySelector('.peek__meta').textContent = desc;
+    const b = rows[cur].dataset, fig = dlg.querySelector('.peek__img'), im = fig.querySelector('img');
+    fig.hidden = !b.img; if (b.img) { im.src = 'img/' + b.img; im.alt = b.alt; }
+    dlg.querySelector('.peek p').textContent = b.desc;
+  };
+  // the custom cursor lives in the page; while the preview is open it has to sit in the dialog's top layer
+  const moveCursor = into => document.querySelectorAll('.cur, .cur-lock').forEach(c => (into ? dlg : document.body).append(c));
+  const lock = on => { document.documentElement.style.overflow = on ? 'hidden' : ''; document.body.style.overflow = on ? 'hidden' : ''; };
+  rows.forEach((b, i) => b.addEventListener('click', () => { opener = b; show(i); dlg.showModal(); lock(true); moveCursor(true); }));
+  const close = () => {
+    if (!dlg.open || dlg.classList.contains('closing')) return;
+    const done = () => { dlg.classList.remove('closing'); dlg.close(); lock(false); moveCursor(false); opener?.focus({ preventScroll: true }); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+    dlg.classList.add('closing'); setTimeout(done, 280);
+  };
+  dlg.querySelector('.peek__x').addEventListener('click', close);
+  dlg.querySelector('.peek__prev').addEventListener('click', () => show(cur - 1));
+  dlg.querySelector('.peek__next').addEventListener('click', () => show(cur + 1));
+  dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });   // click on the dark backdrop
+  dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+})();
+</script>
+<script src="cursor.js?v=1215184801"></script>
+</body>
+</html>
