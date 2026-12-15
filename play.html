@@ -92,7 +92,7 @@ kbd.k{display:inline-block;min-width:28px;padding:3px 7px;border:1px solid #444;
 .pad .fire{background:var(--hot);border-color:var(--hot);color:#000}
 @media (pointer:coarse){body.playing .pad{display:flex}.hint{display:none}
   .card{bottom:calc(var(--pad) + 74px)}}
-@media (max-width:640px){.card p{display:none}.hud__top{grid-template-columns:1fr 1fr}.hud .c{display:none}}
+@media (max-width:640px){.card p{display:none}.card{padding:12px 14px 14px;background:rgba(0,0,0,.6)}.card h2{font-size:18px;margin-top:6px}.card .key{min-height:40px}.hud__top{grid-template-columns:1fr 1fr}.hud .c{display:none}}
 
 /* hit marker, stage banner */
 .lives{display:block;margin-top:6px;color:var(--lime);font-size:13px;letter-spacing:.2em}
@@ -229,7 +229,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(pointer:coarse)').matches;
 const $ = s => document.querySelector(s);
 const GAP = 72;            // distance between camps along the route
-const PX = 3; // size of one dithered pixel
+const PX = innerWidth < 700 ? 2 : 3; // size of one dithered pixel (finer on phones, whose screens are small)
 
 // ── the camps ──
 const CAMPS = [
@@ -299,7 +299,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x000000);
 scene.fog = new THREE.Fog(0x000000, 70, 190);
 const camera = new THREE.PerspectiveCamera(50, 1, .5, 600);
-let baseFov = 50;
+let baseFov = 50, boardFitW = 999, boardLift = 0;
 const rt = new THREE.WebGLRenderTarget(2, 2, { minFilter:THREE.NearestFilter, magFilter:THREE.NearestFilter });
 const post = new THREE.Mesh(new THREE.PlaneGeometry(2,2), new THREE.ShaderMaterial({
   uniforms:{ tex:{ value:rt.texture }, res:{ value:new THREE.Vector2(2,2) } },
@@ -330,6 +330,9 @@ function resize(){
   rt.setSize(w, h); post.material.uniforms.res.value.set(w, h);
   camera.aspect = W / H;
   baseFov = W / H < .8 ? 66 : 50; camera.fov = baseFov;
+  // how wide a billboard may be and still fit the screen from the camera's resting spot at a camp (about 58 units away)
+  boardFitW = 2 * 58 * Math.tan(baseFov * Math.PI / 360) * (W / H) * 1.02;
+  boardLift = W / H < .8 ? 9 : 0;   // on a tall phone screen, sit the board higher, clear of the camp card
   camera.updateProjectionMatrix();
 }
 addEventListener('resize', resize); resize();
@@ -491,7 +494,7 @@ function makeCamp(camp, i){
   const tip = new THREE.Mesh(new THREE.BoxGeometry(.5,.5,.5), new THREE.MeshBasicMaterial({ color:0xFF4A1C })); tip.position.set(w/2-1, h/2+3.6, -.4); board.add(tip);
   board.userData.tip = tip;
   board.lookAt(routeX(i*GAP), i*GAP - 40, 52);   // faces the camera's resting spot at this camp
-  board.userData.base = board.position.y;
+  board.userData.base = board.position.y; board.userData.w = w + 13;
   return { root, planet, board };
 }
 const camps = CAMPS.map(makeCamp);
@@ -922,7 +925,7 @@ function frame(){
   const ease = lock * lock * (3 - 2 * lock), campX = routeX(nc * GAP);
   const camX = routeX(cy - 15) + (campX - routeX(cy - 15)) * ease, lookX = routeX(cy + 12) + (campX - routeX(cy + 12)) * ease;
   camera.position.set(camX + shipX * .12 * (1 - ease), cy - 40, 52);
-  camera.lookAt(lookX + shipX * .08 * (1 - ease), cy + 8 + (nc * GAP + 4 - cy - 8) * ease, 14 * ease);   // settles on the board's centre
+  camera.lookAt(lookX + shipX * .08 * (1 - ease), cy + 8 + (nc * GAP + 4 - boardLift - cy - 8) * ease, 14 * ease);   // settles on the board's centre
   camera.rotateZ(-lean * .3 * (1 - ease));
   const fov = baseFov + Math.min(speed, 60) * .14;
   if (Math.abs(camera.fov - fov) > .01){ camera.fov = fov; camera.updateProjectionMatrix(); }
@@ -954,6 +957,7 @@ function frame(){
   camps.forEach((c, i) => {
     c.planet.rotation.y += c.planet.userData.spin * dt;
     c.board.position.y = c.board.userData.base + Math.sin(t * .8 + i) * .5;
+    c.board.scale.setScalar(Math.min(1, boardFitW / c.board.userData.w));
     c.board.userData.tip.visible = Math.sin(t * 5 + i) > 0;
   });
   fires.forEach(f => {
