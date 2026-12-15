@@ -80,6 +80,29 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 #how{position:relative;overflow:hidden}
 #how>*:not(.space2){position:relative;z-index:1}
 .space2{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;-webkit-mask-image:linear-gradient(transparent,#000 120px,#000 calc(100% - 160px),transparent);mask-image:linear-gradient(transparent,#000 120px,#000 calc(100% - 160px),transparent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ai__lead{font-size:clamp(34px,5vw,84px);font-weight:800;line-height:1.12;letter-spacing:-.045em;margin-top:clamp(40px,5vw,72px);word-break:keep-all}
+.ai__lead mark{background:var(--lime);color:#000;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ai__run{overflow:hidden;margin:clamp(40px,5vw,72px) calc(var(--pad)*-1) 0;border-block:1px solid var(--line2);padding:14px 0}
+.ai__run div{display:flex;width:max-content;animation:airun 26s linear infinite}
+.ai__run span{font-family:var(--wide);font-weight:800;font-size:clamp(36px,5vw,84px);line-height:1;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.2px var(--lime);padding-right:.6em}
+.ai__run span:nth-child(odd){color:var(--lime);-webkit-text-stroke:0}
+@keyframes airun{to{transform:translateX(-50%)}}
+.ai__list{list-style:none;margin:clamp(40px,5vw,72px) calc(var(--pad)*-1) 0;border-top:1px solid var(--line2)}
+.ai__list li{position:relative;display:grid;grid-template-columns:clamp(54px,6vw,100px) minmax(0,7fr) minmax(0,4fr);gap:clamp(14px,2.4vw,40px);align-items:center;padding:clamp(18px,2vw,30px) var(--pad);border-bottom:1px solid var(--line2);transition:background .25s,color .25s}
+.ai__list b{font:700 13px var(--mono);color:var(--mute2);transition:color .25s}
+.ai__list strong{font-family:var(--wide);font-weight:800;font-size:clamp(30px,5.2vw,92px);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ai__list p{font-size:17px;font-weight:600;line-height:1.55;color:#cfcfca;word-break:keep-all;transition:color .25s}
+.ai__list li:hover{background:var(--lime);color:#000}
+.ai__list li:hover b,.ai__list li:hover p{color:#000}
+.ai__list li:hover strong{transform:translateX(12px)}
+@media (max-width:760px){
+  .ai__list li{grid-template-columns:1fr;gap:10px}
+  .ai__list strong{font-size:10.4vw}
+  .ai__list p{font-size:16px}
+  #how .h2{font-size:9.4vw;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){.ai__run div{animation:none}}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px);margin-top:clamp(56px,7vw,100px)}
 .step{border-top:1px solid var(--line2);padding-top:28px}
 .step b{display:block;font-family:var(--wide);font-weight:800;font-size:clamp(56px,7vw,110px);line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--lime)}
@@ -175,7 +198,7 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 <main id="top">
   <section class="hero" aria-labelledby="hero-h">
     <div class="bar">
-      <nav class="end" aria-label="Main"><a href="#work">Work</a><a href="#how">Process</a><a href="#contact">Contact</a><a href="play.html">Play ▶</a></nav>
+      <nav class="end" aria-label="Main"><a href="#work">Work</a><a href="#how">AI</a><a href="#contact">Contact</a><a href="play.html">Play ▶</a></nav>
     </div>
     <h1 class="sr" id="hero-h">Kim Subin, UX/UI designer portfolio</h1>
     <div class="bgfx" aria-hidden="true">
@@ -210,13 +233,18 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
   </section>
 
   <section id="how" aria-labelledby="how-h">
-    <div class="sec-top"><span>(02) Process</span><span>Plan / Design / Build</span></div>
-    <h2 class="h2" id="how-h">Process</h2>
-    <div class="steps">
-      <div class="step"><b>01</b><h3>Plan</h3><p>화면을 그리기 전에 지금 서비스의 문제와 사용자가 막히는 지점부터 정리합니다. 정보구조와 화면 설계서로 메뉴 하나의 동작까지 정해 둡니다.</p></div>
-      <div class="step"><b>02</b><h3>Design</h3><p>설계서를 화면으로 옮기고, 앱과 웹, PC와 모바일을 같은 규칙으로 맞춥니다. 사용자 화면과 운영자 화면을 함께 설계해 흐름이 끊기지 않게 합니다.</p></div>
-      <div class="step"><b>03</b><h3>Build</h3><p>디자인한 화면을 퍼블리싱까지 이어서 하고, 개발자와 같은 파일을 보며 맞춥니다.</p></div>
-    </div>
+    <div class="sec-top"><span>(02) Where I use AI</span><span>LG전자 웹 서비스 운영 · 2023 — Now</span></div>
+    <h2 class="h2" id="how-h">AI at work</h2>
+    <p class="ai__lead">손으로 하던 일,<br><mark>이제 도구가 합니다.</mark></p>
+    <div class="ai__run" aria-hidden="true"><div><span>Claude Code</span><span>Codex</span><span>ChatGPT</span><span>Gemini</span><span>Python</span><span>Selenium</span><span>Claude Code</span><span>Codex</span><span>ChatGPT</span><span>Gemini</span><span>Python</span><span>Selenium</span></div></div>
+    <p class="sr">쓰는 도구: Claude Code, Codex, ChatGPT, Gemini, Python, Selenium</p>
+    <ol class="ai__list">
+      <li><b>01</b><strong>Typo hunter</strong><p>전 국가 다국어 콘텐츠의 오타를 AI가 먼저 찾습니다.</p></li>
+      <li><b>02</b><strong>Auto locale</strong><p>다국어 반영은 Python 스크립트가 합니다.</p></li>
+      <li><b>03</b><strong>Request → Jira</strong><p>요청서를 쓰면 Jira 이슈가 생깁니다.</p></li>
+      <li><b>04</b><strong>QA bot</strong><p>반복 QA는 AI와 Python이 돌립니다.</p></li>
+      <li><b>05</b><strong>Guide × AI</strong><p>Seller Lounge 디자인 가이드를 AI와 같이 썼습니다.</p></li>
+    </ol>
   </section>
 
   <section aria-labelledby="more-h">
