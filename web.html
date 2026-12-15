@@ -66,6 +66,10 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 @media (prefers-reduced-motion:reduce){.h2:hover .ch{animation:none}}
 .deck{margin-top:clamp(56px,7vw,100px);border-bottom:1px solid var(--line2)}
 .proj{display:grid;grid-template-columns:clamp(56px,8vw,140px) 1fr auto;column-gap:clamp(16px,2vw,32px);align-items:baseline;color:inherit;border-top:1px solid var(--line2);padding:clamp(24px,3vw,40px) 0 clamp(36px,4vw,64px)}
+/* only the content reacts to the pointer, not the empty width of the row */
+.proj,.ai__list li{pointer-events:none}
+.proj>*,.ai__list li>*{pointer-events:auto}
+.proj h3,.proj p,.ai__list strong,.ai__list p{justify-self:start;width:fit-content}
 .proj__n,.proj__y{font:700 12px/1.4 var(--mono);letter-spacing:.04em;color:var(--mute2)}
 .proj__y{text-align:right}
 .proj h3{font-family:var(--wide);text-transform:uppercase;font-weight:800;font-size:clamp(24px,3vw,52px);line-height:.95;letter-spacing:-.01em;transition:color .3s}
