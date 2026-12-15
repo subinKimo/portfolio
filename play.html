@@ -440,7 +440,7 @@ const rtHi = new THREE.WebGLRenderTarget(2, 2);
 function sharp(mesh){
   mesh.layers.enable(1);
   // marks its pixels in the small pass (alpha 0) so the dither pass knows where to show the sharp copy
-  mesh.material.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n gl_FragColor.a = 0.0;'); };
+  mesh.material.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace(/\}\s*$/, ' gl_FragColor.a = 0.0;\n}'); };   // last line of main()
   return mesh;
 }
 const post = new THREE.Mesh(new THREE.PlaneGeometry(2,2), new THREE.ShaderMaterial({
@@ -525,8 +525,10 @@ function starLayer(n, spread, size, z0, z1, tint, clump){
 }
 // phones: fewer and smaller stars, so the small screen stays calm behind the boards
 const phoneSky = matchMedia('(pointer:coarse)').matches || Math.min(innerWidth, innerHeight) < 560;
-const farStars = starLayer(phoneSky ? 650 : 1300, 900, 1, -260, -120, .05, 0);
-const nearStars = starLayer(phoneSky ? 50 : 120, 600, phoneSky ? 1 : 2, -110, -40, .08, 0);
+const farStars = starLayer(phoneSky ? 380 : 1300, 900, phoneSky ? 1.5 : 1, -260, -120, .05, 0);
+const nearStars = starLayer(phoneSky ? 25 : 120, 600, 2, -110, -40, .08, 0);
+// on a phone the stars skip the coarse dot pass and are drawn as fine, sharp points
+if (phoneSky){ sharp(farStars); sharp(nearStars); }
 
 // ── camp builders ──
 const flat = (color, extra={}) => new THREE.MeshStandardMaterial({ color, flatShading:true, roughness:1, metalness:0, ...extra });
