@@ -30,7 +30,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hud{position:fixed;inset:0;pointer-events:none;font:400 10px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;opacity:0;transition:opacity .5s}
 body.playing .hud{opacity:1}
 .hud__top{position:absolute;inset:var(--pad) var(--pad) auto;display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:start}
-.hud__top .r{text-align:right}
+.hud__top .r{text-align:right;justify-self:end;background:rgba(0,0,0,.72);padding:6px 10px 7px;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
 .hud [hidden]{display:none !important}
 .hud b{display:block;font-size:14px;color:var(--paper);margin-top:4px}
 .hud .lbl{color:var(--hot)}
