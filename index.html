@@ -28,12 +28,13 @@ a{color:inherit;text-decoration:none}
 .hero{position:relative;height:100svh;min-height:640px;background:#000;color:#F3F2EE;overflow:hidden;padding:0!important}
 .bar{position:absolute;inset:0 0 auto;display:grid;grid-template-columns:1fr auto;align-items:center;padding:26px var(--pad);font-size:13px;color:var(--soft);z-index:20}
 .bar a{color:#F3F2EE}
-.bar .end{text-align:right;display:flex;gap:28px;justify-content:flex-end}
+.bar .end{grid-column:2;text-align:right;display:flex;gap:28px;justify-content:flex-end}
 .bar .end a{position:relative}
 .bar .end a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s}
 .bar .end a:hover::after{transform:scaleX(1);transform-origin:left}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .bgfx{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.space-hero{position:absolute;inset:0;width:100%;height:100%;display:block}
 .bgfx .grain{position:absolute;inset:-50%;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(4) infinite}
 @keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}100%{transform:translate(3%,3%)}}
 .bgfx .corner{position:absolute;font:700 12px/1.4 "Space Mono",monospace;letter-spacing:.06em;color:rgba(243,242,238,.45)}
@@ -51,22 +52,30 @@ body{background:#000;color:#EDEDE8}
 :root{--lime:#D4FF2A;--line2:#232323;--mute2:#8C8C88;--mono:"Space Mono",ui-monospace,monospace;--wide:"Panchang","Black Han Sans","Pretendard Variable",sans-serif}
 section{padding:clamp(96px,12vw,170px) var(--pad)}
 .sec-top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-top:1px solid var(--line2);padding-top:18px;font:700 12px/1.4 var(--mono);letter-spacing:.06em;color:var(--mute2);text-transform:uppercase}
-.h2{font-family:var(--wide);font-weight:800;font-size:clamp(40px,7.4vw,124px);line-height:.92;letter-spacing:-.02em;margin-top:28px;text-transform:uppercase}
+.h2{font-family:var(--wide);font-weight:800;font-size:6.5vw;line-height:.92;letter-spacing:-.02em;margin-top:28px;text-transform:uppercase}
 
 /* work: two columns, the right one set lower */
-.deck{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,6vw,96px) clamp(24px,4vw,64px);margin-top:clamp(56px,7vw,100px)}
-.deck .proj:nth-child(even){margin-top:clamp(0px,12vw,180px)}
-.proj{display:block;color:inherit}
-.proj__media{position:relative;aspect-ratio:4/3;border:1px solid var(--line2);border-radius:6px;background:#0B0B0B;overflow:hidden;transition:border-color .3s}
+/* titles: under the reticle each letter trembles a little, every letter on its own beat */
+.ch{display:inline-block}
+.h2:hover .ch{animation:shiver .24s steps(2) infinite;animation-delay:calc(var(--i) * -37ms)}
+.h2:hover .ch:nth-child(3n){animation-duration:.3s}
+.h2:hover .ch:nth-child(3n+1){animation-duration:.2s}
+@keyframes shiver{0%{transform:translate(0,0)}25%{transform:translate(.5px,-.4px) rotate(.2deg)}50%{transform:translate(-.4px,.5px)}75%{transform:translate(.3px,.4px) rotate(-.2deg)}100%{transform:translate(-.5px,-.3px)}}
+@media (prefers-reduced-motion:reduce){.h2:hover .ch{animation:none}}
+.deck{margin-top:clamp(56px,7vw,100px);border-bottom:1px solid var(--line2)}
+.proj{display:grid;grid-template-columns:clamp(56px,8vw,140px) 1fr auto;column-gap:clamp(16px,2vw,32px);align-items:baseline;color:inherit;border-top:1px solid var(--line2);padding:clamp(24px,3vw,40px) 0 clamp(36px,4vw,64px)}
+.proj__n,.proj__y{font:700 12px/1.4 var(--mono);letter-spacing:.04em;color:var(--mute2)}
+.proj__y{text-align:right}
+.proj h3{font-family:var(--wide);text-transform:uppercase;font-weight:800;font-size:clamp(24px,3vw,52px);line-height:.95;letter-spacing:-.01em;transition:color .3s}
+.proj__media{grid-column:2/4;position:relative;aspect-ratio:21/9;margin-top:clamp(20px,2.4vw,36px);border:1px solid var(--line2);border-radius:4px;background:#0B0B0B;overflow:hidden;transition:border-color .3s}
 .proj__media .slot{position:absolute;inset:0;display:grid;place-items:center;font:700 12px var(--mono);letter-spacing:.08em;color:#3A3A3A}
 .proj:hover .proj__media{border-color:var(--lime)}
-.proj__meta{display:flex;justify-content:space-between;gap:16px;margin-top:22px;font:700 12px/1.4 var(--mono);letter-spacing:.04em;color:var(--mute2)}
-.proj h3{font-size:clamp(24px,2.4vw,34px);font-weight:700;letter-spacing:-.035em;margin-top:12px;display:flex;justify-content:space-between;gap:16px}
-.proj h3 i{font-style:normal;font-family:var(--mono);font-size:.7em;color:var(--lime);transform:translateX(-6px);opacity:0;transition:transform .35s,opacity .35s}
-.proj:hover h3 i{transform:none;opacity:1}
-.proj p{font-size:16px;line-height:1.75;color:var(--mute2);margin-top:12px;max-width:520px}
+.proj p{grid-column:2/3;font-size:16px;line-height:1.75;color:var(--mute2);margin-top:20px;max-width:560px}
 
 /* process */
+#how{position:relative;overflow:hidden}
+#how>*:not(.space2){position:relative;z-index:1}
+.space2{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 85%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 85%,transparent)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px);margin-top:clamp(56px,7vw,100px)}
 .step{border-top:1px solid var(--line2);padding-top:28px}
 .step b{display:block;font-family:var(--wide);font-weight:800;font-size:clamp(56px,7vw,110px);line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--lime)}
@@ -92,9 +101,26 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 .btn:active{transform:scale(.97)}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:120px;padding-top:18px;border-top:1px solid rgba(0,0,0,.2);font:700 12px var(--mono);letter-spacing:.04em}
 
+/* big screens (2K, 4K): the big type keeps growing with the window, body copy and small labels only step up a little */
+@media (min-width:1800px){
+  :root{--pad:clamp(72px,4.5vw,150px)}
+  .bar{padding:30px var(--pad);font-size:14px}
+  .bgfx .corner,.hint,.sec-top,.proj__n,.proj__y,.more li span:first-child,.foot{font-size:13px}
+  section{padding:clamp(170px,9vw,240px) var(--pad)}
+  .proj h3{font-size:3vw}
+  .proj p,.step p{font-size:17px}.proj p{max-width:620px}.step p{max-width:400px}
+  .step b{font-size:5.5vw}.step h3{font-size:24px}
+  .more li span:nth-child(2){font-size:26px}.more li span:last-child{font-size:16px}
+  .contact h2{font-size:11vw}.contact p{font-size:19px;max-width:480px}
+  .btn{padding:24px 38px;font-size:17px}
+}
 @media (max-width:860px){
-  .deck,.steps{grid-template-columns:1fr}
-  .deck .proj:nth-child(even){margin-top:0}
+  .h2{font-size:10vw}
+  .steps{grid-template-columns:1fr}
+  .proj{grid-template-columns:1fr auto}
+  .proj__n{grid-column:1}.proj__y{grid-column:2}
+  .proj h3{grid-column:1/3;margin-top:10px}
+  .proj__media,.proj p{grid-column:1/3}
   .more li{grid-template-columns:40px 1fr}
   .more li span:last-child{grid-column:2;text-align:left;margin-top:-10px}
 }
@@ -104,7 +130,6 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 <main id="top">
   <section class="hero" aria-labelledby="hero-h">
     <div class="bar">
-      <a href="#top" style="font-weight:600;font-size:15px">Kim Subin</a>
       <nav class="end" aria-label="Main"><a href="#work">Work</a><a href="#how">Process</a><a href="#contact">Contact</a></nav>
     </div>
     <h1 class="sr" id="hero-h">Kim Subin, UX/UI designer portfolio</h1>
@@ -122,27 +147,23 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
     <h2 class="h2" id="work-h">Selected<br>Work</h2>
     <div class="deck">
       <a class="proj" href="case-lgapps.html">
+        <span class="proj__n">(01)</span><h3>Project Title 01</h3><span class="proj__y">Lorem ipsum / 20XX</span>
         <div class="proj__media"><span class="slot">IMAGE</span></div>
-        <div class="proj__meta"><span>(01) Lorem ipsum</span><span>20XX</span></div>
-        <h3>Project Title 01<i>VIEW →</i></h3>
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
       </a>
       <a class="proj" href="case-dodam.html">
+        <span class="proj__n">(02)</span><h3>Project Title 02</h3><span class="proj__y">Lorem ipsum / 20XX</span>
         <div class="proj__media"><span class="slot">IMAGE</span></div>
-        <div class="proj__meta"><span>(02) Lorem ipsum</span><span>20XX</span></div>
-        <h3>Project Title 02<i>VIEW →</i></h3>
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
       </a>
       <a class="proj" href="case-petmon.html">
+        <span class="proj__n">(03)</span><h3>Project Title 03</h3><span class="proj__y">Lorem ipsum / 20XX</span>
         <div class="proj__media"><span class="slot">IMAGE</span></div>
-        <div class="proj__meta"><span>(03) Lorem ipsum</span><span>20XX</span></div>
-        <h3>Project Title 03<i>VIEW →</i></h3>
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
       </a>
       <a class="proj" href="case-thinq.html">
+        <span class="proj__n">(04)</span><h3>Project Title 04</h3><span class="proj__y">Lorem ipsum / 20XX</span>
         <div class="proj__media"><span class="slot">IMAGE</span></div>
-        <div class="proj__meta"><span>(04) Lorem ipsum</span><span>20XX</span></div>
-        <h3>Project Title 04<i>VIEW →</i></h3>
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
       </a>
     </div>
@@ -185,7 +206,8 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
-<script type="module" src="paper.js?v=12151808"></script>
+<script type="module" src="paper.js?v=1215181858"></script>
+<script type="module" src="space.js?v=1215184032"></script>
 <script>
 (() => {
   if (!window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -197,5 +219,25 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
   gsap.from('.more li', { y: 14, opacity: 0, duration: .7, stagger: .05, ease: 'expo.out', scrollTrigger: { trigger: '.more', start: 'top 85%' } });
 })();
 </script>
+<script>
+// split titles into letters for the hover sweep; screen readers keep the plain title
+document.querySelectorAll('.h2').forEach(h => {
+  h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+  let n = 0;
+  const walk = node => [...node.childNodes].forEach(c => {
+    if (c.nodeType === 3) {
+      const f = document.createDocumentFragment();
+      for (const ch of c.textContent) {
+        if (ch.trim() === '') { f.append(ch); continue; }
+        const sp = document.createElement('span'); sp.className = 'ch'; sp.setAttribute('aria-hidden', 'true');
+        sp.style.setProperty('--i', n++); sp.textContent = ch; f.append(sp);
+      }
+      c.replaceWith(f);
+    } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+  });
+  walk(h);
+});
+</script>
+<script src="cursor.js?v=1215183937"></script>
 </body>
 </html>

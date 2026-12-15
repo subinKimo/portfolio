@@ -10,7 +10,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches || !window.
 import { drawPoster } from './poster.js?v=12151808';
 
 // wide screens get a landscape sheet, phones and tall screens a portrait one
-const LAND = innerWidth > 860 && innerWidth / innerHeight > 1.1;
+const isLand = () => innerWidth > 860 && innerWidth / innerHeight > 1.1;
+let LAND = isLand();
 const poster = await drawPoster(undefined, LAND);
 
 function fallback() {
@@ -26,13 +27,13 @@ if (!renderer || still) { renderer?.dispose(); fallback(); }
 else start();
 
 function start() {
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const MAXPX = 3840 * 2160;   // never more than a 4K screen's worth of pixels
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, 1, .1, 100);
   camera.position.z = 10;
 
-  const PW = LAND ? 4 : 3, PH = LAND ? 3 : 4;
+  let PW = LAND ? 4 : 3, PH = LAND ? 3 : 4;
   const tex = new THREE.CanvasTexture(poster);
   tex.colorSpace = THREE.NoColorSpace;
   tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -199,7 +200,7 @@ function start() {
   };
   let lastY = scrollY, warp = 0;
 
-  const geo = new THREE.PlaneGeometry(PW, PH, LAND ? 200 : 150, LAND ? 150 : 200);
+  let geo = new THREE.PlaneGeometry(PW, PH, LAND ? 200 : 150, LAND ? 150 : 200);
   const mesh = new THREE.Mesh(geo, mat);
   const fly = new THREE.Group(), tilt = new THREE.Group(), out = new THREE.Group();
   fly.add(mesh); tilt.add(fly); out.add(tilt); scene.add(out);
@@ -208,6 +209,7 @@ function start() {
   let visW = 1, visH = 1, scale = 1;
   const size = () => {
     const w = hero.clientWidth, h = hero.clientHeight;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2, Math.sqrt(MAXPX / Math.max(1, w * h))));
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
     visH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
@@ -215,7 +217,29 @@ function start() {
     scale = Math.min(1.45, visW * .84 / PW, visH * .72 / PH);
     tilt.scale.setScalar(scale);
   };
-  size(); addEventListener('resize', size);
+  size();
+  // window resized: refit right away; if the screen turned from wide to tall (or back), redraw the sheet the other way round
+  let rq, busy = false;
+  const onResize = () => {
+    cancelAnimationFrame(rq);
+    rq = requestAnimationFrame(async () => {
+      size();
+      const L = isLand();
+      if (L === LAND || busy) return;
+      busy = true; LAND = L;
+      const img = await drawPoster(undefined, LAND);
+      PW = LAND ? 4 : 3; PH = LAND ? 3 : 4;
+      tex.image = img; tex.needsUpdate = true;
+      u.uSize.value.set(PW, PH);
+      const old = geo; geo = new THREE.PlaneGeometry(PW, PH, LAND ? 200 : 150, LAND ? 150 : 200);
+      mesh.geometry = geo; old.dispose();
+      size(); busy = false;
+      if (isLand() !== LAND) onResize();
+    });
+  };
+  addEventListener('resize', onResize);
+  // the pinned hero is only re-measured once ScrollTrigger has refreshed: fit again then
+  window.ScrollTrigger?.addEventListener('refresh', () => size());
 
   // ── intro: the plane flies in on a curve, then opens flat ──
   // p = where it is on the curve: the load carries it in a little, scrolling does the rest

@@ -20,7 +20,7 @@ a{color:inherit;text-decoration:none}
 
 /* top */
 .top{padding:calc(110px + 6vh) var(--pad) 64px}
-.top h1{font-family:var(--wide);font-weight:800;font-size:clamp(36px,11.5vw,200px);line-height:.9;letter-spacing:-.02em;margin-top:32px;overflow:hidden;white-space:nowrap}
+.top h1{font-family:var(--wide);font-weight:800;font-size:max(36px,8.5vw);line-height:.9;letter-spacing:-.02em;margin-top:32px;overflow:hidden;white-space:nowrap}
 .top h1 .ch{display:inline-block}
 .top h1 .sp{width:.3em}
 .lead{font-size:clamp(17px,1.5vw,21px);line-height:1.7;color:#BDBDB8;max-width:640px;margin-top:40px}
@@ -39,7 +39,7 @@ a{color:inherit;text-decoration:none}
 .blk{padding:clamp(90px,11vw,160px) var(--pad) 0}
 .cover+.blk{padding-top:clamp(110px,13vw,190px)}
 .head{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(24px,5vw,80px);align-items:start;margin-top:32px}
-.head h2{font-family:var(--wide);font-weight:800;font-size:clamp(34px,4.6vw,72px);line-height:.95;text-transform:uppercase}
+.head h2{font-family:var(--wide);font-weight:800;font-size:max(28px,3.6vw);line-height:.95;text-transform:uppercase}
 .txt p{font-size:17px;line-height:1.8;color:#BDBDB8}
 .txt p+p{margin-top:14px}
 .points{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:32px;border-top:1px solid var(--line)}
@@ -56,12 +56,12 @@ a{color:inherit;text-decoration:none}
 
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;padding-bottom:clamp(90px,11vw,160px)}
 .nums div{border-top:1px solid var(--line);padding-top:18px}
-.nums b{display:block;font-family:var(--wide);font-weight:800;font-size:clamp(40px,5vw,80px);line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--lime)}
+.nums b{display:block;font-family:var(--wide);font-weight:800;font-size:max(36px,4vw);line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--lime)}
 .nums span{display:block;font-size:15px;color:var(--mute);margin-top:12px}
 
 .next{display:block;background:var(--lime);color:#000;padding:clamp(80px,10vw,140px) var(--pad);overflow:hidden}
 .next small{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.next strong{display:block;font-family:var(--wide);font-weight:800;font-size:clamp(44px,9vw,150px);line-height:.95;margin-top:18px;white-space:nowrap;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.next strong{display:block;font-family:var(--wide);font-weight:800;font-size:max(40px,7vw);line-height:.95;margin-top:18px;white-space:nowrap;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .next:hover strong{transform:translateX(3%)}
 .next em{font-style:normal;display:inline-block;transition:transform .5s}
 .next:hover em{transform:translateX(20%)}
@@ -75,3 +75,24 @@ a{color:inherit;text-decoration:none}
   .track .slot{width:78vw;scroll-snap-align:start}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* big screens (2K, 4K): big type keeps growing, body copy and labels only step up a little */
+@media (min-width:1800px){
+  :root{--pad:clamp(72px,4.5vw,150px)}
+  .bar a{font-size:14px}.sec-top,.facts dt,.slot span,.next small,.foot{font-size:13px}
+  .lead{font-size:22px;max-width:720px}.facts dd,.txt p,.points b{font-size:18px}.points span,.nums span{font-size:16px}
+  .track .slot{width:28vw}
+}
+
+
+/* space behind the title block, same stars and grain as the main page */
+.top{position:relative;overflow:hidden}
+.top>*:not(.space-top){position:relative;z-index:1}
+.space-top{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+/* section titles: under the reticle each letter trembles a little (same easter egg as the main page) */
+.head h2 .ch{display:inline-block}
+.head h2:hover .ch{animation:shiver .24s steps(2) infinite;animation-delay:calc(var(--i) * -37ms)}
+.head h2:hover .ch:nth-child(3n){animation-duration:.3s}
+.head h2:hover .ch:nth-child(3n+1){animation-duration:.2s}
+@keyframes shiver{0%{transform:translate(0,0)}25%{transform:translate(.5px,-.4px) rotate(.2deg)}50%{transform:translate(-.4px,.5px)}75%{transform:translate(.3px,.4px) rotate(-.2deg)}100%{transform:translate(-.5px,-.3px)}}
+@media (prefers-reduced-motion:reduce){.head h2:hover .ch{animation:none}}

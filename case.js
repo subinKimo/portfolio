@@ -1,4 +1,10 @@
 (() => {
+  // section heads: letters in spans for the hover tremble; screen readers keep the plain word
+  document.querySelectorAll('.head h2').forEach(h => {
+    if (h.querySelector('.ch')) return;
+    h.setAttribute('aria-label', h.textContent.trim());
+    h.innerHTML = [...h.textContent].map((c, i) => c.trim() ? `<span class="ch" aria-hidden="true" style="--i:${i}">${c}</span>` : c).join('');
+  });
   if (!window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   gsap.registerPlugin(ScrollTrigger);
   // title letters drop in one by one, then the rest settles
