@@ -94,7 +94,7 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 .more li span:nth-child(2){font-size:clamp(18px,1.8vw,24px);font-weight:600;letter-spacing:-.02em}
 .more li span:last-child{color:var(--mute2);font-size:15px;text-align:right}
 
-/* contact: one flat lime band */
+/* contact: one flat lime band (painted as an image too, so phone dark modes don't turn it dark green) */
 /* archive preview: a dark sheet with a thin lime edge, the page behind blurred */
 .peek{position:fixed;inset:0;margin:auto;padding:0;border:0;outline:none;background:transparent;color:#F3F2EE;width:min(1080px,92vw);height:fit-content;max-width:none;max-height:none;overflow:visible}
 .peek:focus,.peek:focus-visible{outline:none}
@@ -117,12 +117,12 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 .peek__nav{display:flex;justify-content:space-between;margin-top:18px;border-top:1px solid var(--line2);padding-top:6px}
 @media (max-width:860px){.peek h3{font-size:7.5vw}.peek__gal{grid-template-columns:1fr;grid-template-rows:none;height:auto}.peek__gal div{aspect-ratio:16/10}.peek__gal div:first-child{grid-row:auto}}
 @media (prefers-reduced-motion:reduce){.peek[open] .peek__in,.peek.closing .peek__in{animation:none}}
-.contact{background:var(--lime);color:#000;padding-bottom:36px}
-.contact .sec-top{border-color:rgba(0,0,0,.2);color:rgba(0,0,0,.6)}
-.contact h2{font-family:var(--wide);font-weight:800;font-size:clamp(34px,13vw,230px);line-height:.88;letter-spacing:-.03em;margin-top:28px}
+.contact{background:var(--lime) linear-gradient(var(--lime),var(--lime));color:#000;-webkit-text-fill-color:#000;padding-bottom:36px}
+.contact .sec-top{border-color:rgba(0,0,0,.2);color:rgba(0,0,0,.6);-webkit-text-fill-color:rgba(0,0,0,.6)}
+.contact h2{font-family:var(--wide);font-weight:800;font-size:clamp(34px,11.6vw,230px);line-height:.88;letter-spacing:-.03em;margin-top:28px}
 .contact .line{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:56px}
 .contact p{font-size:18px;line-height:1.6;max-width:440px}
-.btn{display:inline-flex;align-items:center;gap:14px;padding:22px 34px;border-radius:999px;background:#000;color:var(--lime);font-weight:700;font-size:16px;transition:transform .2s,gap .3s}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:22px 34px;border-radius:999px;background:#000;color:var(--lime);-webkit-text-fill-color:var(--lime);font-weight:700;font-size:16px;transition:transform .2s,gap .3s}
 .btn:hover{gap:22px}
 .btn:active{transform:scale(.97)}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:120px;padding-top:18px;border-top:1px solid rgba(0,0,0,.2);font:700 12px var(--mono);letter-spacing:.04em}
@@ -152,18 +152,12 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 }
 @media (max-width:860px){.contact h2{font-size:11.5vw}}
 /* scroll moments */
-@property --scan{syntax:'<number>';inherits:false;initial-value:100}
 @property --run{syntax:'<number>';inherits:false;initial-value:1}
 @property --fill{syntax:'<number>';inherits:false;initial-value:100}
-@property --rule{syntax:'<number>';inherits:false;initial-value:1}
-.proj__media{clip-path:inset(0 0 calc(100% - var(--scan) * 1%) 0)}
-.proj__media::after{content:"";position:absolute;left:0;right:0;top:calc(var(--scan) * 1% - 2px);height:2px;background:var(--lime);box-shadow:0 0 18px var(--lime);opacity:calc((100 - var(--scan)) / 12);pointer-events:none}
 .steps{position:relative}
 .steps::before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--lime);transform-origin:left;transform:scaleX(var(--run));z-index:1}
 .step b{background:linear-gradient(90deg,var(--lime) calc(var(--fill) * 1%),transparent 0);-webkit-background-clip:text;background-clip:text}
-.more li{border-bottom:0;position:relative}
-.more li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line2);transform-origin:left;transform:scaleX(var(--rule))}
-.contact h2{overflow:hidden;padding-bottom:.04em}
+.contact h2{overflow:hidden;padding-bottom:.04em;white-space:nowrap}
 .contact h2 .cc{display:inline-block}
 @media (max-width:860px){.steps::before{display:none}}
 </style>
@@ -267,31 +261,23 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
   gsap.registerPlugin(ScrollTrigger);
   // the rest runs once the titles are split into letters (script below)
   window.__moments = () => {
-    // 1. section titles: letters drop in one by one
-    gsap.utils.toArray('.h2').forEach(h => gsap.from(h.querySelectorAll('.ch'), { yPercent: 110, rotate: 10, opacity: 0, duration: 1, stagger: .03, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } }));
-    // 2. work: each frame is scanned in from the top, a lime line riding the edge
-    gsap.utils.toArray('.proj').forEach(p => {
-      gsap.from(p.querySelectorAll('.proj__n, h3, .proj__y'), { y: 40, opacity: 0, duration: 1, stagger: .06, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 88%' } });
-      const m = p.querySelector('.proj__media'); if (!m) return;
-      gsap.fromTo(m, { '--scan': 0 }, { '--scan': 100, ease: 'none', scrollTrigger: { trigger: m, start: 'top 92%', end: 'top 40%', scrub: .5 } });
-    });
-    // 3. process: a lime line runs along the steps and each number fills as the line reaches it
+    // kept quiet on purpose: one rise per block, and only Process gets a real scroll moment
+    gsap.utils.toArray('.h2').forEach(h => gsap.from(h, { y: 30, opacity: 0, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } }));
+    gsap.utils.toArray('.proj').forEach(p => gsap.from(p, { y: 40, opacity: 0, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 88%' } }));
+    // process: a lime line runs along the steps and each number fills as the line reaches it
     const steps = document.querySelector('.steps');
     if (steps) {
       const tl = gsap.timeline({ scrollTrigger: { trigger: steps, start: 'top 80%', end: 'bottom 55%', scrub: .6 } });
       tl.fromTo(steps, { '--run': 0 }, { '--run': 1, ease: 'none', duration: 3 }, 0);
       steps.querySelectorAll('.step b').forEach((b, i) => tl.fromTo(b, { '--fill': 0 }, { '--fill': 100, ease: 'none', duration: .8 }, i * 1.05 + .1));
-      gsap.from('.step h3, .step p', { y: 24, opacity: 0, duration: .9, stagger: .06, ease: 'expo.out', scrollTrigger: { trigger: steps, start: 'top 80%' } });
     }
-    // 4. archive: the rules draw left to right, the rows slide in after them
-    gsap.from('.more li', { '--rule': 0, duration: 1, stagger: .07, ease: 'expo.inOut', scrollTrigger: { trigger: '.more', start: 'top 85%' } });
-    gsap.from('.more__btn', { x: -30, opacity: 0, duration: .9, stagger: .07, delay: .25, ease: 'expo.out', scrollTrigger: { trigger: '.more', start: 'top 85%' } });
-    // 5. contact: the big word jumps up letter by letter as the band comes in
+    gsap.from('.more', { y: 24, opacity: 0, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: '.more', start: 'top 88%' } });
+    // contact: the word rises once, letter by letter, no spin
     const c = document.querySelector('#contact-h');
     if (c) {
       c.setAttribute('aria-label', c.textContent.trim());
-      c.innerHTML = [...c.textContent.trim()].map((ch, i) => `<span class="cc" aria-hidden="true">${ch}</span>`).join('');
-      gsap.fromTo(c.querySelectorAll('.cc'), { yPercent: 120, rotate: i => (i % 2 ? 14 : -14) }, { yPercent: 0, rotate: 0, ease: 'back.out(1.6)', stagger: .06, scrollTrigger: { trigger: c, start: 'top 95%', end: 'top 55%', scrub: .7 } });
+      c.innerHTML = [...c.textContent.trim()].map(ch => `<span class="cc" aria-hidden="true">${ch}</span>`).join('');
+      gsap.from(c.querySelectorAll('.cc'), { yPercent: 100, duration: .9, stagger: .04, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 85%' } });
     }
   };
 })();

@@ -7,16 +7,10 @@
   });
   if (!window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   gsap.registerPlugin(ScrollTrigger);
-  // title letters drop in one by one, then the rest settles
-  gsap.timeline({ defaults: { ease: 'expo.out' } })
-    .from('.top h1 .ch', { yPercent: 110, rotate: 8, duration: 1.2, stagger: .035 })
-    .from('.top .sec-top, .lead, .facts > div', { y: 18, opacity: 0, duration: 1, stagger: .05 }, .35)
-    .from('.cover .slot', { y: 80, opacity: 0, duration: 1.3 }, .5);
-  // the cover grows to the full width as you scroll past it
-  gsap.fromTo('.cover', { paddingLeft: () => getComputedStyle(document.documentElement).getPropertyValue('--pad'), paddingRight: () => getComputedStyle(document.documentElement).getPropertyValue('--pad') },
-    { paddingLeft: 0, paddingRight: 0, ease: 'none', scrollTrigger: { trigger: '.cover', start: 'top 70%', end: 'bottom 60%', scrub: true } });
-  // frames open up as they arrive
-  gsap.utils.toArray('.blk .slot').forEach(f => gsap.fromTo(f, { clipPath: 'inset(20% 6% 0 6%)' }, { clipPath: 'inset(0% 0% 0 0%)', ease: 'none', scrollTrigger: { trigger: f, start: 'top 95%', end: 'top 45%', scrub: true } }));
+  // one quiet rise for the title block, nothing else on load
+  gsap.from('.top h1, .top .sec-top, .lead, .facts', { y: 24, opacity: 0, duration: .9, stagger: .06, ease: 'expo.out' });
+  // frames rise once as they arrive
+  gsap.utils.toArray('.blk .slot').forEach(f => gsap.from(f, { y: 30, opacity: 0, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: f, start: 'top 90%' } }));
   // screens slide sideways while the section is pinned (wide screens only)
   ScrollTrigger.matchMedia({ '(min-width: 861px)': () => {
     const track = document.querySelector('.track'); if (!track) return;
