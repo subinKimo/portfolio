@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orbit Camp — Kim Subin</title>
+<meta name="description" content="우주 캠프를 날아다니며 둘러보는 UX/UI 디자이너 김수빈의 포트폴리오.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="fonts/pretendard/pretendard.css">
+<style>
+:root{color-scheme:only dark;--lime:#D4FF2A;--hot:#FF4A1C;--paper:#EDEDE8;--soft:#8C8C88;
+  --mono:"Press Start 2P","Galmuri11",monospace;--wide:"Press Start 2P","Galmuri14",monospace;
+  --text:"Galmuri11","Galmuri9",monospace;--pad:clamp(16px,3vw,36px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:var(--paper);overflow:hidden;font-family:var(--text);word-break:keep-all;-webkit-font-smoothing:none;font-smooth:never;touch-action:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated}
+#gl.aim{cursor:pointer}
+
+/* HUD: arcade numbers along the top, the camp card bottom-left */
+.hud{position:fixed;inset:0;pointer-events:none;font:400 10px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;opacity:0;transition:opacity .5s}
+body.playing .hud{opacity:1}
+.hud__top{position:absolute;inset:var(--pad) var(--pad) auto;display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:start}
+.hud__top .r{text-align:right}
+.hud b{display:block;font-size:14px;color:var(--paper);margin-top:4px}
+.hud .lbl{color:var(--hot)}
+.hud .c{text-align:center}
+.hud .c .lbl{color:var(--lime)}
+.card{position:absolute;left:var(--pad);bottom:var(--pad);width:min(440px,calc(100% - var(--pad)*2));background:rgba(0,0,0,.72);border:1px solid #2b2b2b;padding:18px 20px 20px;pointer-events:auto;
+  transform:translateY(12px);opacity:0;transition:opacity .35s,transform .35s;text-transform:none;letter-spacing:0}
+.card.on{opacity:1;transform:none}
+.card__no{font:400 12px var(--mono);letter-spacing:.1em;color:var(--lime)}
+.card h2{font-family:var(--wide);font-weight:400;font-size:clamp(16px,1.8vw,24px);line-height:1.3;text-transform:uppercase;margin-top:10px}
+.card__sub{font:400 12px var(--mono);color:var(--soft);margin-top:10px}
+.card p{font-family:var(--text);font-weight:400;font-size:12px;line-height:1.8;margin-top:12px;color:#d6d6d0}
+.card__go{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.key{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:var(--lime);color:#000;font:400 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;transition:transform .15s}
+.key:hover{transform:translateY(-2px)}.key:active{transform:translateY(1px)}
+.key.line{background:none;color:var(--lime);border:1px solid var(--lime)}
+.key kbd{font:inherit;opacity:.6}
+.hint{position:absolute;right:var(--pad);bottom:var(--pad);text-align:right;color:var(--soft);font:400 12px/2 var(--text);letter-spacing:0}
+.hint span{color:var(--paper);font:400 9px var(--mono);letter-spacing:0}
+.toast{position:fixed;left:50%;top:80px;transform:translate(-50%,-20px);opacity:0;background:var(--lime);color:#000;padding:12px 18px;font:400 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;transition:.35s;pointer-events:none;z-index:30;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast small{display:block;font-weight:400;letter-spacing:0;text-transform:none;font-family:var(--text);font-size:13px}
+
+/* title screen */
+.title{position:fixed;inset:0;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at center,rgba(0,0,0,.7) 0,rgba(0,0,0,.55) 45%,rgba(0,0,0,.8) 85%);z-index:10;transition:opacity .45s}
+body.playing .title{opacity:0;pointer-events:none}
+.title__in{display:grid;justify-items:center;gap:6px;padding:24px}
+.title__tag{font:400 12px var(--mono);letter-spacing:.24em;color:var(--lime)}
+.title h1{font-family:var(--wide);font-weight:400;font-size:clamp(34px,7vw,96px);line-height:1.15;letter-spacing:0;text-shadow:6px 6px 0 #FF4A1C;text-transform:uppercase;margin-top:14px}
+.title__by{font:400 12px var(--mono);letter-spacing:.2em;color:var(--soft);text-transform:uppercase;margin-top:14px}
+.menu{list-style:none;margin-top:34px;display:grid;gap:2px}
+.menu button,.menu a{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:36px;padding:0 10px;font:400 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#cfcfca}
+.menu button::before,.menu a::before{content:"▶";font-size:11px;color:var(--lime);visibility:hidden}
+.menu [aria-current]{color:var(--lime)}
+.menu [aria-current]::before{visibility:visible;animation:blink .8s steps(2) infinite}
+.press{margin-top:30px;font:400 12px var(--mono);letter-spacing:.24em;color:var(--hot);animation:blink 1.1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.foot{position:fixed;left:0;right:0;bottom:16px;text-align:center;font:400 11px var(--mono);letter-spacing:.14em;color:#5a5a56;text-transform:uppercase;z-index:11;transition:opacity .4s}
+body.playing .foot{opacity:0}
+
+/* panels (map, controls, achievements) */
+.panel{position:fixed;inset:0;display:none;place-items:center;z-index:20;background:rgba(0,0,0,.6)}
+.panel.on{display:grid}
+.panel__in{width:min(520px,calc(100% - 32px));max-height:86vh;overflow:auto;background:#0b0b0b;border:1px solid var(--lime);padding:24px}
+.panel h2{font:400 13px var(--mono);letter-spacing:.2em;color:var(--lime);text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.panel h2 button{font:400 12px var(--mono);letter-spacing:.1em;color:var(--soft);min-height:44px;padding:0 4px}
+.panel h2 button:hover{color:var(--lime)}
+.list{list-style:none;margin-top:12px}
+.list li{border-top:1px solid #222}
+.list button,.list .row{width:100%;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;padding:14px 0;min-height:44px}
+.list button:hover b{color:var(--lime)}
+.list i{font:400 12px var(--mono);font-style:normal;color:var(--soft)}
+.list b{font-family:var(--wide);font-weight:400;font-size:12px;line-height:1.5;text-transform:uppercase}
+.list small{display:block;font-size:13px;color:var(--soft);margin-top:4px}
+.list em{font:400 11px var(--mono);font-style:normal;letter-spacing:.1em;color:var(--soft)}
+.list .got em{color:var(--lime)}
+.list .no b{color:#555}
+kbd.k{display:inline-block;min-width:28px;padding:3px 7px;border:1px solid #444;font:400 12px var(--mono);text-align:center;color:var(--paper)}
+
+/* touch controls */
+.pad{position:fixed;right:var(--pad);bottom:calc(var(--pad) + 4px);display:none;gap:8px;z-index:6}
+.pad button{width:56px;height:56px;border:1px solid var(--lime);color:var(--lime);font:400 12px var(--mono);background:rgba(0,0,0,.5)}
+.pad .fire{background:var(--hot);border-color:var(--hot);color:#000}
+@media (pointer:coarse){body.playing .pad{display:flex}.hint{display:none}
+  .card{bottom:calc(var(--pad) + 74px)}}
+@media (max-width:640px){.card p{display:none}.hud__top{grid-template-columns:1fr 1fr}.hud .c{display:none}}
+
+/* hit marker, stage banner */
+.lives{display:block;margin-top:6px;color:var(--lime);font-size:13px;letter-spacing:.2em}
+.lives.hurt{animation:hurt .5s steps(2) 3}
+@keyframes hurt{50%{color:var(--hot)}}
+.banner{position:fixed;left:0;right:0;top:34%;text-align:center;pointer-events:none;z-index:7;opacity:0;transition:opacity .3s}
+.banner.on{opacity:1}
+.banner small{display:block;font:400 13px var(--mono);letter-spacing:.3em;color:var(--hot);text-transform:uppercase}
+.banner b{display:block;font-family:var(--wide);font-weight:400;font-size:clamp(22px,4vw,56px);line-height:1.2;color:var(--lime);text-transform:uppercase;margin-top:12px;text-shadow:0 0 0 #000,4px 4px 0 #000}
+
+/* mission log: the case study, read inside the game */
+.log{position:fixed;inset:0;z-index:15;display:none;background:rgba(0,0,0,.9);padding:clamp(12px,3vw,40px)}
+.log.on{display:grid;place-items:center}
+.log__in{position:relative;width:min(1240px,100%);height:min(780px,100%);display:grid;grid-template-rows:auto 1fr auto;border:1px solid var(--lime);background:#070707}
+.log__top,.log__nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 18px;min-height:52px;font:400 12px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.log__top{border-bottom:1px solid #222;color:var(--lime)}
+.log__nav{border-top:1px solid #222;color:var(--soft)}
+.log__top button,.log__nav button,.log__nav a{min-height:44px;padding:0 12px;font:400 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--paper)}
+.log__top button:hover,.log__nav button:hover,.log__nav a:hover{color:var(--lime)}
+.log__nav button[disabled]{opacity:.25;cursor:default}
+.log__nav .next{background:var(--lime);color:#000}
+.log__nav .next:hover{color:#000;transform:translateY(-1px)}
+.log__body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:0}
+.log__text{padding:clamp(20px,3vw,40px);overflow:auto;border-right:1px solid #222}
+.log__label{font:400 12px var(--mono);letter-spacing:.14em;color:var(--hot);text-transform:uppercase}
+.log h2{font-family:var(--wide);font-weight:400;font-size:clamp(18px,2.2vw,32px);line-height:1.3;text-transform:uppercase;margin-top:14px}
+.log__say p{font-size:14px;line-height:1.9;color:#dcdcd6;margin-top:16px;min-height:1.7em}
+.log__say p.typing::after{content:"▌";color:var(--lime);animation:blink .6s steps(2) infinite}
+.log ul{list-style:none;margin-top:22px}
+.log li{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:11px 0;border-top:1px solid #1e1e1e;font-size:12px;line-height:1.8}
+.log li b{font:400 10px/1.8 var(--mono);letter-spacing:.06em;color:var(--lime);text-transform:uppercase;padding-top:2px}
+.log li span{color:#c9c9c3}
+.stat{margin-top:20px;display:grid;gap:10px}
+.stat div{display:grid;grid-template-columns:110px 1fr 48px;gap:12px;align-items:center;font:400 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.stat i{height:12px;background:repeating-linear-gradient(90deg,var(--lime) 0 10px,transparent 10px 13px);width:0;transition:width .9s steps(12)}
+.log__media{overflow:auto;padding:clamp(16px,2.4vw,32px);display:grid;gap:16px;align-content:start;background:#0d0d0d}
+.log__media img{width:100%;height:auto;border:1px solid #2a2a2a;animation:scan .9s steps(14) both;cursor:zoom-in;transition:border-color .15s}
+.log__media img:hover{border-color:var(--lime)}
+.zoom{position:absolute;inset:0;z-index:2;display:none;place-items:center;padding:clamp(16px,3vw,48px);background:#050505;cursor:zoom-out}
+.zoom.on{display:grid}
+.zoom img{max-width:100%;max-height:100%;object-fit:contain;border:1px solid #333}
+.log__media.row{grid-template-columns:repeat(3,1fr)}
+@keyframes scan{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@media (max-width:860px){.log__body{grid-template-columns:1fr;overflow:auto}.log__text{overflow:visible;border-right:0}.log__media{overflow:visible}.log li,.stat div{grid-template-columns:90px 1fr}.stat em{display:none}}
+
+@media (prefers-reduced-motion:reduce){.press,.log__say p.typing::after{animation:none}.log__media img{animation:none}}
+</style>
+<script src="transition.js?v=1215190254"></script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<nav class="sr" aria-label="작업 바로가기">
+  <a href="case-lgapps.html">LG Apps</a><a href="case-seller.html">Seller Lounge</a><a href="case-dodam.html">Dodam Harang</a><a href="index.html">메인 사이트</a>
+</nav>
+
+<div class="title" id="title">
+  <div class="title__in">
+    <p class="title__tag">Kim Subin · Portfolio</p>
+    <h1>Orbit<br>Camp</h1>
+    <p class="title__by">Five camps, adrift in orbit</p>
+    <ul class="menu" id="menu">
+      <li><button data-act="start">Start</button></li>
+      <li><button data-act="map">Map</button></li>
+      <li><button data-act="controls">Controls</button></li>
+      <li><button data-act="ach">Achievements</button></li>
+      <li><button data-act="sound" id="soundBtn">Sound off</button></li>
+      <li><a href="index.html">Main site</a></li>
+    </ul>
+    <p class="press" aria-hidden="true">Press Enter</p>
+  </div>
+</div>
+<p class="foot">© 2026 Kim Subin</p>
+
+<div class="hud" aria-hidden="false">
+  <div class="hud__top">
+    <div><span class="lbl">1UP</span><b id="score">000000</b><span class="lives" id="lives" aria-hidden="true"></span></div>
+    <div class="c"><span class="lbl">Hi-score</span><b id="hi">000000</b></div>
+    <div class="r"><span class="lbl">Camp</span><b id="campNo">00 / 04</b></div>
+  </div>
+  <section class="card" id="card" aria-live="polite">
+    <p class="card__no" id="cNo"></p>
+    <h2 id="cName"></h2>
+    <p class="card__sub" id="cSub"></p>
+    <p id="cText"></p>
+    <div class="card__go" id="cGo"></div>
+  </section>
+  <p class="hint"><span>↑ ↓</span> 캠프 이동 · <span>← →</span> 좌우 · <span>Space</span> 발사<br><span>Enter</span> 미션 로그 · <span>Esc</span> 메뉴</p>
+</div>
+
+<div class="pad" id="pad">
+  <button data-pad="prev" aria-label="이전 캠프">▼</button>
+  <button data-pad="next" aria-label="다음 캠프">▲</button>
+  <button data-pad="fire" class="fire" aria-label="발사">Fire</button>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="banner" id="banner" aria-hidden="true"><small id="bSmall"></small><b id="bBig"></b></div>
+
+
+
+<div class="log" id="log" role="dialog" aria-modal="true" aria-labelledby="logTitle"><div class="log__in">
+  <div class="log__top"><span id="logHead">Mission log</span><button id="logClose">Esc ✕</button></div>
+  <div class="log__body">
+    <div class="log__text"><p class="log__label" id="logLabel"></p><h2 id="logTitle"></h2><div class="log__say" id="logSay"></div><div id="logExtra"></div></div>
+    <div class="log__media" id="logMedia"></div>
+  </div>
+  <div class="log__nav"><button id="logPrev">◀ Prev</button><span id="logPage">1 / 1</span>
+    <button class="next" id="logNext">Next ▶</button></div>
+  <button class="zoom" id="zoom" aria-label="크게 보기 닫기"><img id="zoomImg" alt=""></button>
+</div></div>
+
+<div class="panel" id="p-map" role="dialog" aria-modal="true" aria-labelledby="h-map"><div class="panel__in">
+  <h2 id="h-map">Map <button data-close>Back</button></h2><ul class="list" id="mapList"></ul></div></div>
+<div class="panel" id="p-controls" role="dialog" aria-modal="true" aria-labelledby="h-ctl"><div class="panel__in">
+  <h2 id="h-ctl">Controls <button data-close>Back</button></h2>
+  <ul class="list">
+    <li><div class="row"><i>01</i><span>다음 · 이전 캠프</span><span><kbd class="k">↑</kbd> <kbd class="k">↓</kbd></span></div></li>
+    <li><div class="row"><i>02</i><span>기체 좌우 이동</span><span><kbd class="k">←</kbd> <kbd class="k">→</kbd></span></div></li>
+    <li><div class="row"><i>03</i><span>쏘기 (운석, 외계 벌레)</span><span><kbd class="k">Space</kbd></span></div></li>
+    <li><div class="row"><i>★</i><span>벌레에 맞으면 점수가 조금 깎여요. 마시멜로를 먹으면 잠시 3연발</span><span></span></div></li>
+    <li><div class="row"><i>04</i><span>작업 열기 (전광판 클릭)</span><span><kbd class="k">Enter</kbd></span></div></li>
+    <li><div class="row"><i>05</i><span>메뉴</span><span><kbd class="k">Esc</kbd></span></div></li>
+    <li><div class="row"><i>06</i><span>마우스 휠, 스와이프로도 이동</span><span></span></div></li>
+  </ul></div></div>
+<div class="panel" id="p-ach" role="dialog" aria-modal="true" aria-labelledby="h-ach"><div class="panel__in">
+  <h2 id="h-ach">Achievements <button data-close>Back</button></h2><ul class="list" id="achList"></ul></div></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = matchMedia('(pointer:coarse)').matches;
+const $ = s => document.querySelector(s);
+const GAP = 72;            // distance between camps along the route
+const PX = 3; // size of one dithered pixel
+
+// ── the camps ──
+const CAMPS = [
+  { no:'00', name:'Base Camp', sub:'UX/UI Designer · 10 years', text:'기획부터 디자인, 퍼블리싱까지 10년 동안 웹과 앱을 만들었습니다. 위로 날아가며 캠프를 하나씩 둘러보세요.',
+    look:'slate', type:'rock', tent:0xEDEDE8, art:'base', go:[{label:'Main site', href:'index.html', line:true}] },
+  { no:'01', name:'LG Apps', sub:'2026 · 기획, 디자인, 퍼블리싱', text:'앱스토어보다 기업 사이트처럼 보이던 LG Apps를 앱을 둘러보는 흐름 중심으로 다시 짰습니다.',
+    look:'rust', type:'gas', tent:0xD4FF2A, ring:true, img:'img/thumb-lg.jpg', ar:1644/1028, go:[{label:'Open case', href:'case-lgapps.html', enter:true}] },
+  { no:'02', name:'Seller Lounge', sub:'2025 · 화면 설계, UI 디자인', text:'webOS 앱 개발사가 쓰는 LG Seller Lounge의 메인부터 목록, 상세 화면까지 PC와 모바일로 설계했습니다.',
+    look:'teal', type:'ice', moons:1, tent:0xEDEDE8, img:'img/seller-main.jpg', ar:1800/1197, go:[{label:'Open case', href:'case-seller.html', enter:true}] },
+  { no:'03', name:'Dodam Harang', sub:'2023 · 기획, UX 설계, GUI', text:'반려생활 커뮤니티와 쇼핑을 한 앱에 담았습니다. 정보구조부터 판매자 센터까지 혼자 맡아 오픈했습니다.',
+    look:'sand', type:'rock', moons:2, tent:0xFF4A1C, img:'img/work-dodam.jpg', ar:2940/1260, go:[{label:'Open case', href:'case-dodam.html', enter:true}] },
+  { no:'04', name:'Last Camp', sub:'Contact', text:'여기까지 와 주셔서 고맙습니다. 메일이나 이력서로 편하게 연락 주세요.',
+    look:'dusk', type:'gas', tent:0xD4FF2A, ring:false, moons:1, art:'end',
+    go:[{label:'Send an email', href:'mailto:a47956295@gmail.com?subject=Hiring%20inquiry', enter:true},{label:'Résumé ↓', href:'resume-kimsubin.pdf', download:'김수빈_이력서.pdf', line:true}] },
+];
+const LAST = CAMPS.length - 1;
+// the route winds left and right instead of running straight
+const routeX = y => Math.sin(y / GAP * 1.3) * 40 + Math.sin(y / GAP * .45) * 12;
+const slopeX = y => (routeX(y + 1) - routeX(y - 1)) / 2;
+
+// ── saved progress ──
+const store = { get:(k,d)=>{ try{ return JSON.parse(localStorage.getItem(k)) ?? d }catch{ return d } }, set:(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)) }catch{} } };
+const ACH = [
+  { id:'launch', name:'Lift off', text:'게임 시작' },
+  { id:'first', name:'First camp', text:'첫 작업 캠프에 도착' },
+  { id:'all', name:'Grand tour', text:'캠프 다섯 곳을 모두 방문' },
+  { id:'shot', name:'Sharpshooter', text:'운석 20개 격추' },
+  { id:'read', name:'Case opened', text:'미션 로그 하나를 끝까지 읽기' },
+  { id:'bug', name:'Bug hunter', text:'캠프를 지키는 벌레 무리 3개 소탕' },
+];
+const got = new Set(store.get('oc-ach', []));
+const seen = new Set(store.get('oc-seen', []));
+let hi = store.get('oc-hi', 0), score = 0, hits = 0;
+$('#hi').textContent = String(hi).padStart(6,'0');
+
+let toastT;
+function unlock(id){
+  if (got.has(id)) return;
+  got.add(id); store.set('oc-ach', [...got]);
+  const a = ACH.find(x => x.id === id);
+  const t = $('#toast'); t.innerHTML = `Achievement unlocked<small>${a.name} — ${a.text}</small>`;
+  t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('on'), 2600);
+  sfx.chime();
+}
+
+// ── sound: tiny synth, off until asked ──
+const sfx = (() => {
+  let ctx = null, on = false;
+  const env = (node, t, a, d) => { node.gain.setValueAtTime(a, t); node.gain.exponentialRampToValueAtTime(.0001, t + d); };
+  return {
+    get on(){ return on },
+    toggle(){ on = !on; if (on && !ctx) ctx = new (window.AudioContext||window.webkitAudioContext)(); if (ctx && ctx.state==='suspended') ctx.resume(); return on; },
+    laser(){ if(!on) return; const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain(); o.type='square'; o.frequency.setValueAtTime(980,t); o.frequency.exponentialRampToValueAtTime(240,t+.12); env(g,t,.04,.13); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+.14); },
+    boom(){ if(!on) return; const t=ctx.currentTime,n=ctx.sampleRate*.35,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*(1-i/n);
+      const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain(); s.buffer=b; f.type='lowpass'; f.frequency.value=900; env(g,t,.18,.35); s.connect(f).connect(g).connect(ctx.destination); s.start(t); },
+    blip(f=660){ if(!on) return; const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain(); o.type='triangle'; o.frequency.value=f; env(g,t,.06,.12); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+.13); },
+    tick(){ if(!on) return; const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain(); o.type='square'; o.frequency.value=1500; env(g,t,.012,.03); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+.04); },
+    chime(){ if(!on) return; [784,988,1319].forEach((f,i)=>setTimeout(()=>this.blip(f),i*90)); },
+  };
+})();
+
+// ── renderer: the scene draws small, then a dither pass blows it up ──
+const cv = $('#gl');
+const renderer = new THREE.WebGLRenderer({ canvas:cv, antialias:false, powerPreference:'high-performance' });
+renderer.setPixelRatio(1);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x000000);
+scene.fog = new THREE.Fog(0x000000, 70, 190);
+const camera = new THREE.PerspectiveCamera(50, 1, .5, 600);
+let baseFov = 50;
+const rt = new THREE.WebGLRenderTarget(2, 2, { minFilter:THREE.NearestFilter, magFilter:THREE.NearestFilter });
+const post = new THREE.Mesh(new THREE.PlaneGeometry(2,2), new THREE.ShaderMaterial({
+  uniforms:{ tex:{ value:rt.texture }, res:{ value:new THREE.Vector2(2,2) } },
+  vertexShader:`varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`,
+  fragmentShader:`
+    uniform sampler2D tex; uniform vec2 res; varying vec2 vUv;
+    float b2(vec2 a){ a = floor(a); return fract(dot(a, vec2(.5, a.y * .75))); }
+    float b4(vec2 a){ return b2(.5 * a) * .25 + b2(a); }
+    void main(){
+      vec2 px = floor(vUv * res);
+      vec3 c = texture2D(tex, (px + .5) / res).rgb;
+      c = pow(max(c, 0.), vec3(1. / 2.2));
+      float t = b4(px);
+      float L = 5.;
+      c = floor(c * (L - 1.) + t) / (L - 1.);
+      c *= .9 + .1 * mod(px.y, 2.);          // faint scanlines
+      gl_FragColor = vec4(c, 1.);
+    }`,
+  depthTest:false, depthWrite:false,
+}));
+const postScene = new THREE.Scene(); postScene.add(post);
+const postCam = new THREE.Camera();
+
+function resize(){
+  const W = innerWidth, H = innerHeight;
+  renderer.setSize(W, H, false);
+  const w = Math.ceil(W / PX), h = Math.ceil(H / PX);
+  rt.setSize(w, h); post.material.uniforms.res.value.set(w, h);
+  camera.aspect = W / H;
+  baseFov = W / H < .8 ? 66 : 50; camera.fov = baseFov;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+// ── light ──
+scene.add(new THREE.AmbientLight(0x8890a8, .55));
+const sun = new THREE.DirectionalLight(0xfff4e0, 2.4); sun.position.set(-40, 30, 60); scene.add(sun);
+const rim = new THREE.DirectionalLight(0xD4FF2A, .5); rim.position.set(60, 20, -30); scene.add(rim);
+
+// ── stars: two layers that slide at different speeds ──
+function starLayer(n, spread, size, z0, z1, tint, clump){
+  // stars gather in a few soft clusters and one slanted band, leaving dark gaps between
+  const g = new THREE.BufferGeometry(), p = new Float32Array(n*3), c = new Float32Array(n*3);
+  const lime = new THREE.Color(0xD4FF2A), white = new THREE.Color(0xffffff), hot = new THREE.Color(0xFF4A1C);
+  const span = LAST*GAP + 340, gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+  const blobs = Array.from({ length:6 }, () => ({ x:(Math.random()-.5) * spread * .8, y:-120 + Math.random() * span, r:30 + Math.random() * 50 }));
+  for (let i = 0; i < n; i++){
+    let x, y; const r = Math.random();
+    if (r < clump * .55){ const b = blobs[Math.random() * blobs.length | 0]; x = b.x + gauss() * b.r; y = b.y + gauss() * b.r; }
+    else if (r < clump){ const u = Math.random(); y = -120 + u * span; x = (u - .5) * spread * .7 + gauss() * 26; }
+    else { x = (Math.random()-.5) * spread; y = -120 + Math.random() * span; }
+    p[i*3] = x; p[i*3+1] = y; p[i*3+2] = z0 + Math.random()*(z1-z0);
+    const q = Math.random(), col = q < tint ? lime : q < tint*1.4 ? hot : white, k = .3 + Math.random()*.7;
+    c[i*3] = col.r*k; c[i*3+1] = col.g*k; c[i*3+2] = col.b*k;
+  }
+  g.setAttribute('position', new THREE.BufferAttribute(p,3)); g.setAttribute('color', new THREE.BufferAttribute(c,3));
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({ size, sizeAttenuation:false, vertexColors:true, fog:false }));
+  scene.add(pts); return pts;
+}
+const farStars = starLayer(1300, 900, 1, -260, -120, .05, 0);
+const nearStars = starLayer(120, 600, 2, -110, -40, .08, 0);
+
+// ── camp builders ──
+const flat = (color, extra={}) => new THREE.MeshStandardMaterial({ color, flatShading:true, roughness:1, metalness:0, ...extra });
+
+// ── planets: banded surfaces, a soft glow round the edge, flat banded rings ──
+const PLANET_LOOKS = {
+  rust:  ['#7a2e1c', '#b4532a', '#d9884a', '#f0c27a'],
+  teal:  ['#123d44', '#2f6f73', '#5aa39a', '#bfe3d0'],
+  sand:  ['#5e4526', '#9a7b45', '#cfb07a', '#f2e2b8'],
+  slate: ['#22262f', '#3f4656', '#6b7489', '#aeb6c8'],
+  ice:   ['#1d3550', '#3d6b8c', '#8fb7d2', '#e6f2fa'],
+  lime:  ['#2a3a10', '#5d7a1e', '#a6c83a', '#e4ff8a'],
+  rose:  ['#4a1f2a', '#8a3d4a', '#c87a7a', '#f2c8b8'],
+  dusk:  ['#1b1d3a', '#3a3f6b', '#7a6b9a', '#d0b8c8'],
+};
+function planetMesh(r, look, { type = 'gas', rings = false, ringCol = '#EDEDE8', moons = 0, seed = Math.random() * 100, detail = 3 } = {}){
+  const geo = new THREE.IcosahedronGeometry(r, detail), pos = geo.attributes.position, col = new Float32Array(pos.count * 3);
+  const pal = PLANET_LOOKS[look].map(h => new THREE.Color(h)), v = new THREE.Vector3(), c = new THREE.Color();
+  const pick = k => { k = Math.max(0, Math.min(.999, k)) * (pal.length - 1); const a = Math.floor(k); return c.copy(pal[a]).lerp(pal[a + 1], k - a); };
+  const craters = Array.from({ length:7 }, (_, j) => new THREE.Vector3(Math.sin(seed + j * 2.1), Math.cos(seed * 1.3 + j * 1.7), Math.sin(seed * .7 + j * 3.3)).normalize());
+  for (let i = 0; i < pos.count; i++){
+    v.fromBufferAttribute(pos, i).normalize();
+    if (type === 'gas'){            // bent latitude bands
+      const w = v.y * 3.2 + Math.sin(v.x * 4 + seed) * .35 + Math.sin(v.z * 7 + seed * 2) * .18;
+      pick(Math.sin(w * 2.4) * .5 + .5);
+    } else if (type === 'rock'){    // patchy ground with dark craters
+      let k = .45 + Math.sin(v.x * 5 + seed) * Math.sin(v.y * 4 - seed) * Math.sin(v.z * 6 + seed * 2) * .9;
+      for (const cr of craters){ const d = v.distanceTo(cr); if (d < .32) k = d < .2 ? .05 : .85; }
+      pick(k);
+    } else {                        // ice: smooth body, white caps at the poles
+      const cap = Math.abs(v.y) > .72 + Math.sin(v.x * 6 + seed) * .06;
+      pick(cap ? .999 : .35 + Math.sin(v.y * 5 + v.x * 2 + seed) * .2);
+    }
+    col.set([c.r, c.g, c.b], i * 3);
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors:true, flatShading:true, roughness:.95, metalness:0 }));
+  if (rings){
+    const rg = new THREE.RingGeometry(r * 1.4, r * 2.1, 72, 4), rp = rg.attributes.position, rc = new Float32Array(rp.count * 3), rcol = new THREE.Color(ringCol);
+    for (let i = 0; i < rp.count; i++){
+      const d = (Math.hypot(rp.getX(i), rp.getY(i)) - r * 1.4) / (r * .7), band = .35 + .65 * Math.abs(Math.sin(d * 9 + seed));
+      rc.set([rcol.r * band, rcol.g * band, rcol.b * band], i * 3);
+    }
+    rg.setAttribute('color', new THREE.BufferAttribute(rc, 3));
+    const ring = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({ vertexColors:true, side:THREE.DoubleSide, transparent:true, opacity:.75, depthWrite:false }));
+    ring.rotation.set(1.2, .3, 0); m.add(ring);
+  }
+  m.userData.moons = [];
+  for (let j = 0; j < moons; j++){   // small moons that circle the planet
+    const mo = new THREE.Mesh(new THREE.IcosahedronGeometry(r * (.16 + j * .06), 1), flat(j ? 0x8a8a80 : 0xcfc8b8));
+    mo.userData.orbit = { d:r * (1.8 + j * .6), a:seed + j * 2.5, s:.5 - j * .2, tilt:.4 + j * .3 };
+    m.add(mo); m.userData.moons.push(mo);
+  }
+  return m;
+}
+const loader = new THREE.TextureLoader();
+const screens = [];   // billboard meshes, for clicks
+const fires = [];     // campfire lights and flames, to flicker
+
+function artTexture(kind, camp){
+  const c = document.createElement('canvas'); c.width = 1176; c.height = 504;
+  const g = c.getContext('2d');
+  if (kind === 'name'){
+    g.fillStyle = '#111'; g.fillRect(0,0,c.width,c.height);
+    g.strokeStyle = '#D4FF2A'; g.lineWidth = 10; g.strokeRect(5,5,c.width-10,c.height-10);
+    g.fillStyle = '#D4FF2A'; g.font = '28px "Press Start 2P"'; g.fillText(`CAMP ${camp.no}`, 60, 110);
+    g.fillStyle = '#EDEDE8'; g.font = '72px "Press Start 2P"'; camp.name.toUpperCase().split(' ').forEach((w, k) => g.fillText(w, 60, 240 + k * 110));
+  } else if (kind === 'base'){
+    g.fillStyle = '#D4FF2A'; g.fillRect(0,0,c.width,c.height);
+    g.fillStyle = '#000';
+    g.font = '96px "Press Start 2P"'; g.fillText('KIM', 60, 190); g.fillText('SUBIN', 60, 320);
+    g.font = '26px "Press Start 2P"'; g.fillText('UX/UI DESIGNER - 10 YEARS', 64, 420);
+    g.fillRect(900, 60, 216, 216); g.fillStyle = '#D4FF2A'; g.fillRect(990,90,36,150); g.fillRect(954,126,108,36); g.fillRect(972,108,72,18);
+  } else {
+    g.fillStyle = '#000'; g.fillRect(0,0,c.width,c.height);
+    g.strokeStyle = '#D4FF2A'; g.lineWidth = 14; g.strokeRect(7,7,c.width-14,c.height-14);
+    g.fillStyle = '#D4FF2A'; g.font = '92px "Press Start 2P"'; g.fillText('SEE YOU', 60, 200); g.fillText('SOON', 60, 320);
+    g.fillStyle = '#EDEDE8'; g.font = '26px "Press Start 2P"'; g.fillText('EMAIL  /  RESUME', 64, 430);
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+function makeCamp(camp, i){
+  const side = i % 2 ? 1 : -1;
+  const root = new THREE.Group(); root.position.set(routeX(i*GAP), i*GAP, 0); scene.add(root);
+
+  // the planet, with the camp on the face that looks at us
+  const R = 5.5;
+  const planet = planetMesh(R, camp.look, { type:camp.type, rings:camp.ring, ringCol:'#D4FF2A', moons:camp.moons || 0, seed:i * 7.3 });
+  planet.position.set(side*31, -6, -4); root.add(planet);
+  const n = new THREE.Vector3(-side*.25, .2, 1).normalize();
+  const camp3 = new THREE.Group(); camp3.position.copy(n).multiplyScalar(R*.93); camp3.scale.setScalar(.6);
+  camp3.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), n); planet.add(camp3);
+
+  const tent = new THREE.Mesh(new THREE.ConeGeometry(2.3, 3.2, 4), flat(camp.tent));
+  tent.position.set(-1.8, 1.5, 0); tent.rotation.y = Math.PI/4; camp3.add(tent);
+  const door = new THREE.Mesh(new THREE.ConeGeometry(.8, 1.6, 3), flat(0x111111));
+  door.position.set(-1.8, .8, 1.2); camp3.add(door);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,5.5,4), flat(0xcfcfca));
+  pole.position.set(2.8, 2.75, -1.2); camp3.add(pole);
+  const flag = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.1), new THREE.MeshBasicMaterial({ color:0xFF4A1C, side:THREE.DoubleSide }));
+  flag.position.set(3.7, 4.9, -1.2); camp3.add(flag);
+  for (let k = 0; k < 3; k++){
+    const log = new THREE.Mesh(new THREE.BoxGeometry(1.4,.25,.25), flat(0x5a3a22));
+    log.position.set(1.2, .2, 1.1); log.rotation.y = k * Math.PI/3; camp3.add(log);
+  }
+  const flame = new THREE.Mesh(new THREE.ConeGeometry(.45, 1.3, 5), new THREE.MeshBasicMaterial({ color:0xffa21a }));
+  flame.position.set(1.2, .9, 1.1); camp3.add(flame);
+  const fire = new THREE.PointLight(0xff7a1a, 40, 22, 1.6); fire.position.set(1.2, 1.6, 1.1); camp3.add(fire);
+  fires.push({ fire, flame, seed:Math.random()*10 });
+  planet.userData.spin = .05 * side;
+
+  // the billboard: a floating screen with solar wings, turned to the camera
+  const board = new THREE.Group(); board.position.set(0, 4, 14); root.add(board);
+  const ar = camp.ar || 2940/1260, h = Math.min(30, 60 / ar), w = h * ar;
+  const local = location.protocol === 'file:';   // browsers block images in WebGL from a file: page
+  const tex = camp.img && !local ? loader.load(camp.img, t => { t.colorSpace = THREE.SRGBColorSpace; }, undefined, () => { const m = screens[i].material; m.map = artTexture('name', camp); m.needsUpdate = true; }) : artTexture(camp.img ? 'name' : camp.art, camp);
+  if (camp.img) tex.colorSpace = THREE.SRGBColorSpace;
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map:tex }));
+  screen.userData.camp = i; board.add(screen); screens.push(screen);
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(w+1.2, h+1.2, .8), flat(0x1c1d21));
+  frame.position.z = -.45; board.add(frame);
+  for (const s of [-1, 1]){
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(2.4,.3,.3), flat(0x777777)); arm.position.set(s*(w/2+1.8), 0, -.4); board.add(arm);
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(3.4, 6, .2), flat(0x23324a, { emissive:0x0a1020 })); wing.position.set(s*(w/2+4.6), 0, -.4); board.add(wing);
+  }
+  const ant = new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,3,4), flat(0xaaaaaa)); ant.position.set(w/2-1, h/2+2, -.4); board.add(ant);
+  const tip = new THREE.Mesh(new THREE.BoxGeometry(.5,.5,.5), new THREE.MeshBasicMaterial({ color:0xFF4A1C })); tip.position.set(w/2-1, h/2+3.6, -.4); board.add(tip);
+  board.userData.tip = tip;
+  board.lookAt(routeX(i*GAP), i*GAP - 40, 52);   // faces the camera's resting spot at this camp
+  board.userData.base = board.position.y;
+  return { root, planet, board };
+}
+const camps = CAMPS.map(makeCamp);
+document.fonts.load('32px "Press Start 2P"').then(() => {   // redraw the drawn boards once the face is in
+  camps.forEach((c, i) => { const local = location.protocol === 'file:'; if (!CAMPS[i].img || local){ const m = c.board.children[0].material; m.map = artTexture(CAMPS[i].img ? 'name' : CAMPS[i].art, CAMPS[i]); m.needsUpdate = true; } });
+});
+
+// ── planets we pass on the way, near the camera so they slide by fast ──
+const passers = [];
+{
+  // one planet in each gap between camps, on the side away from the next camp, well clear of the route
+  const kinds = [
+    { look:'ice',  type:'ice',  rings:false, moons:0 },
+    { look:'rose', type:'gas',  rings:true,  moons:0 },
+    { look:'lime', type:'rock', rings:false, moons:1 },
+    { look:'rust', type:'rock', rings:false, moons:0 },
+  ];
+  for (let k = 0; k < LAST; k++){
+    const y = (k + .5) * GAP, side = k % 2 ? -1 : 1, r = 2.6 + (k % 3) * 1.3, o = kinds[k % kinds.length];
+    const m = planetMesh(r, o.look, { ...o, seed:k * 3.1 + 1 });
+    m.position.set(routeX(y) + side * (62 + (k % 2) * 10), y, -6 - (k % 3) * 8);
+    m.userData.spin = .12 * side; scene.add(m); passers.push(m);
+  }
+  const giant = planetMesh(34, 'ice', { type:'gas', detail:4, seed:4 }); giant.position.set(-160, LAST * GAP * .55, -180); giant.userData.spin = .01; scene.add(giant); passers.push(giant);
+  const moon = planetMesh(13, 'slate', { type:'rock', detail:3, seed:9 }); moon.position.set(160, LAST * GAP * .12, -160); moon.userData.spin = -.02; scene.add(moon); passers.push(moon);
+}
+// ── little aliens that float by in the background: in saucers, or just drifting and waving ──
+function makeAlien(k){
+  const g = new THREE.Group(), skin = [0x8ee06a, 0x7ad0e0, 0xf0a0c8, 0xf2d36a][k % 4];
+  const body = new THREE.Mesh(new THREE.SphereGeometry(1.4, 16, 12), flat(skin)); body.scale.set(1, 1.1, 1); g.add(body);
+  for (const s of [-1, 1]){
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(.45, 12, 8), new THREE.MeshBasicMaterial({ color:0xffffff })); eye.position.set(s * .5, .35, 1.15); g.add(eye);
+    const pup = new THREE.Mesh(new THREE.SphereGeometry(.22, 8, 6), new THREE.MeshBasicMaterial({ color:0x111111 })); pup.position.set(s * .5, .35, 1.55); g.add(pup);
+    const ant = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, 1.1, 4), flat(skin)); ant.position.set(s * .5, 1.9, 0); ant.rotation.z = -s * .35; g.add(ant);
+    const bob = new THREE.Mesh(new THREE.SphereGeometry(.2, 8, 6), new THREE.MeshBasicMaterial({ color:0xFF4A1C })); bob.position.set(s * .72, 2.45, 0); g.add(bob);
+  }
+  const blush = new THREE.Mesh(new THREE.BoxGeometry(1.5, .12, .1), new THREE.MeshBasicMaterial({ color:0x111111 })); blush.position.set(0, -.25, 1.38); blush.scale.x = .35; g.add(blush);
+  g.userData.arms = [];
+  if (k % 2 === 0){   // in a saucer
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 2.2, .8, 20), flat(0xb8bcc8, { metalness:.3, roughness:.5 })); disc.position.y = -1.3; g.add(disc);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(3.3, .14, 4, 24), new THREE.MeshBasicMaterial({ color:0xD4FF2A })); rim.rotation.x = Math.PI / 2; rim.position.y = -1.2; g.add(rim);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(2.1, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color:0x9fd8ff, transparent:true, opacity:.22, depthWrite:false })); dome.position.y = -1; g.add(dome);
+  } else {            // drifting free, waving
+    for (const s of [-1, 1]){
+      const arm = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, 1.4, 6), flat(skin)); arm.geometry.translate(0, .7, 0);
+      arm.position.set(s * 1.25, -.2, 0); arm.rotation.z = -s * 1.1; g.add(arm); g.userData.arms.push(arm);
+    }
+  }
+  g.scale.setScalar(.9); scene.add(g); return g;
+}
+const aliens = Array.from({ length:4 }, (_, k) => makeAlien(k));
+function placeAlien(a, k, first){
+  const side = (k % 2 ? 1 : -1) * (Math.random() < .5 ? 1 : -1);
+  a.userData.y = (first ? k * 45 : cy + 70 + Math.random() * 60);
+  a.userData.side = side; a.userData.x = side * (55 + Math.random() * 25);
+  a.userData.z = -20 - Math.random() * 25; a.userData.vx = -side * (2 + Math.random() * 2); a.userData.ph = Math.random() * 6;
+}
+aliens.forEach((a, k) => placeAlien(a, k, true));
+
+// speed lines while travelling
+const STREAKS = 140, streakPos = new Float32Array(STREAKS * 6), streakSeed = [];
+for (let k = 0; k < STREAKS; k++) streakSeed.push({ x:(Math.random() - .5) * 110, z:-20 + Math.random() * 46, o:Math.random() * 110 });
+const streakGeo = new THREE.BufferGeometry(); streakGeo.setAttribute('position', new THREE.BufferAttribute(streakPos, 3));
+const streakMat = new THREE.LineBasicMaterial({ color:0xEDEDE8, transparent:true, opacity:0, fog:false });
+scene.add(new THREE.LineSegments(streakGeo, streakMat));
+
+// ── the ship: a small arcade fighter ──
+const ship = new THREE.Group(); scene.add(ship);
+{
+  const body = new THREE.Mesh(new THREE.BoxGeometry(1.3, 3.2, .9), flat(0xEDEDE8)); ship.add(body);
+  const nose = new THREE.Mesh(new THREE.ConeGeometry(.65, 1.6, 4), flat(0xFF4A1C)); nose.position.y = 2.4; nose.rotation.y = Math.PI/4; ship.add(nose);
+  const wing = new THREE.Mesh(new THREE.BoxGeometry(5.2, 1.1, .35), flat(0xD4FF2A)); wing.position.y = -.6; ship.add(wing);
+  for (const s of [-1,1]){
+    const gun = new THREE.Mesh(new THREE.BoxGeometry(.35, 1.6, .35), flat(0xEDEDE8)); gun.position.set(s*2.4, .2, 0); ship.add(gun);
+    const fin = new THREE.Mesh(new THREE.BoxGeometry(.3, 1.2, 1.1), flat(0xFF4A1C)); fin.position.set(s*.9, -1.4, .3); ship.add(fin);
+  }
+  const jet = new THREE.Mesh(new THREE.ConeGeometry(.5, 1.6, 5), new THREE.MeshBasicMaterial({ color:0xffb21a }));
+  jet.rotation.x = Math.PI; jet.position.y = -2.4; ship.add(jet); ship.userData.jet = jet;
+}
+
+// ── asteroids, shots, sparks ──
+const rockMat = flat(0x8a8780);
+const rocks = Array.from({ length:9 }, () => {
+  const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 0), rockMat); scene.add(m); return m;
+});
+function spawnRock(m, ahead){
+  const r = 1 + Math.random()*1.6; m.scale.set(r*(.8+Math.random()*.5), r, r*(.8+Math.random()*.4)); m.userData.r = r;
+  const y = cy + (ahead ? 30 + Math.random()*40 : -10 + Math.random()*70);
+  m.position.set(routeX(y) + (Math.random()-.5)*90, y, 1 + Math.random()*3);
+  m.userData.v = new THREE.Vector3((Math.random()-.5)*3, -1 - Math.random()*3, 0);
+  m.userData.s = new THREE.Vector3(Math.random(), Math.random(), Math.random()).multiplyScalar(1.5);
+}
+const shotMat = new THREE.MeshBasicMaterial({ color:0xD4FF2A });
+const shots = Array.from({ length:24 }, () => { const m = new THREE.Mesh(new THREE.BoxGeometry(.55, 2.2, .55), shotMat); m.visible = false; scene.add(m); return m; });
+const sparkGeo = new THREE.BufferGeometry(), SPARKS = 160;
+const sparkPos = new Float32Array(SPARKS*3), sparkVel = new Float32Array(SPARKS*3), sparkLife = new Float32Array(SPARKS);
+sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3));
+const sparks = new THREE.Points(sparkGeo, new THREE.PointsMaterial({ color:0xffa21a, size:2, sizeAttenuation:false })); scene.add(sparks);
+let sparkI = 0;
+function burst(p){
+  for (let k = 0; k < 24; k++){
+    const i = sparkI++ % SPARKS, a = Math.random()*Math.PI*2, s = 6 + Math.random()*16;
+    sparkPos.set([p.x, p.y, p.z], i*3); sparkVel.set([Math.cos(a)*s, Math.sin(a)*s, (Math.random()-.5)*6], i*3); sparkLife[i] = .4 + Math.random()*.4;
+  }
+}
+
+// ── state ──
+let cy = 0, target = 0, shipX = 0, shipTX = 0, vx = 0, playing = false, cool = 0, firing = false, cur = -1;
+let inv = 0, triple = 0, logOpen = false;
+rocks.forEach(m => spawnRock(m, false));
+const keys = {};
+
+function go(i){ target = Math.max(0, Math.min(LAST, i)) * GAP; }
+function step(d){ const i = Math.round(target / GAP) + d; if (i < 0 || i > LAST) return; go(i); sfx.blip(d > 0 ? 740 : 520); }
+function fire(){
+  if (cool > 0) return; cool = .16;
+  const guns = triple > 0 ? [[-2.4,-9],[0,0],[2.4,9]] : [[-2.4,0],[2.4,0]];
+  for (const [o, v] of guns){
+    const b = shots.find(m => !m.visible); if (!b) return;
+    b.visible = true; b.userData.vx = v; b.position.set(ship.position.x + o, ship.position.y + 1.4, ship.position.z);
+  }
+  sfx.laser();
+}
+function openCase(i){
+  const g = CAMPS[i].go[0];
+  if (/^case-/.test(g.href)) return openLog(i);
+  const a = document.createElement('a'); a.href = g.href; if (g.download) a.download = g.download;
+  document.body.append(a); a.click(); a.remove();
+}
+
+// ── card ──
+function showCard(i){
+  const c = CAMPS[i], card = $('#card');
+  card.classList.remove('on');
+  setTimeout(() => {
+    $('#cNo').textContent = `Camp ${c.no}`; $('#cName').textContent = c.name; $('#cSub').textContent = c.sub; $('#cText').textContent = c.text;
+    $('#cGo').innerHTML = c.go.map(g => `<a class="key${g.line?' line':''}" href="${g.href}"${g.download?` download="${g.download}"`:''}>${g.label}${g.enter?' <kbd>↵</kbd>':''}</a>`).join('');
+    card.querySelectorAll('a[href^="case-"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openLog(i); }));
+    card.classList.add('on');
+  }, 180);
+  $('#campNo').textContent = `${c.no} / ${String(LAST).padStart(2,'0')}`;
+  if (playing){
+    seen.add(i); store.set('oc-seen', [...seen]);
+    if (i > 0) unlock('first');
+    if (seen.size === CAMPS.length) unlock('all');
+    banner(i === 0 ? 'Ready' : i === LAST ? 'Final stage' : `Stage ${c.no}`, c.name);
+    if (wave !== i){ clearWave(); spawnWave(i); }
+  }
+}
+
+// ── HUD helpers ──
+const pad6 = n => String(n).padStart(6, '0');
+function addScore(n){
+  score += n; $('#score').textContent = pad6(score);
+  if (score > hi){ hi = score; store.set('oc-hi', hi); $('#hi').textContent = pad6(hi); }
+}
+let bannerT;
+function banner(small, big, ms = 1700){
+  $('#bSmall').textContent = small; $('#bBig').textContent = big;
+  const b = $('#banner'); b.classList.add('on'); clearTimeout(bannerT); bannerT = setTimeout(() => b.classList.remove('on'), ms);
+}
+
+// ── bugs that guard each work camp: they swing in, hover, then dive at you ──
+function makeBug(c1, c2){
+  const g = new THREE.Group(); g.userData.wings = [];
+  g.add(new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.3, .7), flat(c1)));
+  const head = new THREE.Mesh(new THREE.BoxGeometry(1, .7, .7), flat(c2)); head.position.y = -.95; g.add(head);
+  for (const s of [-1, 1]){
+    const eye = new THREE.Mesh(new THREE.BoxGeometry(.25, .25, .2), new THREE.MeshBasicMaterial({ color:0x000000 })); eye.position.set(s*.25, -1, .4); g.add(eye);
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1, .2), flat(c2)); wing.position.set(s*1.4, .2, 0); g.add(wing); g.userData.wings.push(wing);
+    const ant = new THREE.Mesh(new THREE.BoxGeometry(.15, .8, .15), flat(c1)); ant.position.set(s*.45, 1, 0); ant.rotation.z = -s*.4; g.add(ant);
+  }
+  g.scale.setScalar(1.15); g.visible = false; scene.add(g); return g;
+}
+const BUGPAL = [[0xD4FF2A, 0x2a2f3a], [0xFF4A1C, 0xEDEDE8], [0xEDEDE8, 0x3d6b8c]];
+const bugs = Array.from({ length:8 }, (_, k) => ({ m:makeBug(...BUGPAL[k % 3]), alive:false, mode:'off', t:0, sx:0, sy:0, tx:0 }));
+const cleared = new Set();
+let wave = -1, diveT = 0, eshotT = 0;
+const eshots = Array.from({ length:14 }, () => { const m = new THREE.Mesh(new THREE.BoxGeometry(.7, .7, .7), new THREE.MeshBasicMaterial({ color:0xFF4A1C })); m.visible = false; scene.add(m); return m; });
+const mallows = Array.from({ length:3 }, () => {
+  const g = new THREE.Group();
+  const puff = new THREE.Mesh(new THREE.CylinderGeometry(.9, .9, 1.2, 8), flat(0xfff6ea, { emissive:0x332a22 })); g.add(puff);
+  const stick = new THREE.Mesh(new THREE.BoxGeometry(.18, 2.4, .18), flat(0x8a5a32)); stick.position.y = -1.6; g.add(stick);
+  g.visible = false; scene.add(g); return g;
+});
+function slot(k){
+  const row = k < 5 ? 0 : 1, col = row ? k - 5 : k, n = row ? 3 : 5, y = wave * GAP + 34 - row * 5.5;
+  return { x:routeX(wave * GAP) + (col - (n - 1) / 2) * 6.5, y };
+}
+function spawnWave(i){
+  if (i < 1 || i >= LAST || cleared.has(i)) return;
+  wave = i; diveT = 3; eshotT = 2;
+  bugs.forEach((b, k) => { const s = slot(k); b.alive = true; b.mode = 'enter'; b.t = -k * .12; b.sx = s.x + (k % 2 ? 1 : -1) * 50; b.sy = s.y + 30; b.m.visible = true; b.m.position.set(b.sx, b.sy, 3); });
+}
+function clearWave(){ bugs.forEach(b => { b.alive = false; b.mode = 'off'; b.m.visible = false; }); eshots.forEach(e => e.visible = false); wave = -1; }
+function killBug(b){
+  b.alive = false; b.m.visible = false; burst(b.m.position); sfx.boom();
+  addScore(b.mode === 'dive' ? 600 : 300);
+  if (Math.random() < .3){ const m = mallows.find(x => !x.visible); if (m){ m.visible = true; m.position.copy(b.m.position); } }
+  if (wave >= 0 && !bugs.some(x => x.alive)){
+    cleared.add(wave); wave = -1; addScore(1000); banner('Wave clear', '+1000');
+    if (cleared.size >= LAST - 1) unlock('bug');
+  }
+}
+function hurt(){
+  // a hit never ends the run: the ship blinks, a few points drop, and you carry on
+  if (inv > 0) return;
+  inv = 1.6; burst(ship.position); sfx.boom();
+  const lost = Math.min(score, 200); if (lost){ score -= lost; $('#score').textContent = pad6(score); }
+  const l = $('#lives'); l.textContent = lost ? `−${lost}` : 'Ouch'; l.classList.remove('hurt'); void l.offsetWidth; l.classList.add('hurt');
+  clearTimeout(hurt.t); hurt.t = setTimeout(() => { l.textContent = ''; }, 1200);
+}
+
+// ── mission log: the case study, read inside the game ──
+const logEl = $('#log');
+let logPages = [], logPage = 0, logCamp = -1, typeTok = 0, typing = null;
+const caseCache = {};
+const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const txt = el => (el?.textContent || '').trim();
+async function loadCase(href){
+  if (caseCache[href]) return caseCache[href];
+  const res = await fetch(href); if (!res.ok) throw new Error(res.status);
+  const d = new DOMParser().parseFromString(await res.text(), 'text/html');
+  const imgsOf = el => el ? [...el.querySelectorAll('img')].map(i => ({ src:i.getAttribute('src'), alt:i.alt })) : [];
+  const pages = [{
+    label:'Briefing', title:d.querySelector('h1')?.getAttribute('aria-label') || '',
+    text:[txt(d.querySelector('.lead'))], facts:[...d.querySelectorAll('.facts > div')].map(x => [txt(x.querySelector('dt')), txt(x.querySelector('dd'))]),
+    imgs:imgsOf(d.querySelector('.cover')),
+  }];
+  d.querySelectorAll('main > section:not(.top)').forEach(sec => {
+    const label = txt(sec.querySelector('.sec-top span'));
+    pages.push({
+      label, title:txt(sec.querySelector('h2')) || label.replace(/^\(.\)\s*/, ''),
+      text:[...sec.querySelectorAll('.txt > p')].map(txt),
+      points:[...sec.querySelectorAll('.points li')].map(li => [txt(li.querySelector('b')), txt(li.querySelector('span'))]),
+      nums:[...sec.querySelectorAll('.nums > div')].map(x => [txt(x.querySelector('span')), txt(x.querySelector('b'))]),
+      imgs:imgsOf(sec),
+    });
+  });
+  return caseCache[href] = pages;
+}
+async function openLog(i){
+  const c = CAMPS[i], href = c.go[0].href;
+  logOpen = true; logCamp = i; firing = false; logEl.classList.add('on'); sfx.blip(990);
+  $('#logHead').textContent = `Mission log · Camp ${c.no} · ${c.name}`; closeZoom();
+  $('#logLabel').textContent = ''; $('#logTitle').textContent = 'Loading…'; $('#logSay').innerHTML = ''; $('#logExtra').innerHTML = ''; $('#logMedia').innerHTML = '';
+  try { logPages = await loadCase(href); } catch {
+    $('#logTitle').textContent = 'Signal lost'; $('#logSay').innerHTML = '<p>로그를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; return;
+  }
+  if (!logOpen || logCamp !== i) return;
+  logPage = 0; renderLog(); $('#logNext').focus();
+}
+function closeZoom(){ $('#zoom').classList.remove('on'); }
+function closeLog(){ closeZoom(); logOpen = false; logEl.classList.remove('on'); typeTok++; typing = null; }
+function renderLog(){
+  const p = logPages[logPage];
+  $('#logLabel').textContent = p.label; $('#logTitle').textContent = p.title;
+  const rows = list => list?.length ? `<ul>${list.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>` : '';
+  $('#logExtra').innerHTML = rows(p.facts) + rows(p.points) +
+    (p.nums?.length ? `<div class="stat">${p.nums.map(([a, b]) => `<div><span>${esc(a)}</span><i data-w="${parseFloat(b) || 100}"></i><em>${esc(b)}</em></div>`).join('')}</div>` : '');
+  requestAnimationFrame(() => requestAnimationFrame(() => $('#logExtra').querySelectorAll('.stat i').forEach(el => el.style.width = el.dataset.w + '%')));
+  const media = $('#logMedia'), imgs = p.imgs || [];
+  media.classList.toggle('row', imgs.length >= 4);
+  media.innerHTML = imgs.map(m => `<img src="${esc(m.src)}" alt="${esc(m.alt)}">`).join('');
+  media.scrollTop = 0; document.querySelector('.log__text').scrollTop = 0;
+  $('#logPage').textContent = `Page ${logPage + 1} / ${logPages.length}`;
+  $('#logPrev').disabled = logPage === 0;
+  $('#logNext').textContent = logPage === logPages.length - 1 ? 'Done ✓' : 'Next ▶';
+  if (logPage === logPages.length - 1) unlock('read');
+  typeOut(p.text.filter(Boolean));
+}
+function typeOut(lines){
+  const tok = ++typeTok, box = $('#logSay'); box.innerHTML = '';
+  const ps = lines.map(() => { const el = document.createElement('p'); box.append(el); return el; });
+  const fill = () => { ps.forEach((el, i) => { el.textContent = lines[i]; el.classList.remove('typing'); }); typing = null; };
+  if (still || !lines.length){ fill(); return; }
+  typing = { finish(){ typeTok++; fill(); } };
+  let li = 0, ci = 0;
+  const tick = () => {
+    if (tok !== typeTok) return;
+    if (li >= lines.length){ typing = null; return; }
+    const el = ps[li]; el.classList.add('typing'); ci += 2; el.textContent = lines[li].slice(0, ci);
+    if (ci % 8 === 0) sfx.tick();
+    if (ci >= lines[li].length){ el.classList.remove('typing'); li++; ci = 0; setTimeout(tick, 180); } else setTimeout(tick, 16);
+  };
+  tick();
+}
+function logNext(){ if (typing){ typing.finish(); return; } if (logPage < logPages.length - 1){ logPage++; renderLog(); sfx.blip(700); } else closeLog(); }
+function logPrev(){ if (typing) typing.finish(); if (logPage > 0){ logPage--; renderLog(); sfx.blip(520); } }
+$('#logNext').addEventListener('click', logNext); $('#logPrev').addEventListener('click', logPrev); $('#logClose').addEventListener('click', closeLog);
+$('#logSay').addEventListener('click', () => typing?.finish());
+$('#logMedia').addEventListener('click', e => { const im = e.target.closest('img'); if (!im) return; $('#zoomImg').src = im.src; $('#zoomImg').alt = im.alt; $('#zoom').classList.add('on'); $('#zoom').focus(); sfx.blip(880); });
+$('#zoom').addEventListener('click', () => { closeZoom(); $('#logNext').focus(); });
+
+// ── menu and panels ──
+const menuBtns = [...document.querySelectorAll('#menu button, #menu a')];
+let sel = 0;
+function mark(i){ sel = (i + menuBtns.length) % menuBtns.length; menuBtns.forEach((b,k) => b.toggleAttribute('aria-current', k === sel)); }
+mark(0);
+menuBtns.forEach((b, k) => { b.addEventListener('mouseenter', () => mark(k)); b.addEventListener('focus', () => mark(k)); });
+let panel = null;
+function openPanel(id){
+  if (id === 'map') $('#mapList').innerHTML = CAMPS.map((c,i) => `<li><button data-warp="${i}"><i>${c.no}</i><span><b>${c.name}</b><small>${c.sub}</small></span><em>${seen.has(i)?'Visited':''}</em></button></li>`).join('');
+  if (id === 'ach') $('#achList').innerHTML = ACH.map(a => `<li class="${got.has(a.id)?'got':'no'}"><div class="row"><i>${got.has(a.id)?'★':'☆'}</i><span><b>${a.name}</b><small>${a.text}</small></span><em>${got.has(a.id)?'Unlocked':'Locked'}</em></div></li>`).join('');
+  panel = $('#p-' + id); panel.classList.add('on'); panel.querySelector('[data-close]').focus();
+}
+function closePanel(){ if (!panel) return; panel.classList.remove('on'); panel = null; menuBtns[sel].focus(); }
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closePanel));
+document.querySelectorAll('.panel').forEach(p => p.addEventListener('click', e => { if (e.target === p) closePanel(); }));
+$('#mapList').addEventListener('click', e => { const b = e.target.closest('[data-warp]'); if (!b) return; closePanel(); start(); go(+b.dataset.warp); });
+
+function start(){
+  playing = true; document.body.classList.add('playing'); unlock('launch'); sfx.blip(880);
+  cur = -1; cv.focus?.();
+}
+function toMenu(){ playing = false; document.body.classList.remove('playing'); mark(sel); menuBtns[sel].focus(); }
+function act(name){
+  if (name === 'start') start();
+  else if (name === 'sound') $('#soundBtn').textContent = sfx.toggle() ? 'Sound on' : 'Sound off';
+  else openPanel(name === 'ach' ? 'ach' : name);
+}
+$('#menu').addEventListener('click', e => { const b = e.target.closest('button'); if (b) act(b.dataset.act); });
+
+// ── input ──
+addEventListener('keydown', e => {
+  if (panel){ if (e.key === 'Escape') closePanel(); return; }
+  if (logOpen){
+    if ($('#zoom').classList.contains('on')){ if (['Escape','Enter','Space'].includes(e.code)){ closeZoom(); $('#logNext').focus(); e.preventDefault(); } return; }
+    if (e.key === 'Escape') closeLog();
+    else if (['ArrowLeft','KeyA'].includes(e.code)){ logPrev(); e.preventDefault(); }
+    else if (['ArrowRight','KeyD','Space'].includes(e.code) || (e.code === 'Enter' && !e.target.closest?.('a,button'))){ logNext(); e.preventDefault(); }
+    return;
+  }
+  if (!playing){
+    if (e.key === 'ArrowDown'){ mark(sel+1); menuBtns[sel].focus(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp'){ mark(sel-1); menuBtns[sel].focus(); e.preventDefault(); }
+    else if (e.key === 'Enter' && document.activeElement === document.body){ menuBtns[sel].click(); }
+    return;
+  }
+  keys[e.code] = true;
+  if (['ArrowUp','KeyW','PageUp'].includes(e.code)){ step(1); e.preventDefault(); }
+  else if (['ArrowDown','KeyS','PageDown'].includes(e.code)){ step(-1); e.preventDefault(); }
+  else if (e.code === 'Space'){ firing = true; e.preventDefault(); }
+  else if (e.code === 'Enter' && !e.target.closest?.('a,button')){ const i = Math.round(cy / GAP); if (Math.abs(cy - i*GAP) < 10) openCase(i); }
+  else if (e.key === 'Escape') toMenu();
+  else if (/^Digit[1-5]$/.test(e.code)) go(+e.code.slice(5) - 1);
+});
+addEventListener('keyup', e => { keys[e.code] = false; if (e.code === 'Space') firing = false; });
+
+let wheelAcc = 0, wheelT = 0;
+addEventListener('wheel', e => {
+  if (!playing || panel || logOpen) return;
+  const now = performance.now(); if (now - wheelT > 260) wheelAcc = 0;
+  wheelAcc += e.deltaY;
+  if (Math.abs(wheelAcc) > 50 && now - wheelT > 420){ step(wheelAcc < 0 ? 1 : -1); wheelT = now; wheelAcc = 0; }
+}, { passive:true });
+
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function boardAt(x, y){
+  ndc.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera);
+  const h = ray.intersectObjects(screens)[0]; return h ? h.object.userData.camp : -1;
+}
+let ptrX = null, ptrY = null, touchY = null, touchT = 0;
+const shipPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -3), hitP = new THREE.Vector3();
+cv.addEventListener('pointermove', e => {
+  if (!playing) return;
+  ptrX = e.clientX; ptrY = e.clientY;
+  if (e.pointerType === 'mouse') cv.classList.toggle('aim', boardAt(e.clientX, e.clientY) >= 0);
+});
+cv.addEventListener('pointerdown', e => {
+  if (!playing) return;
+  if (e.pointerType !== 'mouse'){ touchY = e.clientY; touchT = performance.now(); ptrX = e.clientX; ptrY = e.clientY; return; }
+  const b = boardAt(e.clientX, e.clientY);
+  if (b >= 0) openCase(b); else { firing = true; fire(); }
+});
+cv.addEventListener('pointerup', e => {
+  firing = false;
+  if (e.pointerType === 'mouse' || touchY === null) return;
+  const dy = e.clientY - touchY, quick = performance.now() - touchT < 400;
+  if (Math.abs(dy) > 50) step(dy < 0 ? 1 : -1);
+  else if (quick){ const b = boardAt(e.clientX, e.clientY); if (b >= 0) openCase(b); }
+  touchY = null;
+});
+cv.addEventListener('pointerleave', () => { firing = false; });
+$('#pad').addEventListener('pointerdown', e => {
+  const b = e.target.closest('[data-pad]'); if (!b) return; e.preventDefault();
+  if (b.dataset.pad === 'next') step(1); else if (b.dataset.pad === 'prev') step(-1); else { firing = true; fire(); }
+});
+$('#pad').addEventListener('pointerup', () => { firing = false; });
+
+// ── loop ──
+const clock = new THREE.Clock(); let t = 0;
+const tmp = new THREE.Vector3();
+function frame(){
+  const dt = Math.min(clock.getDelta(), .05); t += dt;
+
+  // travel between camps; on the title screen drift slowly upward and back
+  if (!playing && !still) target = (Math.sin(t * .06 - 1.57) * .5 + .5) * LAST * GAP * .35;
+  cy += (target - cy) * (1 - Math.exp(-dt * (still ? 20 : 2.4)));
+  const speed = Math.abs(target - cy), live = playing && !logOpen && !panel;
+  const cx = routeX(cy), lean = slopeX(cy);
+  inv = Math.max(0, inv - dt); triple = Math.max(0, triple - dt);
+
+  // ship steering
+  if (live){
+    const k = (keys.ArrowLeft || keys.KeyA ? -1 : 0) + (keys.ArrowRight || keys.KeyD ? 1 : 0);
+    if (k) { shipTX += k * 38 * dt; ptrX = null; }
+    else if (ptrX !== null){
+      // aim at the spot under the cursor on the ship's own plane, so the ship sits right under the pointer
+      // the two ends of the ship's lane, as seen on screen; the cursor's x between them is where the ship goes
+      const base = routeX(cy - 15), y = cy - 15;
+      const a = hitP.set(base - 40, y, 3).project(camera).x, b = new THREE.Vector3(base + 40, y, 3).project(camera).x;
+      const nx = ptrX / innerWidth * 2 - 1;
+      if (Math.abs(b - a) > 1e-4) shipTX = -40 + (nx - a) / (b - a) * 80;
+    }
+    shipTX = Math.max(-40, Math.min(40, shipTX));
+  } else shipTX = Math.sin(t * .5) * 10;
+  const px = shipX; shipX += (shipTX - shipX) * (1 - Math.exp(-dt * 16)); vx = (shipX - px) / Math.max(dt, 1e-4);
+  const sx = routeX(cy - 15) + shipX;
+  ship.position.set(sx, cy - 15 + Math.sin(t*2)*.3, 3);
+  ship.rotation.set(-.25, vx * -.012 - lean * .2, vx * -.012 - lean * .35);
+  ship.visible = inv > 0 ? Math.floor(t * 14) % 2 === 0 : true;
+  const jet = ship.userData.jet; jet.scale.set(1, .8 + Math.random()*.5 + Math.min(speed, 40)*.04, 1);
+
+  // camera rides behind the ship, looking up the route
+  // near a camp the camera squares up on its billboard, so the work sits in the middle of the screen
+  const nc = Math.max(0, Math.min(LAST, Math.round(cy / GAP))), lock = Math.max(0, 1 - Math.abs(cy - nc * GAP) / (GAP * .45));
+  const ease = lock * lock * (3 - 2 * lock), campX = routeX(nc * GAP);
+  const camX = routeX(cy - 15) + (campX - routeX(cy - 15)) * ease, lookX = routeX(cy + 12) + (campX - routeX(cy + 12)) * ease;
+  camera.position.set(camX + shipX * .12 * (1 - ease), cy - 40, 52);
+  camera.lookAt(lookX + shipX * .08 * (1 - ease), cy + 8 + (nc * GAP + 4 - cy - 8) * ease, 14 * ease);   // settles on the board's centre
+  camera.rotateZ(-lean * .3 * (1 - ease));
+  const fov = baseFov + Math.min(speed, 60) * .14;
+  if (Math.abs(camera.fov - fov) > .01){ camera.fov = fov; camera.updateProjectionMatrix(); }
+
+  // speed lines and passing planets
+  const sp = Math.min(speed / 30, 1);
+  streakMat.opacity = still ? 0 : sp * .8;
+  if (sp > .02) streakSeed.forEach((k, i) => {
+    k.o = (k.o - speed * dt * 1.6 + 1100) % 110;
+    const y = cy - 30 + k.o, x = routeX(y) + k.x, len = 2 + speed * .5;
+    streakPos.set([x, y, k.z, x, y + len, k.z], i * 6);
+  });
+  streakGeo.attributes.position.needsUpdate = true;
+  const orbit = p => p.userData.moons?.forEach(mo => { const o = mo.userData.orbit, a = o.a + t * o.s; mo.position.set(Math.cos(a) * o.d, Math.sin(a) * o.d * o.tilt, Math.sin(a) * o.d); });
+  passers.forEach(m => { m.rotation.y += m.userData.spin * dt; orbit(m); });
+  aliens.forEach((a, k) => {
+    const u = a.userData; u.x += u.vx * dt;
+    if (u.y < cy - 60 || Math.abs(u.x) > 110) placeAlien(a, k, false);
+    a.position.set(routeX(u.y) + u.x, u.y + Math.sin(t * 1.3 + u.ph) * 1.5, u.z);
+    a.rotation.set(Math.sin(t * .9 + u.ph) * .15, -u.side * .4 + Math.sin(t * .7 + u.ph) * .3, Math.sin(t * 1.1 + u.ph) * .2);
+    u.arms?.forEach((arm, j) => { arm.rotation.z = (j ? -1 : 1) * (1.1 + Math.sin(t * 6 + u.ph + j * Math.PI) * .5); });
+  });
+  camps.forEach(c => orbit(c.planet));
+
+  // star parallax
+  farStars.position.y = cy * .82; nearStars.position.y = cy * .45;
+
+  // camps idle
+  camps.forEach((c, i) => {
+    c.planet.rotation.y += c.planet.userData.spin * dt;
+    c.board.position.y = c.board.userData.base + Math.sin(t * .8 + i) * .5;
+    c.board.userData.tip.visible = Math.sin(t * 5 + i) > 0;
+  });
+  fires.forEach(f => {
+    const k = .75 + Math.sin(t*14 + f.seed)*.15 + Math.random()*.2;
+    f.fire.intensity = 40 * k; f.flame.scale.set(1, k, 1);
+  });
+
+  // shooting
+  cool -= dt;
+  if (live && firing) fire();
+  shots.forEach(b => {
+    if (!b.visible) return;
+    b.position.y += 95 * dt; b.position.x += (b.userData.vx || 0) * dt;
+    if (b.position.y > cy + 70) { b.visible = false; return; }
+    for (const g of bugs){
+      if (g.alive && Math.hypot(g.m.position.x - b.position.x, g.m.position.y - b.position.y) < 2){ b.visible = false; killBug(g); return; }
+    }
+    for (const r of rocks){
+      if (Math.hypot(r.position.x - b.position.x, r.position.y - b.position.y) < r.userData.r + 1.6){
+        b.visible = false; burst(r.position); spawnRock(r, true); sfx.boom();
+        addScore(100); hits++;
+        if (hits >= 20) unlock('shot');
+        break;
+      }
+    }
+  });
+  rocks.forEach(r => {
+    r.position.addScaledVector(r.userData.v, dt);
+    r.rotation.x += r.userData.s.x * dt; r.rotation.y += r.userData.s.y * dt;
+    if (r.position.y < cy - 34 || r.position.y > cy + 90 || Math.abs(r.position.x - routeX(r.position.y)) > 46) spawnRock(r, r.position.y < cy);
+  });
+  // the bug wave
+  if (wave >= 0 && live){
+    const alive = bugs.filter(b => b.alive);
+    diveT -= dt; eshotT -= dt;
+    if (diveT <= 0){ const f = alive.filter(b => b.mode === 'form'); const b = f[Math.random() * f.length | 0];
+      if (b){ b.mode = 'dive'; b.t = 0; b.sx = b.m.position.x; b.sy = b.m.position.y; b.tx = ship.position.x; } diveT = 1.3 + Math.random() * 1.5; }
+    if (eshotT <= 0){ const b = alive[Math.random() * alive.length | 0], e = eshots.find(x => !x.visible);
+      if (b && e){ e.visible = true; e.position.copy(b.m.position); e.position.z = 3; } eshotT = .8 + Math.random() * 1; }
+    bugs.forEach((b, k) => {
+      if (!b.alive) return;
+      const s = slot(k), m = b.m; b.t += dt;
+      m.userData.wings.forEach((w, j) => { w.rotation.y = Math.sin(t * 16 + k) * .6 * (j ? 1 : -1); });
+      if (b.mode === 'enter'){
+        const u = Math.min(1, Math.max(0, b.t) / 1.6), e = 1 - Math.pow(1 - u, 3);
+        m.position.set(b.sx + (s.x - b.sx) * e + Math.sin(u * Math.PI) * 9 * (k % 2 ? -1 : 1), b.sy + (s.y - b.sy) * e, 3);
+        m.rotation.z = (1 - e) * Math.PI * (k % 2 ? 1 : -1);
+        if (u >= 1){ b.mode = 'form'; m.rotation.z = 0; }
+      } else if (b.mode === 'form'){
+        m.position.set(s.x + Math.sin(t * 1.2) * 3, s.y + Math.sin(t * 2 + k) * .4, 3);
+      } else if (b.mode === 'dive'){
+        const u = b.t / 2.4;
+        m.position.set(b.sx + (b.tx - b.sx) * Math.min(1, u * 1.25) + Math.sin(u * Math.PI * 2) * 7, b.sy - u * (b.sy - (cy - 42)), 3);
+        m.rotation.z = Math.sin(u * Math.PI * 2) * .7;
+        if (u >= 1){ b.mode = 'enter'; b.t = 0; b.sx = s.x; b.sy = s.y + 30; }
+      }
+      if (Math.hypot(m.position.x - ship.position.x, m.position.y - ship.position.y) < 2.6 && inv <= 0){ b.alive = false; m.visible = false; burst(m.position); hurt(); if (!bugs.some(x => x.alive)){ wave = -1; } }
+    });
+  }
+  eshots.forEach(e => {
+    if (!e.visible) return;
+    if (live) e.position.y -= 30 * dt;
+    e.rotation.z += dt * 6;
+    if (e.position.y < cy - 42){ e.visible = false; return; }
+    if (live && Math.hypot(e.position.x - ship.position.x, e.position.y - ship.position.y) < 1.8){ e.visible = false; hurt(); }
+  });
+  mallows.forEach(m => {
+    if (!m.visible) return;
+    if (live) m.position.y -= 7 * dt;
+    m.rotation.z = Math.sin(t * 3) * .4;
+    if (m.position.y < cy - 42){ m.visible = false; return; }
+    if (live && Math.hypot(m.position.x - ship.position.x, m.position.y - ship.position.y) < 3){
+      m.visible = false; triple = 8; sfx.chime(); banner('Marshmallow', 'Triple shot', 1200);
+    }
+  });
+
+  for (let i = 0; i < SPARKS; i++){
+    if (sparkLife[i] > 0){
+      sparkLife[i] -= dt;
+      for (let a = 0; a < 3; a++) sparkPos[i*3+a] += sparkVel[i*3+a] * dt;
+      if (sparkLife[i] <= 0) sparkPos[i*3+2] = -999;
+    }
+  }
+  sparkGeo.attributes.position.needsUpdate = true;
+
+  // arrive at a camp: show its card
+  const near = Math.round(cy / GAP);
+  if (near !== cur && Math.abs(cy - near*GAP) < 9){ cur = near; showCard(near); }
+  else if (near === cur && Math.abs(cy - near*GAP) > 14){ cur = -1; $('#card').classList.remove('on'); clearWave(); }
+
+  renderer.setRenderTarget(rt); renderer.render(scene, camera);
+  renderer.setRenderTarget(null); renderer.render(postScene, postCam);
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>
