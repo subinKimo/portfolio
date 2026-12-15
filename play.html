@@ -189,6 +189,19 @@ kbd.k{display:inline-block;min-width:28px;padding:3px 7px;border:1px solid #444;
   .log__body.wide #logExtra{grid-column:2;grid-row:1 / span 3}
   .log__body.wide #logExtra ul:first-child{margin-top:-11px}.log__body.wide #logExtra ul:first-child li:first-child{border-top:0}
 }
+/* two or three pictures: side by side across the top, each shown whole */
+.thumbs{display:flex;gap:10px;justify-content:center}
+.thumbs button{all:unset;cursor:pointer;width:96px;height:56px;border:1px solid #2a2a2a;background:#141414;opacity:.55;transition:opacity .15s,border-color .15s}
+.thumbs button img{width:100%;height:100%;object-fit:cover;border:0;animation:none;cursor:pointer}
+.thumbs button:hover,.thumbs button[aria-current=true]{opacity:1;border-color:var(--lime)}
+.thumbs button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+@media (max-width:860px){.thumbs{display:none}.log__media.set .big{display:none}.log__media.set .all{display:grid;gap:16px}}
+@media (min-width:861px){.log__media.set .all{display:none}}
+@media (min-width:861px){
+  .log__body.wide .log__media.set{grid-template-rows:minmax(0,1fr) auto;align-content:stretch;overflow:hidden;gap:12px}
+  .log__body.wide .log__media.set .big{height:100%;min-height:0;object-fit:contain;border:0;background:#0d0d0d}
+  .log__body.wide.tall{grid-template-rows:minmax(0,68%) minmax(0,1fr)}
+}
 @media (min-width:861px){.log__media.one{grid-auto-rows:minmax(0,1fr);align-content:stretch}.log__media.one img{height:100%;min-height:0;object-fit:contain;border:0;background:#0d0d0d}}
 @keyframes scan{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @media (max-width:860px){.log__body{grid-template-columns:1fr;overflow:auto}.log__text{overflow:visible;border-right:0}.log__media{overflow:visible}.log li,.stat div{grid-template-columns:90px 1fr}.stat em{display:none}}
@@ -988,10 +1001,15 @@ function renderLog(){
     (p.nums?.length ? `<div class="stat">${p.nums.map(([a, b]) => `<div><span>${esc(a)}</span><i data-w="${parseFloat(b) || 100}"></i><em>${esc(b)}</em></div>`).join('')}</div>` : '');
   requestAnimationFrame(() => requestAnimationFrame(() => $('#logExtra').querySelectorAll('.stat i').forEach(el => el.style.width = el.dataset.w + '%')));
   const media = $('#logMedia'), imgs = p.imgs || [];
-  media.classList.toggle('row', imgs.length >= 4); media.classList.toggle('one', imgs.length === 1);
+  media.classList.toggle('row', imgs.length >= 4); media.classList.toggle('one', imgs.length === 1); media.classList.toggle('set', imgs.length === 2 || imgs.length === 3);
   document.querySelector('.log__body').classList.toggle('solo', !imgs.length);   // text-only pages use the full width
-  media.innerHTML = imgs.map(m => `<img src="${esc(m.src)}" alt="${esc(m.alt)}">`).join('');
-  const body = document.querySelector('.log__body'); body.classList.remove('wide');
+  const tag = m => `<img src="${esc(m.src)}" alt="${esc(m.alt)}">`;
+  media.innerHTML = (imgs.length === 2 || imgs.length === 3)
+    // a set: one big picture with thumbnails to switch (phones get them stacked instead)
+    ? `<img class="big" src="${esc(imgs[0].src)}" alt="${esc(imgs[0].alt)}"><div class="thumbs">${imgs.map((m, k) => `<button type="button" aria-label="${k + 1}번째 이미지 보기" aria-current="${k === 0}" data-k="${k}">${tag(m)}</button>`).join('')}</div><div class="all">${imgs.map(tag).join('')}</div>`
+    : imgs.map(tag).join('');
+  const body = document.querySelector('.log__body'); body.classList.remove('wide', 'tall');
+  if (imgs.length === 2 || imgs.length === 3) body.classList.add('wide', 'tall');   // a set of pictures takes the top, the text goes under
   if (imgs.length === 1){   // a wide single picture gets the top of the log
     const im = media.querySelector('img'), pg = logPage, check = () => { if (pg === logPage && im.naturalWidth / im.naturalHeight > 1.7) body.classList.add('wide'); };
     im.complete ? check() : im.addEventListener('load', check, { once:true });
@@ -1023,7 +1041,10 @@ function logNext(){ if (typing){ typing.finish(); return; } if (logPage < logPag
 function logPrev(){ if (typing) typing.finish(); if (logPage > 0){ logPage--; renderLog(); sfx.blip(520); } }
 $('#logNext').addEventListener('click', logNext); $('#logPrev').addEventListener('click', logPrev); $('#logClose').addEventListener('click', closeLog);
 $('#logSay').addEventListener('click', () => typing?.finish());
-$('#logMedia').addEventListener('click', e => { const im = e.target.closest('img'); if (!im) return; $('#zoomImg').src = im.src; $('#zoomImg').alt = im.alt; $('#zoom').classList.add('on'); $('#zoom').focus(); sfx.blip(880); });
+$('#logMedia').addEventListener('click', e => {
+  const th = e.target.closest('.thumbs button');
+  if (th){ const big = $('#logMedia .big'), im = th.querySelector('img'); big.src = im.src; big.alt = im.alt; $('#logMedia').querySelectorAll('.thumbs button').forEach(b => b.setAttribute('aria-current', b === th)); return; }
+  const im = e.target.closest('img'); if (!im) return; $('#zoomImg').src = im.src; $('#zoomImg').alt = im.alt; $('#zoom').classList.add('on'); $('#zoom').focus(); sfx.blip(880); });
 $('#zoom').addEventListener('click', () => { closeZoom(); $('#logNext').focus(); });
 
 // ── menu and panels ──
