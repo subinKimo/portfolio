@@ -854,13 +854,15 @@ function burst(p){
 }
 
 // ── state ──
-let cy = 0, target = 0, shipX = 0, shipTX = 0, vx = 0, playing = false, cool = 0, firing = false, cur = -1, trip = null, vel = 0;
+let cy = 0, target = 0, shipX = 0, shipTX = 0, vx = 0, playing = false, cool = 0, firing = false, cur = -1, trip = null, vel = 0, intro = 0, introT0 = 0;
 let inv = 0, triple = 0, logOpen = false;
 rocks.forEach(m => spawnRock(m, false));
 const keys = {};
 
 // a trip between camps is a fixed-length cruise (about 3.6 s a camp), not an instant jump
+function endIntro(){ if (intro > 0 || camps[0].board.scale.x < 1){ intro = 0; camps[0].board.scale.setScalar(1); } }
 function go(i){
+  endIntro();
   const to = Math.max(0, Math.min(LAST, i)) * GAP, n = Math.abs(to - cy) / GAP;
   target = to;
   if (n < .05){ trip = null; return; }
@@ -1096,13 +1098,18 @@ $('#mapList').addEventListener('click', e => { const b = e.target.closest('[data
 
 function start(){
   playing = true; document.body.classList.add('playing'); unlock('launch'); sfx.blip(880);
+  // launch: an empty sky, the ship flies in, then the base camp screen powers on and its card comes up
+  if (!still){ intro = 1.7; introT0 = t; camps[0].board.scale.setScalar(.01); $('#card').classList.remove('on'); banner('Launch', 'Orbit Camp', 900); }
   if (coarse){
-    setTimeout(() => banner('Steer with the stick', 'Ready', 2000), 600);
+    setTimeout(() => banner('Steer with the stick', 'Ready', 2000), 2300);
     const el = document.documentElement;   // Android allows a landscape lock only in full screen; iOS ignores this
     el.requestFullscreen?.().then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
   }
   cur = -1; cv.focus?.();
 }
+// any key or tap during the launch skips it
+const skipIntro = () => { if (intro > 0 && t - introT0 > .2) endIntro(); };
+addEventListener('keydown', skipIntro); addEventListener('pointerdown', skipIntro);
 function toMenu(){ playing = false; document.body.classList.remove('playing'); mark(sel); menuBtns[sel].focus(); }
 function act(name){
   if (name === 'start') start();
@@ -1243,7 +1250,8 @@ function frame(){
   } else shipTX = Math.sin(t * .5) * 10;
   const px = shipX; shipX += (shipTX - shipX) * (1 - Math.exp(-dt * 16)); vx = (shipX - px) / Math.max(dt, 1e-4);
   const sx = routeX(cy - 15) + shipX;
-  ship.position.set(sx, cy - 15 + Math.sin(t*2)*.3, 3);
+  const fly = intro > 0 ? Math.min(1, (t - introT0) / .9) : 1, rise = 1 - Math.pow(1 - fly, 3);
+  ship.position.set(sx, cy - 15 + Math.sin(t*2)*.3 - (1 - rise) * 30, 3);
   ship.rotation.set(-.25, vx * -.012 - lean * .2, vx * -.012 - lean * .35);
   ship.visible = inv > 0 ? Math.floor(t * 14) % 2 === 0 : true;
   if (ouchT > 0){   // the "Ouch" rides beside the ship, not up in the corner
@@ -1393,7 +1401,8 @@ function frame(){
 
   // arrive at a camp: show its card
   const near = Math.round(cy / GAP);
-  if (near !== cur && Math.abs(cy - near*GAP) < 9){ cur = near; showCard(near); }
+  if (intro > 0){ intro -= dt; const e = t - introT0; camps[0].board.scale.setScalar(e < 1 ? .01 : Math.min(1, .01 + (e - 1) * 3)); if (intro <= 0) endIntro(); }   // the screen powers on
+  if (near !== cur && intro <= 0 && Math.abs(cy - near*GAP) < 9){ cur = near; showCard(near); }
   else if (near === cur && Math.abs(cy - near*GAP) > 14){ cur = -1; $('#card').classList.remove('on'); clearWave(); }
 
   renderer.setRenderTarget(rt); renderer.render(scene, camera);
