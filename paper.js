@@ -109,12 +109,17 @@ function start() {
 
       // folded dart: centre crease is the keel, the sides become wings, the top a nose
       vec3 plane(vec2 p){
+        // a dart: the centre third folds down into a keel, the rest opens into wings
+        // that widen toward the tail; the top of the sheet closes into a sharp nose
         float s=p.x/(uSize.x*.5), t=p.y/uSize.y+.5, a=abs(s), sg=sign(s);
-        float taper=clamp(1.-t*.96,.03,1.), k=.3, x, z;
-        float y=(t-.5)*uSize.y*.9;
-        if(a<k){ x=sg*a*.05*taper; z=-(1.-a/k)*.62*taper; }
-        else { x=sg*(k*.05+(a-k)*uSize.x*.66)*taper; z=(a-k)*.32*taper; }
-        z+=sin(y*2.4+uTime*9.)*.035;
+        float nose=smoothstep(0.,.18,1.-t);
+        float span=(1.-t)*.9+.04;
+        float k=.34, x, z;
+        float y=(t-.5)*uSize.y*.95;
+        float keel=.62*nose;
+        if(a<k){ float f=a/k; x=sg*(.02+f*.03)*nose; z=-keel*(1.-f); }
+        else { float w=(a-k)/(1.-k); x=sg*(.05*nose+w*uSize.x*.6*span); z=w*w*.12+w*.3*span; }
+        z+=sin(y*2.2-uTime*10.)*.022*span;
         return vec3(x,y,z);
       }
       float ridges(vec3 q){ return abs(snoise(q))*.55+abs(snoise(q*2.1+7.))*.3+abs(snoise(q*4.3+3.))*.15; }
@@ -177,16 +182,22 @@ function start() {
   // ── intro: the plane flies in on a curve, then opens flat ──
   const f = { p: 0 };
   const path = t => {
-    const a = new THREE.Vector3(-visW * .75, -visH * .55, 3), b = new THREE.Vector3(-visW * .1, visH * .55, 1.5), e = new THREE.Vector3(0, .1, 0);
+    // in low from the bottom left, a lift, then a glide up into the centre
+    const a = new THREE.Vector3(-visW * .8, -visH * .35, 2.5), b = new THREE.Vector3(-visW * .42, -visH * .32, 1.2), e = new THREE.Vector3(0, .1, 0);
     const m = 1 - t; return a.clone().multiplyScalar(m * m).add(b.clone().multiplyScalar(2 * m * t)).add(e.clone().multiplyScalar(t * t));
   };
+  fly.rotation.order = 'ZXY';
   const placeFly = () => {
     const pos = path(f.p), ahead = path(Math.min(1, f.p + .01));
     fly.position.copy(pos);
     const dir = ahead.sub(pos);
+    const air = u.uPlane.value;
     const heading = Math.atan2(dir.y, dir.x) - Math.PI / 2;
-    const open = 1 - u.uPlane.value;
-    fly.rotation.set(-1.05 * (1 - open), .35 * Math.sin(f.p * 6) * (1 - open), heading * (1 - open));
+    // roll onto its side so the keel and both wings read, rock a little as it glides
+    const roll = (1.0 + .28 * Math.sin(f.p * 7)) * air;
+    const pitch = (.55 + .15 * Math.sin(f.p * 5 + 1)) * air;
+    fly.rotation.set(pitch, roll, heading * air);
+    fly.scale.setScalar(1 - .45 * air);
   };
   placeFly();
   gsap.timeline({ delay: .2 })
