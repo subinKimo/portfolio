@@ -179,8 +179,17 @@ kbd.k{display:inline-block;min-width:28px;padding:3px 7px;border:1px solid #444;
 .zoom.on{display:grid}
 .zoom img{max-width:100%;max-height:100%;object-fit:contain;border:1px solid #333}
 .log__media.row{grid-template-columns:repeat(3,1fr)}
-/* one to three pictures share the whole panel height, each shown whole */
-@media (min-width:861px){.log__media:not(.row){grid-auto-rows:minmax(0,1fr);align-content:stretch}.log__media:not(.row) img{height:100%;min-height:0;object-fit:contain;border:0;background:#0d0d0d}}
+/* a single picture fills the whole panel height, shown whole; several stack at full width */
+/* one wide picture: it goes on top across the whole log, the text sits under it in two columns */
+@media (min-width:861px){
+  .log__body.wide{grid-template-columns:1fr;grid-template-rows:minmax(0,60%) minmax(0,1fr)}
+  .log__body.wide .log__media{order:-1;padding:18px 24px 6px}
+  .log__body.wide .log__text{border-right:0;border-top:1px solid #222;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px;align-content:start;padding-top:22px}
+  .log__body.wide .log__text > *{grid-column:1}
+  .log__body.wide #logExtra{grid-column:2;grid-row:1 / span 3}
+  .log__body.wide #logExtra ul:first-child{margin-top:0}
+}
+@media (min-width:861px){.log__media.one{grid-auto-rows:minmax(0,1fr);align-content:stretch}.log__media.one img{height:100%;min-height:0;object-fit:contain;border:0;background:#0d0d0d}}
 @keyframes scan{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @media (max-width:860px){.log__body{grid-template-columns:1fr;overflow:auto}.log__text{overflow:visible;border-right:0}.log__media{overflow:visible}.log li,.stat div{grid-template-columns:90px 1fr}.stat em{display:none}}
 
@@ -977,9 +986,14 @@ function renderLog(){
     (p.nums?.length ? `<div class="stat">${p.nums.map(([a, b]) => `<div><span>${esc(a)}</span><i data-w="${parseFloat(b) || 100}"></i><em>${esc(b)}</em></div>`).join('')}</div>` : '');
   requestAnimationFrame(() => requestAnimationFrame(() => $('#logExtra').querySelectorAll('.stat i').forEach(el => el.style.width = el.dataset.w + '%')));
   const media = $('#logMedia'), imgs = p.imgs || [];
-  media.classList.toggle('row', imgs.length >= 4);
+  media.classList.toggle('row', imgs.length >= 4); media.classList.toggle('one', imgs.length === 1);
   document.querySelector('.log__body').classList.toggle('solo', !imgs.length);   // text-only pages use the full width
   media.innerHTML = imgs.map(m => `<img src="${esc(m.src)}" alt="${esc(m.alt)}">`).join('');
+  const body = document.querySelector('.log__body'); body.classList.remove('wide');
+  if (imgs.length === 1){   // a wide single picture gets the top of the log
+    const im = media.querySelector('img'), pg = logPage, check = () => { if (pg === logPage && im.naturalWidth / im.naturalHeight > 1.7) body.classList.add('wide'); };
+    im.complete ? check() : im.addEventListener('load', check, { once:true });
+  }
   media.scrollTop = 0; document.querySelector('.log__text').scrollTop = 0;
   $('#logPage').textContent = `Page ${logPage + 1} / ${logPages.length}`;
   $('#logPrev').disabled = logPage === 0;
@@ -1148,7 +1162,7 @@ function frame(){
   const dt = Math.min(clock.getDelta(), .05); t += dt;
 
   // travel between camps; on the title screen drift slowly upward and back
-  if (!playing && !still) target = (Math.sin(t * .06 - 1.57) * .5 + .5) * LAST * GAP * .35;
+  if (!playing) target = 0;   // the title waits at base camp until Start
   cy += (target - cy) * (1 - Math.exp(-dt * (still ? 20 : 2.4)));
   const speed = Math.abs(target - cy), live = playing && !logOpen && !panel;
   const cx = routeX(cy), lean = slopeX(cy);
