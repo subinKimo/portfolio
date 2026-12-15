@@ -1,5 +1,5 @@
 // Hero: a paper plane flies in, opens into a flat poster, and on scroll
-// gets crumpled into a ball that bounces off the screen.
+// gets crumpled up and bounces off the screen.
 import * as THREE from 'three';
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -122,23 +122,34 @@ function start() {
         z+=sin(y*2.2-uTime*10.)*.022*span;
         return vec3(x,y,z);
       }
-      float ridges(vec3 q){ return abs(snoise(q))*.55+abs(snoise(q*2.1+7.))*.3+abs(snoise(q*4.3+3.))*.15; }
-      vec3 ball(vec2 p){
-        float r=length(p)/(length(uSize)*.5);
-        vec2 d=r>1e-4?normalize(p):vec2(0.);
-        float phi=r*3.05;
-        vec3 dir=vec3(d*sin(phi),cos(phi));
-        return dir*.92*(.84+ridges(vec3(p*1.1,1.7))*.3);
-      }
-      void main(){
-        vUv=uv; vec2 p=position.xy;
+      vec3 shape(vec2 p,float c){
         vec3 sheet=vec3(p,0.);
         float a=abs(p.x/(uSize.x*.5));
         sheet.z-=uCrease*.12*(1.-min(a/.3,1.));
         vec3 base=mix(sheet,plane(p),uPlane);
+        // crumpled, not rolled up: the sheet keeps its poster shape, draws in a little
+        // at the edges and folds up and down
+        vec3 mid=base*(1.-.28*c);
+        mid.xy+=vec2(snoise(vec3(p*.5,3.)),snoise(vec3(p*.5,9.)))*.22*c;
+        mid.z+=(snoise(vec3(p*.55,.4))*.75+snoise(vec3(p*1.3,2.))*.25)*.85*c;
+        return mid;
+      }
+      vec2 h2(vec2 q){ return fract(sin(vec2(dot(q,vec2(127.1,311.7)),dot(q,vec2(269.5,183.3))))*43758.5453); }
+      // crumpled paper is many flat facets with sharp creases: sample the shape on a
+      // jittered triangle lattice and interpolate linearly inside each triangle
+      vec3 facets(vec2 p,float c){
+        vec2 cell=uSize/vec2(14.,19.);
+        vec2 q=(p+uSize*.5)/cell, i=floor(q), f=fract(q);
+        vec2 A=i, C=i+1., B; vec3 w;
+        if(f.x>f.y){ B=i+vec2(1.,0.); w=vec3(1.-f.x,f.x-f.y,f.y); }
+        else { B=i+vec2(0.,1.); w=vec3(1.-f.y,f.y-f.x,f.x); }
+        vec2 pA=(A+(h2(A)-.5)*.55)*cell-uSize*.5, pB=(B+(h2(B)-.5)*.55)*cell-uSize*.5, pC=(C+(h2(C)-.5)*.55)*cell-uSize*.5;
+        return w.x*shape(pA,c)+w.y*shape(pB,c)+w.z*shape(pC,c);
+      }
+      void main(){
+        vUv=uv; vec2 p=position.xy;
         float c=uCrumple;
-        vec3 mid=base*(1.-.35*c); mid.z+=(ridges(vec3(p*.75,.4))-.35)*.55*sin(c*3.1416);
-        vec3 pos=mix(mid,ball(p),smoothstep(.2,1.,c));
+        vec3 pos=c>.001?mix(shape(p,c),facets(p,c),smoothstep(0.,.12,c)):shape(p,0.);
         vec4 mv=modelViewMatrix*vec4(pos,1.);
         vPos=mv.xyz; gl_Position=projectionMatrix*mv;
       }`,
@@ -221,7 +232,7 @@ function start() {
   gsap.ticker.add(t => {
     u.uTime.value = t;
     u.uCrumple.value = st.c;
-    const ground = -visH / 2 + .95 * scale + .25;
+    const ground = -visH / 2 + 1.5 * scale + .2;
     const q = st.q;
     const y = q > 0 ? ground * (1 - Math.abs(Math.cos(q * Math.PI * 3.3)) * Math.pow(1 - q, 1.4)) : 0;
     out.position.set(q * (visW / 2 + 2.4), y, 0);
