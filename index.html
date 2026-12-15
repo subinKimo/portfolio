@@ -6,7 +6,7 @@
 <title>김수빈 포트폴리오 | UX/UI 디자이너</title>
 <meta name="description" content="10년 동안 앱과 웹을 기획하고, 디자인하고, 직접 퍼블리싱해 온 UX/UI 디자이너 김수빈의 포트폴리오입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
@@ -22,32 +22,20 @@ img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--hot);outline-offset:4px;border-radius:4px}
 
-/* ── hero: dark, the work on a turning ring ── */
-.hero{position:relative;height:100svh;min-height:720px;background:#05060A;color:#F3F2EE;overflow:hidden}
+/* ── hero: a paper plane lands, opens into a poster, then gets crumpled and bounces off ── */
+.hero{position:relative;height:100svh;min-height:640px;background:#0B0B0C;color:#F3F2EE;overflow:hidden;padding:0!important}
 .bar{position:absolute;inset:0 0 auto;display:grid;grid-template-columns:1fr auto;align-items:center;padding:26px var(--pad);font-size:13px;color:var(--soft);z-index:20}
 .bar a{color:#F3F2EE}
-.bar .mid{text-align:center}
 .bar .end{text-align:right;display:flex;gap:28px;justify-content:flex-end}
 .bar .end a{position:relative}
 .bar .end a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s}
 .bar .end a:hover::after{transform:scaleX(1);transform-origin:left}
-
-.title{position:absolute;left:var(--pad);right:var(--pad);top:14vh;z-index:8;font-family:var(--display);font-weight:600;font-size:clamp(56px,9.5vw,156px);line-height:.9;letter-spacing:-.055em}
-.title .row{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.12em}
-.title .row>span{display:inline-block}
-.title .row:nth-child(2){text-align:right}
-.title .kr{position:absolute;right:0;top:.4em;font-family:var(--text);font-size:clamp(15px,1.3vw,18px);font-weight:500;letter-spacing:-.01em;line-height:1.6;color:var(--soft);max-width:340px;text-align:right}
-@media (max-width:860px){.title .kr{position:static;display:block;text-align:left;margin-top:16px}}
-
-.ring-wrap{position:absolute;left:50%;top:60%;width:0;height:0;perspective:2000px;z-index:6}
-.ring{position:absolute;transform-style:preserve-3d;will-change:transform}
-#space{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.glow{position:absolute;left:50%;top:60%;width:90vw;height:60vw;max-height:900px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(120,140,255,.22),rgba(255,74,28,.08) 55%,transparent);filter:blur(20px);z-index:1;pointer-events:none}
-.card{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 80px -10px rgba(0,0,0,.8)!important}
-.card{position:absolute;left:-70px;top:-150px;width:140px;height:300px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
-.card::after{content:"";position:absolute;inset:0;background:#05060A;opacity:var(--d,0);pointer-events:none}
-.card img{width:100%;height:100%;object-fit:cover;object-position:top center}
-
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#paper{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.poster-still{position:absolute;left:50%;top:50%;height:66%;transform:translate(-50%,-48%);box-shadow:0 40px 80px -20px rgba(0,0,0,.7);z-index:1}
+.hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:12px;letter-spacing:.14em;color:var(--soft);z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hint i{width:1px;height:34px;background:linear-gradient(#9A9CA3,transparent);animation:drip 2.4s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* ── light body ── */
 section{padding:clamp(100px,13vw,180px) var(--pad)}
@@ -118,9 +106,6 @@ section{padding:clamp(100px,13vw,180px) var(--pad)}
 
 @media (max-width:860px){
   .bar{grid-template-columns:1fr auto}.bar .mid{display:none}
-  .title{top:13vh}
-  .ring-wrap{top:70%}.glow{top:70%}
-  .card{width:120px;height:260px;left:-60px;top:-130px;border-radius:16px}
   .proj{grid-template-columns:1fr}
   .steps,.more{grid-template-columns:1fr}
 }
@@ -128,32 +113,14 @@ section{padding:clamp(100px,13vw,180px) var(--pad)}
 </head>
 <body>
 <main id="top">
-  <section class="hero" aria-labelledby="hero-h" style="padding:0">
+  <section class="hero" aria-labelledby="hero-h">
     <div class="bar">
       <a href="#top" style="font-weight:600;font-size:15px">김수빈</a>
       <nav class="end" aria-label="주 메뉴"><a href="#work">작업</a><a href="#how">일하는 방식</a><a href="#contact">연락처</a></nav>
     </div>
-    <h1 class="title" id="hero-h">
-      <span class="row"><span>Kim Subin</span></span>
-      <span class="row"><span>UX/UI Designer</span></span>
-    </h1>
-    <canvas id="space" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div>
-    <div class="ring-wrap" aria-hidden="true"><div class="ring" id="ring">
-      <div class="card"><img src="img/app-00.jpg" alt=""></div>
-      <div class="card"><img src="img/app-04.jpg" alt=""></div>
-      <div class="card"><img src="img/app-02.jpg" alt=""></div>
-      <div class="card"><img src="img/app-06.jpg" alt=""></div>
-      <div class="card"><img src="img/app-09.jpg" alt=""></div>
-      <div class="card"><img src="img/app-03.jpg" alt=""></div>
-      <div class="card"><img src="img/app-07.jpg" alt=""></div>
-      <div class="card"><img src="img/app-10.jpg" alt=""></div>
-      <div class="card"><img src="img/app-05.jpg" alt=""></div>
-      <div class="card"><img src="img/app-12.jpg" alt=""></div>
-      <div class="card"><img src="img/app-08.jpg" alt=""></div>
-      <div class="card"><img src="img/app-11.jpg" alt=""></div>
-      <div class="card"><img src="img/app-01.jpg" alt=""></div>
-      <div class="card"><img src="img/app-13.jpg" alt=""></div>
-    </div></div>
+    <h1 class="sr" id="hero-h">김수빈, UX/UI 디자이너 포트폴리오</h1>
+    <canvas id="paper" aria-hidden="true"></canvas>
+    <div class="hint" aria-hidden="true">SCROLL<i></i></div>
   </section>
 
   <section id="work" aria-labelledby="work-h">
@@ -213,89 +180,19 @@ section{padding:clamp(100px,13vw,180px) var(--pad)}
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module" src="paper.js"></script>
 <script>
 (() => {
-  const ring = document.getElementById('ring');
-  const cards = [...ring.children];
-  const n = cards.length;
-  const lay = () => {
-    const w = cards[0].offsetWidth;
-    const r = Math.round((w * 1.08 * n) / (2 * Math.PI));
-    cards.forEach((c, i) => c.style.transform = `rotateY(${i * 360 / n}deg) translateZ(${r}px)`);
-  };
-  lay(); addEventListener('resize', lay);
-  const still = !window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (still) { ring.style.transform = 'rotateX(-10deg) rotateZ(-6deg)'; return; }
+  if (!window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   gsap.registerPlugin(ScrollTrigger);
-
-  // entrance: the screens start as one stack, then fan out into the ring while it spins down
-  const st = { open: 0, spin: 140, speed: 0, tiltX: -24, tiltZ: -5, scroll: 0, drag: 0 };
-  const r0 = () => Math.round((cards[0].offsetWidth * 1.5 * n) / (2 * Math.PI));
-  const place = () => { const r = r0(), ry = st.spin + st.scroll + st.drag; cards.forEach((c, i) => {
-    const a = i * 360 / n * st.open, f = (Math.cos((a + ry) * Math.PI / 180) + 1) / 2;
-    c.style.transform = `rotateY(${a}deg) translateZ(${r * st.open}px) rotateZ(${(1 - st.open) * (i - n / 2) * 2}deg)`;
-    c.style.setProperty('--d', ((1 - f) * .8 * st.open).toFixed(3));
-  }); };
-  removeEventListener('resize', lay); addEventListener('resize', place);
-  gsap.ticker.add((t, dt) => {
-    st.spin -= dt * (0.01 + st.speed);
-    place();
-    gsap.set(ring, { rotateY: st.spin + st.scroll + st.drag, rotateX: st.tiltX, rotateZ: st.tiltZ });
-  });
-  gsap.timeline()
-    .from(cards, { y: 260, opacity: 0, duration: 1, stagger: .04, ease: 'power3.out' }, 0)
-    .to(st, { open: 1, duration: 2.2, ease: 'expo.inOut' }, .5)
-    .fromTo(st, { speed: .35 }, { speed: 0, duration: 3.2, ease: 'power2.out' }, .5)
-    .from('.title .row > span', { yPercent: 105, duration: 1.4, stagger: .12, ease: 'expo.out' }, .2)
-    .from('.bar', { opacity: 0, duration: 1.2 }, .9);
-
-  // space: stars rush past at the start (warp), then drift and turn with the ring
-  const cv = document.getElementById('space'), cx = cv.getContext('2d');
-  let W, H; const fit = () => { const d = Math.min(devicePixelRatio, 2); W = cv.width = cv.offsetWidth * d; H = cv.height = cv.offsetHeight * d; }; fit(); addEventListener('resize', fit);
-  const stars = Array.from({ length: 700 }, () => ({ x: (Math.random() - .5) * 2, y: (Math.random() - .5) * 2, z: Math.random() }));
-  const warp = { v: .06 };
-  gsap.to(warp, { v: .0012, duration: 2.6, ease: 'expo.out', delay: .1 });
-  let prevSpin = st.spin;
-  gsap.ticker.add(() => {
-    const turn = (st.spin + st.scroll + st.drag - prevSpin) * Math.PI / 180 * .3; prevSpin = st.spin + st.scroll + st.drag;
-    cx.fillStyle = warp.v > .01 ? 'rgba(5,6,10,.35)' : '#05060A'; cx.fillRect(0, 0, W, H);
-    const c = Math.cos(turn), s2 = Math.sin(turn);
-    for (const p of stars) {
-      const pz = p.z; p.z -= warp.v; if (p.z <= .02) { p.z = 1; p.x = (Math.random() - .5) * 2; p.y = (Math.random() - .5) * 2; }
-      const nx = p.x * c - p.y * s2 * .2; p.x = nx;
-      const k = .5 / p.z, k0 = .5 / pz, X = W / 2 + p.x * W * k, Y = H * .55 + p.y * H * k;
-      if (X < 0 || X > W || Y < 0 || Y > H) continue;
-      const a = Math.min(1, (1 - p.z) * 1.4), sz = (1 - p.z) * 2.2 + .3;
-      cx.strokeStyle = cx.fillStyle = `rgba(230,235,255,${a})`;
-      if (warp.v > .004) { cx.lineWidth = sz; cx.beginPath(); cx.moveTo(W / 2 + p.x * W * k0, H * .55 + p.y * H * k0); cx.lineTo(X, Y); cx.stroke(); }
-      else cx.fillRect(X, Y, sz, sz);
-    }
-    cx.fillStyle = '#05060A';
-  });
-  gsap.from('.glow', { opacity: 0, scale: .6, duration: 3, ease: 'expo.out', delay: .6 });
-
-  // drag to turn it
-  let dragging = false, lastX = 0;
-  const hero = document.querySelector('.hero');
-  hero.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; hero.style.cursor = 'grabbing'; });
-  addEventListener('pointerup', () => { dragging = false; hero.style.cursor = ''; });
-  addEventListener('pointermove', e => {
-    if (dragging) { st.drag += (e.clientX - lastX) * .25; lastX = e.clientX; }
-    const dy = e.clientY / innerHeight - .5;
-    gsap.to(st, { tiltX: -24 - dy * 8, duration: 1.2, ease: 'power3' });
-  });
-
-  // scroll: the ring turns on and lies flatter, the type leaves first
-  gsap.to(st, { scroll: -180, tiltX: -36, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } });
-  gsap.to('.title', { y: -120, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: '50% top', scrub: true } });
-
   // projects deal in like cards from a deck
   gsap.utils.toArray('.proj').forEach((p, i) => {
     gsap.timeline({ scrollTrigger: { trigger: p, start: 'top 82%' } })
       .from(p.querySelector('.proj__media'), { y: 120, rotate: i % 2 ? 4 : -4, opacity: 0, duration: 1.3, ease: 'expo.out' })
       .from(p.querySelectorAll('.proj__no, h3, p, .tags'), { y: 24, opacity: 0, duration: .9, stagger: .07, ease: 'expo.out' }, .2);
   });
-  gsap.from('.h2', { y: 50, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0, scrollTrigger: { trigger: '#work', start: 'top 80%' } });
+  gsap.from('#work .h2', { y: 50, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '#work', start: 'top 80%' } });
   gsap.from('.step', { y: 50, opacity: 0, duration: 1.1, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.steps', start: 'top 82%' } });
   gsap.from('.more li', { y: 16, opacity: 0, duration: .8, stagger: .06, ease: 'expo.out', scrollTrigger: { trigger: '.more', start: 'top 80%' } });
   gsap.from('.contact h2 .row > span', { yPercent: 110, duration: 1.3, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '.contact', start: 'top 70%' } });

@@ -1,0 +1,228 @@
+// Hero: a paper plane flies in, opens into a flat poster, and on scroll
+// gets crumpled into a ball that bounces off the screen.
+import * as THREE from 'three';
+
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+const hero = document.querySelector('.hero');
+const cv = document.getElementById('paper');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap;
+
+// ── the poster, drawn with real type ──
+async function drawPoster() {
+  await Promise.all([
+    document.fonts.load('400 200px Anton'),
+    document.fonts.load('600 40px "Inter Tight"'),
+    document.fonts.load('800 60px "Pretendard Variable"'),
+  ]).catch(() => {});
+  const W = 1500, H = 2000, c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.fillStyle = '#D4FF2A'; g.fillRect(0, 0, W, H);
+  // paper grain
+  const im = g.getImageData(0, 0, W, H), d = im.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - .5) * 14; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  g.putImageData(im, 0, 0);
+
+  const M = 90, ink = '#0C0C0C';
+  g.fillStyle = ink; g.textBaseline = 'alphabetic';
+  g.font = '600 34px "Inter Tight"';
+  g.fillText('PORTFOLIO ©2026', M, 128);
+  g.textAlign = 'right'; g.fillText('UX/UI DESIGN — 10 YEARS', W - M, 128); g.textAlign = 'left';
+  g.fillRect(M, 156, W - M * 2, 4);
+
+  // big lines fitted to the width, then shrunk together if they run into the footer
+  const lines = ['KIM', 'SUBIN', 'UX/UI DESIGNER'], gap = 26, top0 = 205, bottom = H - 290;
+  const meas = lines.map(t => {
+    g.font = '400 100px Anton';
+    const size = 100 * (W - M * 2) / g.measureText(t).width;
+    g.font = `400 ${size}px Anton`;
+    const m = g.measureText(t);
+    return { t, size, a: m.actualBoundingBoxAscent, d: m.actualBoundingBoxDescent };
+  });
+  const total = meas.reduce((v, m) => v + m.a + m.d, 0) + gap * (lines.length - 1);
+  const k = Math.min(1, (bottom - top0) / total);
+  let y = top0;
+  for (const m of meas) {
+    g.font = `400 ${m.size * k}px Anton`;
+    g.fillText(m.t, M, y + m.a * k);
+    y += (m.a + m.d) * k + gap;
+  }
+
+  g.fillRect(M, H - 250, W - M * 2, 4);
+  g.font = '600 32px "Inter Tight"';
+  g.fillText('LG APPS  /  DODAM  /  PETMON  /  THINQ', M, H - 190);
+  g.fillText('SEOUL, KR', M, H - 140);
+  g.textAlign = 'right';
+  g.font = '800 96px "Pretendard Variable"';
+  g.fillText('김수빈', W - M, H - 120);
+  return c;
+}
+
+const poster = await drawPoster();
+
+function fallback() {
+  cv.remove();
+  const img = new Image(); img.src = poster.toDataURL('image/jpeg', .9);
+  img.className = 'poster-still'; img.alt = '';
+  hero.appendChild(img);
+}
+
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { renderer = null; }
+if (!renderer || still) { renderer?.dispose(); fallback(); }
+else start();
+
+function start() {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, .1, 100);
+  camera.position.z = 10;
+
+  const PW = 3, PH = 4;
+  const tex = new THREE.CanvasTexture(poster);
+  tex.colorSpace = THREE.NoColorSpace;
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+  const u = {
+    uMap: { value: tex }, uSize: { value: new THREE.Vector2(PW, PH) },
+    uPlane: { value: 1 }, uCrumple: { value: 0 }, uCrease: { value: 0 }, uTime: { value: 0 },
+  };
+  const mat = new THREE.ShaderMaterial({
+    uniforms: u, side: THREE.DoubleSide,
+    vertexShader: /* glsl */`
+      uniform vec2 uSize; uniform float uPlane, uCrumple, uCrease, uTime;
+      varying vec2 vUv; varying vec3 vPos;
+      vec3 m289(vec3 x){return x-floor(x*(1./289.))*289.;} vec4 m289(vec4 x){return x-floor(x*(1./289.))*289.;}
+      vec4 perm(vec4 x){return m289(((x*34.)+1.)*x);} vec4 tis(vec4 r){return 1.79284291400159-.85373472095314*r;}
+      float snoise(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);
+        vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;
+        vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;
+        i=m289(i);vec4 p=perm(perm(perm(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));
+        float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);
+        vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
+        vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+        vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
+        vec4 nr=tis(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=nr.x;p1*=nr.y;p2*=nr.z;p3*=nr.w;
+        vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;
+        return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}
+
+      // folded dart: centre crease is the keel, the sides become wings, the top a nose
+      vec3 plane(vec2 p){
+        float s=p.x/(uSize.x*.5), t=p.y/uSize.y+.5, a=abs(s), sg=sign(s);
+        float taper=clamp(1.-t*.96,.03,1.), k=.3, x, z;
+        float y=(t-.5)*uSize.y*.9;
+        if(a<k){ x=sg*a*.05*taper; z=-(1.-a/k)*.62*taper; }
+        else { x=sg*(k*.05+(a-k)*uSize.x*.66)*taper; z=(a-k)*.32*taper; }
+        z+=sin(y*2.4+uTime*9.)*.035;
+        return vec3(x,y,z);
+      }
+      float ridges(vec3 q){ return abs(snoise(q))*.55+abs(snoise(q*2.1+7.))*.3+abs(snoise(q*4.3+3.))*.15; }
+      vec3 ball(vec2 p){
+        float r=length(p)/(length(uSize)*.5);
+        vec2 d=r>1e-4?normalize(p):vec2(0.);
+        float phi=r*3.05;
+        vec3 dir=vec3(d*sin(phi),cos(phi));
+        return dir*.92*(.84+ridges(vec3(p*1.1,1.7))*.3);
+      }
+      void main(){
+        vUv=uv; vec2 p=position.xy;
+        vec3 sheet=vec3(p,0.);
+        float a=abs(p.x/(uSize.x*.5));
+        sheet.z-=uCrease*.12*(1.-min(a/.3,1.));
+        vec3 base=mix(sheet,plane(p),uPlane);
+        float c=uCrumple;
+        vec3 mid=base*(1.-.35*c); mid.z+=(ridges(vec3(p*.75,.4))-.35)*.55*sin(c*3.1416);
+        vec3 pos=mix(mid,ball(p),smoothstep(.2,1.,c));
+        vec4 mv=modelViewMatrix*vec4(pos,1.);
+        vPos=mv.xyz; gl_Position=projectionMatrix*mv;
+      }`,
+    fragmentShader: /* glsl */`
+      uniform sampler2D uMap; varying vec2 vUv; varying vec3 vPos;
+      void main(){
+        vec3 n=normalize(cross(dFdx(vPos),dFdy(vPos)));
+        vec3 L=normalize(vec3(-.45,.6,1.));
+        float d=max(dot(n,L),0.);
+        float sp=pow(max(dot(n,normalize(L+vec3(0.,0.,1.))),0.),48.)*.22;
+        vec3 col=gl_FrontFacing?texture2D(uMap,vUv).rgb:vec3(.8,.95,.2);
+        gl_FragColor=vec4(col*(.46+.72*d)+sp,1.);
+      }`,
+  });
+
+  const geo = new THREE.PlaneGeometry(PW, PH, 150, 200);
+  const mesh = new THREE.Mesh(geo, mat);
+  const fly = new THREE.Group(), tilt = new THREE.Group(), out = new THREE.Group();
+  fly.add(mesh); tilt.add(fly); out.add(tilt); scene.add(out);
+
+  // soft shadow that shows up when the ball hits the floor
+  const sc = document.createElement('canvas'); sc.width = sc.height = 128;
+  const sg = sc.getContext('2d'), gr = sg.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(0,0,0,.75)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  sg.fillStyle = gr; sg.fillRect(0, 0, 128, 128);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.4, .5), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, opacity: 0, depthWrite: false }));
+  scene.add(shadow);
+
+  let visW = 1, visH = 1, scale = 1;
+  const size = () => {
+    const w = hero.clientWidth, h = hero.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    visH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    visW = visH * camera.aspect;
+    scale = Math.min(1, visW * .84 / PW, visH * .72 / PH);
+    tilt.scale.setScalar(scale);
+  };
+  size(); addEventListener('resize', size);
+
+  // ── intro: the plane flies in on a curve, then opens flat ──
+  const f = { p: 0 };
+  const path = t => {
+    const a = new THREE.Vector3(-visW * .75, -visH * .55, 3), b = new THREE.Vector3(-visW * .1, visH * .55, 1.5), e = new THREE.Vector3(0, .1, 0);
+    const m = 1 - t; return a.clone().multiplyScalar(m * m).add(b.clone().multiplyScalar(2 * m * t)).add(e.clone().multiplyScalar(t * t));
+  };
+  const placeFly = () => {
+    const pos = path(f.p), ahead = path(Math.min(1, f.p + .01));
+    fly.position.copy(pos);
+    const dir = ahead.sub(pos);
+    const heading = Math.atan2(dir.y, dir.x) - Math.PI / 2;
+    const open = 1 - u.uPlane.value;
+    fly.rotation.set(-1.05 * (1 - open), .35 * Math.sin(f.p * 6) * (1 - open), heading * (1 - open));
+  };
+  placeFly();
+  gsap.timeline({ delay: .2 })
+    .to(f, { p: 1, duration: 2.3, ease: 'power2.inOut', onUpdate: placeFly })
+    .to(u.uPlane, { value: 0, duration: 1.4, ease: 'expo.inOut', onUpdate: placeFly }, '-=.25')
+    .to(u.uCrease, { value: 1, duration: .6 }, '<')
+    .to(u.uCrease, { value: .35, duration: 1.2, ease: 'power2.out' })
+    .from('.bar, .hint', { opacity: 0, duration: 1 }, 2.2);
+
+  // ── scroll: crumple, then bounce out to the right ──
+  const st = { c: 0, q: 0 };
+  gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: '+=140%', pin: true, scrub: .8 } })
+    .to(st, { c: 1, duration: .38, ease: 'power2.in' })
+    .to(st, { q: 1, duration: .62, ease: 'none' });
+  gsap.to('.hint', { opacity: 0, scrollTrigger: { trigger: hero, start: 'top top', end: '+=15%', scrub: true } });
+
+  // pointer: the poster leans a little toward the cursor
+  const ptr = { x: 0, y: 0 };
+  addEventListener('pointermove', e => { ptr.x = e.clientX / innerWidth - .5; ptr.y = e.clientY / innerHeight - .5; });
+
+  gsap.ticker.add(t => {
+    u.uTime.value = t;
+    u.uCrumple.value = st.c;
+    const ground = -visH / 2 + .95 * scale + .25;
+    const q = st.q;
+    const y = q > 0 ? ground * (1 - Math.abs(Math.cos(q * Math.PI * 3.3)) * Math.pow(1 - q, 1.4)) : 0;
+    out.position.set(q * (visW / 2 + 2.4), y, 0);
+    out.rotation.z = -q * 11 - st.c * .6;
+    out.rotation.x = st.c * .4;
+    const lean = 1 - st.c;
+    tilt.rotation.y += ((ptr.x * .35) * lean - tilt.rotation.y) * .06;
+    tilt.rotation.x += ((ptr.y * .25) * lean - tilt.rotation.x) * .06;
+    const air = Math.max(0, out.position.y - ground);
+    shadow.position.set(out.position.x, ground - .9 * scale, -1);
+    shadow.scale.setScalar(scale * (1.1 - Math.min(air, 2) * .2));
+    shadow.material.opacity = q > 0 ? Math.max(0, .55 - air * .2) : 0;
+    renderer.render(scene, camera);
+  });
+}
