@@ -54,7 +54,7 @@ a{color:inherit;text-decoration:none}
 .track{display:flex;gap:24px;padding:0 var(--pad);width:max-content}
 .track .slot{width:clamp(260px,32vw,520px);aspect-ratio:3/4;flex:none}
 
-.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;padding-bottom:clamp(90px,11vw,160px)}
+.nums{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:24px;margin-top:56px;padding-bottom:clamp(90px,11vw,160px)}
 .nums div{border-top:1px solid var(--line);padding-top:18px}
 .nums b{display:block;font-family:var(--wide);font-weight:800;font-size:max(36px,4vw);line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--lime)}
 .nums span{display:block;font-size:15px;color:var(--mute);margin-top:12px}
@@ -70,7 +70,7 @@ a{color:inherit;text-decoration:none}
 @media (max-width:860px){
   .facts{grid-template-columns:1fr 1fr}
   .head,.duo,.points,.nums{grid-template-columns:1fr}
-  .nums{grid-template-columns:1fr 1fr}
+  .nums{grid-template-columns:1fr 1fr;grid-auto-flow:row}
   .track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory}
   .track .slot{width:78vw;scroll-snap-align:start}
 }
@@ -96,3 +96,13 @@ a{color:inherit;text-decoration:none}
 .head h2:hover .ch:nth-child(3n+1){animation-duration:.2s}
 @keyframes shiver{0%{transform:translate(0,0)}25%{transform:translate(.5px,-.4px) rotate(.2deg)}50%{transform:translate(-.4px,.5px)}75%{transform:translate(.3px,.4px) rotate(-.2deg)}100%{transform:translate(-.5px,-.3px)}}
 @media (prefers-reduced-motion:reduce){.head h2:hover .ch{animation:none}}
+/* real screens: shown whole on the dark frame, never cropped */
+.slot.shot{aspect-ratio:auto;margin-left:0;margin-right:0;padding:0}
+.slot.shot img{display:block;width:100%;height:auto}
+.cover .slot.shot{aspect-ratio:16/8}
+.cover .slot.shot img{height:100%;object-fit:cover;object-position:50% 0}
+.track .slot.shot{aspect-ratio:3/4;display:grid;place-items:center;padding:28px}
+.track .slot.shot img{width:auto;height:100%;max-width:100%;object-fit:contain;border-radius:14px}
+.slot.shot+.slot.shot{margin-top:24px}
+.nums-end{padding-bottom:clamp(90px,11vw,160px)}
+.track .slot.shot img[src$=".webp"]{border-radius:0}
