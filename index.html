@@ -126,6 +126,8 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 .contact p{font-size:18px;line-height:1.6;max-width:440px}
 .btn{display:inline-flex;align-items:center;gap:14px;padding:22px 34px;border-radius:999px;background:#000;color:var(--lime);-webkit-text-fill-color:var(--lime);font-weight:700;font-size:16px;transition:transform .2s,gap .3s}
 .btn:hover{gap:22px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn--line{background:transparent;color:#000;-webkit-text-fill-color:#000;box-shadow:inset 0 0 0 2px #000}
 .btn:active{transform:scale(.97)}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:120px;padding-top:18px;border-top:1px solid rgba(0,0,0,.2);font:700 12px var(--mono);letter-spacing:.04em}
 
@@ -243,8 +245,11 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
     <div class="sec-top"><span>(04) Contact</span><span>Open to full-time roles</span></div>
     <h2 id="contact-h">CONTACT</h2>
     <div class="line">
-      <p>I’m looking for a full-time UX/UI role. Send me an email and I’ll reply with my résumé.</p>
-      <a class="btn" href="mailto:a47956295@gmail.com?subject=Hiring%20inquiry">Send an email <span aria-hidden="true">→</span></a>
+      <p>I’m looking for a full-time UX/UI role. Download my résumé, or send me an email.</p>
+      <div class="btns">
+        <a class="btn btn--line" href="resume-kimsubin.pdf" download="김수빈_이력서.pdf">Download résumé <span aria-hidden="true">↓</span></a>
+        <a class="btn" href="mailto:a47956295@gmail.com?subject=Hiring%20inquiry">Send an email <span aria-hidden="true">→</span></a>
+      </div>
     </div>
     <div class="foot"><span>© 2026 Kim Subin</span><span>Product names and logos belong to their owners.</span></div>
   </section>
