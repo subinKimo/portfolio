@@ -103,11 +103,11 @@ kbd.k{display:inline-block;min-width:28px;padding:3px 7px;border:1px solid #444;
 .pad{position:fixed;right:var(--pad);bottom:calc(var(--pad) + 4px);display:none;gap:8px;z-index:6}
 .pad button{width:56px;height:56px;border:1px solid var(--lime);color:var(--lime);font:400 12px var(--mono);background:rgba(0,0,0,.5)}
 /* phones: a thumb stick on the left, fire on the right, like a mobile shooter */
-.stick{position:fixed;left:calc(var(--pad) + env(safe-area-inset-left));bottom:var(--pad);width:96px;height:96px;border-radius:50%;border:1.5px solid rgba(255,255,255,.2);background:radial-gradient(circle,rgba(255,255,255,.08) 0,rgba(255,255,255,.03) 70%);display:none;z-index:6;touch-action:none;opacity:.75;transition:opacity .15s}
+.stick{position:fixed;left:calc(var(--pad) + env(safe-area-inset-left));bottom:var(--pad);width:96px;height:96px;border-radius:50%;border:2px solid rgba(212,255,42,.5);background:radial-gradient(circle,rgba(0,0,0,.35) 0,rgba(0,0,0,.55) 70%);box-shadow:0 0 0 1px rgba(0,0,0,.4),inset 0 0 18px rgba(212,255,42,.12);display:none;z-index:6;touch-action:none;opacity:.95;transition:opacity .15s}
 .stick.on{opacity:1}
-.stick__knob{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(212,255,42,.28);border:1.5px solid rgba(212,255,42,.7);backdrop-filter:blur(2px);transition:transform .12s}
-.stick.on .stick__knob{transition:none;background:rgba(212,255,42,.42)}
-.pad .fire{width:66px;height:66px;border-radius:50%;background:rgba(255,74,28,.22);border:1.5px solid rgba(255,74,28,.7);color:rgba(255,255,255,.85);font-size:12px;opacity:.8;backdrop-filter:blur(2px);transition:transform .08s,opacity .15s,background .15s}
+.stick__knob{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(212,255,42,.55);border:2px solid var(--lime);box-shadow:0 0 12px rgba(212,255,42,.45);backdrop-filter:blur(2px);transition:transform .12s}
+.stick.on .stick__knob{transition:none;background:rgba(212,255,42,.8)}
+.pad .fire{width:66px;height:66px;border-radius:50%;background:rgba(255,74,28,.4);border:2px solid #FF4A1C;color:#fff;font-size:12px;opacity:.95;box-shadow:0 0 12px rgba(255,74,28,.4);backdrop-filter:blur(2px);transition:transform .08s,opacity .15s,background .15s}
 .pad .fire.on{transform:scale(.93);opacity:1;background:rgba(255,74,28,.45)}
 @media (pointer:coarse){body.playing .pad,body.playing .stick{display:flex}.pad{align-items:end;right:calc(var(--pad) + env(safe-area-inset-right));bottom:var(--pad)}.hint{display:none}
   .card{left:50%;transform:translateX(-50%);bottom:var(--pad);width:min(300px,36vw)}}
