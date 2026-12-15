@@ -10,7 +10,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches || !window.
 // ── the poster, drawn with real type ──
 async function drawPoster() {
   await Promise.all([
-    document.fonts.load('400 200px Anton'),
+    document.fonts.load('400 200px Tanker'),
+    document.fonts.load('700 30px "Space Mono"'),
     document.fonts.load('600 40px "Inter Tight"'),
     document.fonts.load('800 60px "Pretendard Variable"'),
   ]).catch(() => {});
@@ -25,17 +26,17 @@ async function drawPoster() {
 
   const M = 90, ink = '#0C0C0C';
   g.fillStyle = ink; g.textBaseline = 'alphabetic';
-  g.font = '600 34px "Inter Tight"';
-  g.fillText('PORTFOLIO ©2026', M, 128);
-  g.textAlign = 'right'; g.fillText('UX/UI DESIGN — 10 YEARS', W - M, 128); g.textAlign = 'left';
+  g.font = '700 32px "Space Mono"';
+  g.fillText('(PORTFOLIO) ©2026', M, 128);
+  g.textAlign = 'right'; g.fillText('UX/UI — 10 YRS', W - M, 128); g.textAlign = 'left';
   g.fillRect(M, 156, W - M * 2, 4);
 
   // big lines fitted to the width, then shrunk together if they run into the footer
   const lines = ['KIM', 'SUBIN', 'UX/UI DESIGNER'], gap = 26, top0 = 205, bottom = H - 290;
   const meas = lines.map(t => {
-    g.font = '400 100px Anton';
+    g.font = '400 100px Tanker';
     const size = 100 * (W - M * 2) / g.measureText(t).width;
-    g.font = `400 ${size}px Anton`;
+    g.font = `400 ${size}px Tanker`;
     const m = g.measureText(t);
     return { t, size, a: m.actualBoundingBoxAscent, d: m.actualBoundingBoxDescent };
   });
@@ -43,13 +44,13 @@ async function drawPoster() {
   const k = Math.min(1, (bottom - top0) / total);
   let y = top0;
   for (const m of meas) {
-    g.font = `400 ${m.size * k}px Anton`;
+    g.font = `400 ${m.size * k}px Tanker`;
     g.fillText(m.t, M, y + m.a * k);
     y += (m.a + m.d) * k + gap;
   }
 
   g.fillRect(M, H - 250, W - M * 2, 4);
-  g.font = '600 32px "Inter Tight"';
+  g.font = '700 30px "Space Mono"';
   g.fillText('LG APPS  /  DODAM  /  PETMON  /  THINQ', M, H - 190);
   g.fillText('SEOUL, KR', M, H - 140);
   g.textAlign = 'right';
@@ -192,16 +193,15 @@ function start() {
 
   // ── intro: the plane flies in on a curve, then opens flat ──
   const f = { p: 0 };
-  const path = t => {
-    // in low from the bottom left, a lift, then a glide up into the centre
-    const a = new THREE.Vector3(-visW * .8, -visH * .35, 2.5), b = new THREE.Vector3(-visW * .42, -visH * .32, 1.2), e = new THREE.Vector3(0, .1, 0);
-    const m = 1 - t; return a.clone().multiplyScalar(m * m).add(b.clone().multiplyScalar(2 * m * t)).add(e.clone().multiplyScalar(t * t));
-  };
+  // a quadratic curve: in low from the bottom left, a lift, then a glide into the centre
+  const pts = () => [new THREE.Vector3(-visW * .8, -visH * .35, 2.5), new THREE.Vector3(-visW * .42, -visH * .32, 1.2), new THREE.Vector3(0, .1, 0)];
+  const path = t => { const [a, b, e] = pts(), m = 1 - t; return a.multiplyScalar(m * m).add(b.multiplyScalar(2 * m * t)).add(e.multiplyScalar(t * t)); };
+  // its direction, worked out from the curve itself so it never snaps at the end
+  const tangent = t => { const [a, b, e] = pts(); return b.clone().sub(a).multiplyScalar(2 * (1 - t)).add(e.sub(b).multiplyScalar(2 * t)); };
   fly.rotation.order = 'ZXY';
   const placeFly = () => {
-    const pos = path(f.p), ahead = path(Math.min(1, f.p + .01));
-    fly.position.copy(pos);
-    const dir = ahead.sub(pos);
+    fly.position.copy(path(f.p));
+    const dir = tangent(f.p);
     const air = u.uPlane.value;
     const heading = Math.atan2(dir.y, dir.x) - Math.PI / 2;
     // roll onto its side so the keel and both wings read, rock a little as it glides
