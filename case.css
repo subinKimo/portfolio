@@ -106,3 +106,8 @@ a{color:inherit;text-decoration:none}
 .slot.shot+.slot.shot{margin-top:24px}
 .nums-end{padding-bottom:clamp(90px,11vw,160px)}
 .track .slot.shot img[src$=".webp"]{border-radius:0}
+/* phones: staged images come as tight crops, shown whole */
+@media (max-width:860px){
+  .cover .slot.shot{aspect-ratio:auto}.cover .slot.shot img{height:auto;object-fit:initial}
+  .slot.shot picture{display:block}
+}

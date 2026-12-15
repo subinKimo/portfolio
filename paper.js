@@ -343,6 +343,7 @@ function start() {
   };
   const hits = Array.from({ length: 8 }, () => ({ x: 0, y: 0, s: 0 })); let hitN = 0, lastHit = -9, kick = 0;
   addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || matchMedia('(hover: none)').matches) return;   // phones and tablets: no shooting
     if (u.uPlane.value > .15 || e.button > 0 || e.target.closest('a,button,dialog,input')) return;
     const hr = hero.getBoundingClientRect(); if (hr.bottom < innerHeight * .5) return;
     const lp = pick(e.clientX, e.clientY); if (!lp) return;
