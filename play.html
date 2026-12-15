@@ -99,15 +99,12 @@ kbd.k{display:inline-block;min-width:28px;padding:3px 7px;border:1px solid #444;
 .pad{position:fixed;right:var(--pad);bottom:calc(var(--pad) + 4px);display:none;gap:8px;z-index:6}
 .pad button{width:56px;height:56px;border:1px solid var(--lime);color:var(--lime);font:400 12px var(--mono);background:rgba(0,0,0,.5)}
 /* phones: a thumb stick on the left, fire on the right, like a mobile shooter */
-.stick{position:fixed;left:calc(var(--pad) + env(safe-area-inset-left));bottom:var(--pad);width:116px;height:116px;border-radius:50%;border:2px solid rgba(212,255,42,.45);background:rgba(0,0,0,.35);display:none;z-index:6;touch-action:none}
-.stick::before,.stick::after{content:"◀";position:absolute;top:50%;transform:translateY(-50%);font:400 10px var(--mono);color:rgba(212,255,42,.5)}
-.stick::before{left:10px}.stick::after{content:"▶";right:10px}
-.stick__knob{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(0,0,0,.4);transition:transform .12s}
-.stick.on .stick__knob{transition:none}
-.pad .fire{width:84px;height:84px;border-radius:50%;background:var(--hot);border-color:var(--hot);color:#000;font-size:13px;align-self:end}
-.pad .fire.on{transform:scale(.94);filter:brightness(1.2)}
-.pad__go{display:grid;gap:8px;align-self:end}
-.pad__go button{width:46px;height:46px}
+.stick{position:fixed;left:calc(var(--pad) + env(safe-area-inset-left));bottom:var(--pad);width:124px;height:124px;border-radius:50%;border:1.5px solid rgba(255,255,255,.22);background:radial-gradient(circle,rgba(255,255,255,.08) 0,rgba(255,255,255,.03) 70%);display:none;z-index:6;touch-action:none;opacity:.75;transition:opacity .15s}
+.stick.on{opacity:1}
+.stick__knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(212,255,42,.28);border:1.5px solid rgba(212,255,42,.7);backdrop-filter:blur(2px);transition:transform .12s}
+.stick.on .stick__knob{transition:none;background:rgba(212,255,42,.42)}
+.pad .fire{width:88px;height:88px;border-radius:50%;background:rgba(255,74,28,.22);border:1.5px solid rgba(255,74,28,.7);color:rgba(255,255,255,.85);font-size:12px;opacity:.8;backdrop-filter:blur(2px);transition:transform .08s,opacity .15s,background .15s}
+.pad .fire.on{transform:scale(.93);opacity:1;background:rgba(255,74,28,.45)}
 @media (pointer:coarse){body.playing .pad,body.playing .stick{display:flex}.pad{align-items:end;right:calc(var(--pad) + env(safe-area-inset-right));bottom:var(--pad)}.hint{display:none}
   .card{left:50%;transform:translateX(-50%);bottom:var(--pad);width:min(300px,36vw)}}
 @media (max-width:640px){.card p{display:none}.card{padding:12px 14px 14px;background:rgba(0,0,0,.6)}.card h2{font-size:18px;margin-top:6px}.card .key{min-height:40px}.hud__top{grid-template-columns:1fr 1fr}.hud .c{display:none}}
@@ -122,6 +119,8 @@ kbd.k{display:inline-block;min-width:28px;padding:3px 7px;border:1px solid #444;
 .rotate p{font:400 13px/1.8 var(--text);color:var(--soft)}
 .rotate a{margin-top:6px;font:400 12px var(--mono);color:var(--lime);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--lime);padding-bottom:3px}
 @media (pointer:coarse) and (orientation:portrait){.rotate{display:grid}}
+/* phones held sideways: the camp card shrinks to one slim, see-through line between the thumbs */
+@media (pointer:coarse) and (orientation:landscape){.card{display:flex;align-items:center;gap:14px;width:auto;max-width:44vw;padding:7px 8px 7px 14px;background:rgba(0,0,0,.4);border-color:rgba(255,255,255,.12);backdrop-filter:blur(3px)}.card__no,.card__sub,.card p{display:none}.card h2{margin:0;font-size:13px;white-space:nowrap}.card__go{margin:0;flex-wrap:nowrap}.card .key{min-height:34px;padding:0 10px;font-size:11px}}
 @media (max-height:520px){
   .card{width:min(300px,34vw);padding:10px 14px 12px}.card p,.card__sub{display:none}.card h2{font-size:15px;margin-top:4px}.card .key{min-height:38px}.card__go{margin-top:8px}
   .hint{display:none}
@@ -230,7 +229,6 @@ kbd.k{display:inline-block;min-width:28px;padding:3px 7px;border:1px solid #444;
 
 <div class="stick" id="stick" aria-hidden="true"><span class="stick__knob" id="knob"></span></div>
 <div class="pad" id="pad">
-  <div class="pad__go"><button data-pad="next" aria-label="다음 캠프">▲</button><button data-pad="prev" aria-label="이전 캠프">▼</button></div>
   <button data-pad="fire" class="fire" aria-label="발사">Fire</button>
 </div>
 
@@ -270,7 +268,7 @@ kbd.k{display:inline-block;min-width:28px;padding:3px 7px;border:1px solid #444;
     <li><div class="row"><i>★</i><span>벌레에 맞으면 점수가 조금 깎여요. 마시멜로를 먹으면 잠시 3연발</span><span></span></div></li>
     <li><div class="row"><i>04</i><span>작업 열기 (전광판 클릭)</span><span><kbd class="k">Enter</kbd></span></div></li>
     <li><div class="row"><i>05</i><span>메뉴</span><span><kbd class="k">Esc</kbd></span></div></li>
-    <li><div class="row"><i>06</i><span>마우스 휠로도 이동 · 폰은 왼쪽 스틱으로 좌우 이동, 오른쪽 Fire로 발사, ▲▼로 캠프 이동</span><span></span></div></li>
+    <li><div class="row"><i>06</i><span>마우스 휠로도 이동 · 폰은 왼쪽 스틱 좌우로 조종, 위아래로 튕기면 캠프 이동, 오른쪽 Fire로 발사</span><span></span></div></li>
   </ul></div></div>
 <div class="panel" id="p-ach" role="dialog" aria-modal="true" aria-labelledby="h-ach"><div class="panel__in">
   <h2 id="h-ach">Achievements <button data-close>Back</button></h2><ul class="list" id="achList"></ul></div></div>
@@ -701,7 +699,7 @@ function makeAlien(k){
   }
   g.scale.setScalar(.9); scene.add(g); return g;
 }
-const aliens = Array.from({ length:4 }, (_, k) => makeAlien(k));
+const aliens = Array.from({ length:2 }, (_, k) => makeAlien(k));
 function placeAlien(a, k, first){
   const side = (k % 2 ? 1 : -1) * (Math.random() < .5 ? 1 : -1);
   a.userData.y = (first ? k * 45 : cy + 70 + Math.random() * 60);
@@ -733,7 +731,7 @@ const ship = new THREE.Group(); scene.add(ship);
 
 // ── asteroids, shots, sparks ──
 const rockMat = flat(0x8a8780);
-const rocks = Array.from({ length:9 }, () => {
+const rocks = Array.from({ length:6 }, () => {
   const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 0), rockMat); scene.add(m); return m;
 });
 function spawnRock(m, ahead){
@@ -966,7 +964,7 @@ $('#mapList').addEventListener('click', e => { const b = e.target.closest('[data
 function start(){
   playing = true; document.body.classList.add('playing'); unlock('launch'); sfx.blip(880);
   if (coarse){
-    setTimeout(() => banner('Left stick · Right fire', 'Ready', 1800), 600);
+    setTimeout(() => banner('Stick to steer, flick up for next camp', 'Ready', 2000), 600);
     const el = document.documentElement;   // Android allows a landscape lock only in full screen; iOS ignores this
     el.requestFullscreen?.().then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
   }
@@ -1054,7 +1052,7 @@ cv.addEventListener('pointercancel', () => { firing = false; drag = null; touchY
 $('#pad').addEventListener('pointerdown', e => {
   const b = e.target.closest('[data-pad]'); if (!b) return; e.preventDefault();
   if (b.dataset.pad === 'next') step(1); else if (b.dataset.pad === 'prev') step(-1);
-  else { firing = true; fire(); b.classList.add('on'); b.setPointerCapture?.(e.pointerId); }
+  else { firing = true; fire(); b.classList.add('on'); try { b.setPointerCapture(e.pointerId); } catch {} }
 });
 $('#pad').addEventListener('pointerup', () => { firing = false; $('#pad .fire').classList.remove('on'); });
 $('#pad').addEventListener('pointercancel', () => { firing = false; $('#pad .fire').classList.remove('on'); });
@@ -1062,13 +1060,19 @@ $('#pad').addEventListener('pointercancel', () => { firing = false; $('#pad .fir
 // thumb stick: sideways only
 let stickX = 0, stickId = null;
 const stick = $('#stick'), knob = $('#knob');
+let stickFlick = 0;
 function stickMove(e){
-  const r = stick.getBoundingClientRect(), dx = Math.max(-40, Math.min(40, e.clientX - (r.left + r.width / 2)));
-  stickX = Math.abs(dx) < 6 ? 0 : dx / 40; knob.style.transform = `translateX(${dx}px)`;
+  const r = stick.getBoundingClientRect();
+  let dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+  const d = Math.hypot(dx, dy); if (d > 40){ dx *= 40 / d; dy *= 40 / d; }
+  stickX = Math.abs(dx) < 6 ? 0 : dx / 40; knob.style.transform = `translate(${dx}px, ${dy}px)`;
+  // push up past the rim: next camp, down: previous; once per push
+  if (!stickFlick && Math.abs(dy) > 32 && Math.abs(dy) > Math.abs(dx) * 1.4){ stickFlick = dy < 0 ? 1 : -1; step(stickFlick); }
+  else if (stickFlick && Math.abs(dy) < 14) stickFlick = 0;
 }
-stick.addEventListener('pointerdown', e => { e.preventDefault(); stickId = e.pointerId; stick.setPointerCapture(e.pointerId); stick.classList.add('on'); ptrX = null; stickMove(e); });
+stick.addEventListener('pointerdown', e => { e.preventDefault(); stickId = e.pointerId; try { stick.setPointerCapture(e.pointerId); } catch {} stick.classList.add('on'); ptrX = null; stickMove(e); });
 stick.addEventListener('pointermove', e => { if (e.pointerId === stickId) stickMove(e); });
-const stickEnd = e => { if (e.pointerId !== stickId) return; stickId = null; stickX = 0; stick.classList.remove('on'); knob.style.transform = ''; };
+const stickEnd = e => { if (e.pointerId !== stickId) return; stickId = null; stickX = 0; stickFlick = 0; stick.classList.remove('on'); knob.style.transform = ''; };
 stick.addEventListener('pointerup', stickEnd); stick.addEventListener('pointercancel', stickEnd);
 
 // ── loop ──
