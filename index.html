@@ -1,15 +1,16 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>김수빈 포트폴리오 | UX/UI 디자이너</title>
-<meta name="description" content="10년 동안 앱과 웹을 기획하고, 디자인하고, 직접 퍼블리싱해 온 UX/UI 디자이너 김수빈의 포트폴리오입니다.">
+<title>Kim Subin — UX/UI Designer</title>
+<meta name="claude:search" content="A UX/UI designer portfolio site. A fluorescent paper plane flies through a black starfield and opens into a large type poster as you scroll. Below are selected work, process, an archive list and a contact band.">
+<meta name="description" content="Portfolio of Kim Subin, a UX/UI designer with 10 years of planning, designing and publishing apps and websites.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&family=Black+Han+Sans&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-@font-face{font-family:"Tanker";src:url("fonts/Tanker-Regular.woff2?v=12151710") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Panchang";src:url("fonts/Panchang-Extrabold.woff2") format("woff2");font-weight:800;font-display:swap}
 :root{
   --night:#0C0D10; --night-2:#16181D; --paper:#F3F2EE; --ink:#121212; --mute:#6E6C66; --line:#DCD9D1;
   --hot:#FF4A1C; --soft:#9A9CA3;
@@ -24,7 +25,7 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--hot);outline-offset:4px;border-radius:4px}
 
 /* ── hero: a paper plane lands, opens into a poster, then gets crumpled and bounces off ── */
-.hero{position:relative;height:100svh;min-height:640px;background:#0B0B0C;color:#F3F2EE;overflow:hidden;padding:0!important}
+.hero{position:relative;height:100svh;min-height:640px;background:#000;color:#F3F2EE;overflow:hidden;padding:0!important}
 .bar{position:absolute;inset:0 0 auto;display:grid;grid-template-columns:1fr auto;align-items:center;padding:26px var(--pad);font-size:13px;color:var(--soft);z-index:20}
 .bar a{color:#F3F2EE}
 .bar .end{text-align:right;display:flex;gap:28px;justify-content:flex-end}
@@ -32,83 +33,70 @@ a{color:inherit;text-decoration:none}
 .bar .end a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s}
 .bar .end a:hover::after{transform:scaleX(1);transform-origin:left}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bgfx{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bgfx .grain{position:absolute;inset:-50%;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}100%{transform:translate(3%,3%)}}
+.bgfx .corner{position:absolute;font:700 12px/1.4 "Space Mono",monospace;letter-spacing:.06em;color:rgba(243,242,238,.45)}
+.bgfx .corner.l{left:var(--pad);bottom:26px}.bgfx .corner.r{right:var(--pad);bottom:26px;text-align:right}
+@media (max-width:860px){.bgfx .corner{display:none}}
+@media (prefers-reduced-motion:reduce){.bgfx .grain{animation:none}}
 #paper{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
 .poster-still{position:absolute;left:50%;top:50%;height:66%;transform:translate(-50%,-48%);box-shadow:0 40px 80px -20px rgba(0,0,0,.7);z-index:1}
 .hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:12px;letter-spacing:.14em;color:var(--soft);z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px}
 .hint i{width:1px;height:34px;background:linear-gradient(#9A9CA3,transparent);animation:drip 2.4s ease-in-out infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* ── light body ── */
-section{padding:clamp(100px,13vw,180px) var(--pad)}
-.h2{font-family:var(--display);font-size:clamp(40px,6vw,88px);font-weight:600;letter-spacing:-.05em;line-height:1}
-.h2 .kr{font-family:var(--text);letter-spacing:-.045em}
+/* ── body: same black as the hero, lime as the one accent, flat colour only ── */
+body{background:#000;color:#EDEDE8}
+:root{--lime:#D4FF2A;--line2:#232323;--mute2:#8C8C88;--mono:"Space Mono",ui-monospace,monospace;--wide:"Panchang","Black Han Sans","Pretendard Variable",sans-serif}
+section{padding:clamp(96px,12vw,170px) var(--pad)}
+.sec-top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-top:1px solid var(--line2);padding-top:18px;font:700 12px/1.4 var(--mono);letter-spacing:.06em;color:var(--mute2);text-transform:uppercase}
+.h2{font-family:var(--wide);font-weight:800;font-size:clamp(40px,7.4vw,124px);line-height:.92;letter-spacing:-.02em;margin-top:28px;text-transform:uppercase}
 
-/* stacked deck: projects fall into place */
-.deck{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:96px}
-.proj{grid-column:span 12;display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,5vw,72px);align-items:end;padding:28px 0;border-top:1px solid var(--line)}
-.proj__media{border-radius:18px;overflow:hidden;aspect-ratio:16/8.5;background:#fff}
-.proj__media img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.proj:hover .proj__media img{transform:scale(1.03)}
-.proj__no{font-family:var(--display);font-size:14px;color:var(--hot);font-weight:600}
-.proj h3{font-size:clamp(28px,2.8vw,40px);font-weight:600;letter-spacing:-.04em;margin-top:10px}
-.proj p{font-size:16.5px;line-height:1.75;color:var(--mute);margin-top:14px;max-width:460px}
+/* work: two columns, the right one set lower */
+.deck{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,6vw,96px) clamp(24px,4vw,64px);margin-top:clamp(56px,7vw,100px)}
+.deck .proj:nth-child(even){margin-top:clamp(0px,12vw,180px)}
+.proj{display:block;color:inherit}
+.proj__media{position:relative;aspect-ratio:4/3;border:1px solid var(--line2);border-radius:6px;background:#0B0B0B;overflow:hidden;transition:border-color .3s}
+.proj__media .slot{position:absolute;inset:0;display:grid;place-items:center;font:700 12px var(--mono);letter-spacing:.08em;color:#3A3A3A}
+.proj:hover .proj__media{border-color:var(--lime)}
+.proj__meta{display:flex;justify-content:space-between;gap:16px;margin-top:22px;font:700 12px/1.4 var(--mono);letter-spacing:.04em;color:var(--mute2)}
+.proj h3{font-size:clamp(24px,2.4vw,34px);font-weight:700;letter-spacing:-.035em;margin-top:12px;display:flex;justify-content:space-between;gap:16px}
+.proj h3 i{font-style:normal;font-family:var(--mono);font-size:.7em;color:var(--lime);transform:translateX(-6px);opacity:0;transition:transform .35s,opacity .35s}
+.proj:hover h3 i{transform:none;opacity:1}
+.proj p{font-size:16px;line-height:1.75;color:var(--mute2);margin-top:12px;max-width:520px}
 
-/* thumbnails: real screens on each project's own colour */
-.proj__media{position:relative;aspect-ratio:16/10;border-radius:22px}
-.thumb{position:absolute;inset:0;overflow:hidden}
-.thumb .ph{position:absolute;width:24%;aspect-ratio:236/504;object-fit:cover;object-position:top;border-radius:18px;box-shadow:0 0 0 6px #111,0 40px 60px -20px rgba(0,0,0,.45);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.thumb .p1{left:50%;top:18%;transform:translateX(-165%) rotate(-6deg)}
-.thumb .p2{left:50%;top:10%;transform:translateX(-50%);z-index:2}
-.thumb .p3{left:50%;top:18%;transform:translateX(65%) rotate(6deg)}
-.proj:hover .thumb .p1{transform:translateX(-185%) rotate(-9deg)}
-.proj:hover .thumb .p2{transform:translateX(-50%) translateY(-4%)}
-.proj:hover .thumb .p3{transform:translateX(85%) rotate(9deg)}
-.t-dodam{background:radial-gradient(120% 90% at 50% 110%,#FFE07A,#F3C63A 55%,#E9B21C)}
-.t-pet{background:radial-gradient(120% 90% at 50% 110%,#FF8A7E,#DC4A4D 60%,#B8353A)}
-.t-pet .p1{transform:translateX(-112%) rotate(-5deg);top:14%;width:26%}
-.t-pet .p2{transform:translateX(12%) rotate(5deg);top:14%;width:26%}
-.proj:hover .t-pet .p1{transform:translateX(-122%) rotate(-8deg)}
-.proj:hover .t-pet .p2{transform:translateX(22%) rotate(8deg)}
-.t-tq{background:radial-gradient(120% 90% at 50% 110%,#D9F5B8,#7ACB4A 55%,#3E9B2C)}
-.t-lg{background:linear-gradient(160deg,#1B1F2E,#0C0D12)}
-.t-lg .win{position:absolute;left:9%;top:13%;width:96%;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 50px 80px -30px rgba(0,0,0,.7);padding-top:26px;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.t-lg .win i{position:absolute;top:9px;width:9px;height:9px;border-radius:50%;background:#E3E3E6}
-.t-lg .win i:nth-child(1){left:12px}.t-lg .win i:nth-child(2){left:27px}.t-lg .win i:nth-child(3){left:42px}
-.t-lg .win img{width:100%;display:block}
-.proj:hover .t-lg .win{transform:translate(-3%,-3%)}
-.proj:hover .proj__media img{transform:none}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.more-link{display:inline-block;margin-top:28px;font-weight:600;font-size:15px;border-bottom:1px solid currentColor;padding-bottom:2px;transition:color .25s}
-.proj:hover .more-link{color:var(--hot)}
-.tags span{font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid var(--line)}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px);margin-top:clamp(56px,7vw,100px)}
+.step{border-top:1px solid var(--line2);padding-top:28px}
+.step b{display:block;font-family:var(--wide);font-weight:800;font-size:clamp(56px,7vw,110px);line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--lime)}
+.step h3{font-size:22px;font-weight:700;margin-top:28px}
+.step p{font-size:16px;line-height:1.75;color:var(--mute2);margin-top:10px;max-width:340px}
 
-.how{background:var(--night);color:#F3F2EE}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:88px;border-top:1px solid #2A2C33}
-.step{padding-top:32px}
-.step b{font-family:var(--display);font-size:clamp(56px,6vw,96px);font-weight:600;letter-spacing:-.05em;color:var(--hot);line-height:1}
-.step h3{font-size:22px;font-weight:600;margin-top:28px}
-.step p{font-size:16px;line-height:1.75;color:var(--soft);margin-top:12px;max-width:340px}
+/* other work */
+.more{list-style:none;margin-top:clamp(56px,7vw,100px);border-top:1px solid var(--line2)}
+.more li{display:grid;grid-template-columns:60px 1fr 1fr;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line2);transition:color .25s,padding .3s}
+.more li:hover{color:var(--lime);padding-left:10px}
+.more li span:first-child{font:700 12px var(--mono);color:var(--mute2)}
+.more li span:nth-child(2){font-size:clamp(18px,1.8vw,24px);font-weight:600;letter-spacing:-.02em}
+.more li span:last-child{color:var(--mute2);font-size:15px;text-align:right}
 
-.more{display:grid;grid-template-columns:1fr 2fr;gap:40px}
-.more ul{list-style:none;border-top:1px solid var(--line)}
-.more li{display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);font-size:18px}
-.more li span:last-child{color:var(--mute);font-size:15px;text-align:right}
-
-.contact{background:var(--hot);color:var(--night);padding-bottom:40px}
-.contact h2{font-family:var(--display);font-size:clamp(64px,12vw,200px);font-weight:600;letter-spacing:-.06em;line-height:.88}
-.contact h2 .row{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
-.contact h2 .row>span{display:inline-block}
+/* contact: one flat lime band */
+.contact{background:var(--lime);color:#000;padding-bottom:36px}
+.contact .sec-top{border-color:rgba(0,0,0,.2);color:rgba(0,0,0,.6)}
+.contact h2{font-family:var(--wide);font-weight:800;font-size:clamp(56px,13vw,230px);line-height:.88;letter-spacing:-.03em;margin-top:28px}
 .contact .line{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:56px}
-.contact p{font-size:18px;line-height:1.6;max-width:420px}
-.btn{display:inline-flex;align-items:center;gap:12px;padding:20px 32px;border-radius:999px;background:var(--night);color:#F3F2EE;font-weight:600;font-size:16px;transition:transform .2s,background .25s}
-.btn:hover{background:#2A2C33}
+.contact p{font-size:18px;line-height:1.6;max-width:440px}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:22px 34px;border-radius:999px;background:#000;color:var(--lime);font-weight:700;font-size:16px;transition:transform .2s,gap .3s}
+.btn:hover{gap:22px}
 .btn:active{transform:scale(.97)}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:120px;padding-top:20px;border-top:1px solid rgba(12,13,16,.25);font-size:13px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:120px;padding-top:18px;border-top:1px solid rgba(0,0,0,.2);font:700 12px var(--mono);letter-spacing:.04em}
 
 @media (max-width:860px){
-  .bar{grid-template-columns:1fr auto}.bar .mid{display:none}
-  .proj{grid-template-columns:1fr}
-  .steps,.more{grid-template-columns:1fr}
+  .deck,.steps{grid-template-columns:1fr}
+  .deck .proj:nth-child(even){margin-top:0}
+  .more li{grid-template-columns:40px 1fr}
+  .more li span:last-child{grid-column:2;text-align:left;margin-top:-10px}
 }
 </style>
 </head>
@@ -116,87 +104,97 @@ section{padding:clamp(100px,13vw,180px) var(--pad)}
 <main id="top">
   <section class="hero" aria-labelledby="hero-h">
     <div class="bar">
-      <a href="#top" style="font-weight:600;font-size:15px">김수빈</a>
-      <nav class="end" aria-label="주 메뉴"><a href="#work">작업</a><a href="#how">일하는 방식</a><a href="#contact">연락처</a></nav>
+      <a href="#top" style="font-weight:600;font-size:15px">Kim Subin</a>
+      <nav class="end" aria-label="Main"><a href="#work">Work</a><a href="#how">Process</a><a href="#contact">Contact</a></nav>
     </div>
-    <h1 class="sr" id="hero-h">김수빈, UX/UI 디자이너 포트폴리오</h1>
+    <h1 class="sr" id="hero-h">Kim Subin, UX/UI designer portfolio</h1>
+    <div class="bgfx" aria-hidden="true">
+      <div class="grain"></div>
+      <div class="corner l">(PORTFOLIO)<br>2016 — 2026</div>
+      <div class="corner r">APP / WEB<br>UX/UI</div>
+    </div>
     <canvas id="paper" aria-hidden="true"></canvas>
     <div class="hint" aria-hidden="true">SCROLL<i></i></div>
   </section>
 
   <section id="work" aria-labelledby="work-h">
-    <h2 class="h2" id="work-h"><span class="kr">작업</span></h2>
+    <div class="sec-top"><span>(01) Work</span><span>04 Projects</span></div>
+    <h2 class="h2" id="work-h">Selected<br>Work</h2>
     <div class="deck">
       <a class="proj" href="case-lgapps.html">
-        <div class="proj__media"><div class="thumb t-lg"><div class="win"><i></i><i></i><i></i><img src="img/thumb-lg.jpg" alt="리뉴얼한 LG Apps 웹 스토어 메인 화면" loading="lazy"></div></div></div>
-        <div><span class="proj__no">01</span><h3>LG Apps 웹 스토어 리뉴얼</h3><p>기업 사이트처럼 보이던 앱스토어를 앱을 둘러보는 흐름 중심으로 다시 짰습니다. 메뉴를 묶고, 앱을 펼쳐 보여 주고, 흩어진 고객지원을 한 페이지로 모았습니다.</p><div class="tags"><span>LG전자</span><span>2026</span><span>기획</span><span>디자인</span><span>퍼블리싱</span></div><span class="more-link">자세히 보기</span></div>
+        <div class="proj__media"><span class="slot">IMAGE</span></div>
+        <div class="proj__meta"><span>(01) Lorem ipsum</span><span>20XX</span></div>
+        <h3>Project Title 01<i>VIEW →</i></h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
       </a>
       <a class="proj" href="case-dodam.html">
-        <div class="proj__media"><div class="thumb t-dodam"><img class="ph p1" src="img/app-02.jpg" alt="도담하랑 커뮤니티 화면" loading="lazy"><img class="ph p2" src="img/app-00.jpg" alt="도담하랑 시작 화면" loading="lazy"><img class="ph p3" src="img/app-03.jpg" alt="도담하랑 프로필 화면" loading="lazy"></div></div>
-        <div><span class="proj__no">02</span><h3>도담하랑</h3><p>반려생활 공유 커머스 앱입니다. 정보구조부터 화면, 판매자 어드민까지 처음부터 만들어 오픈했습니다.</p><div class="tags"><span>2023</span><span>기획 100%</span><span>UX/UI 100%</span></div><span class="more-link">자세히 보기</span></div>
+        <div class="proj__media"><span class="slot">IMAGE</span></div>
+        <div class="proj__meta"><span>(02) Lorem ipsum</span><span>20XX</span></div>
+        <h3>Project Title 02<i>VIEW →</i></h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
       </a>
       <a class="proj" href="case-petmon.html">
-        <div class="proj__media"><div class="thumb t-pet"><img class="ph p1" src="img/app-04.jpg" alt="Petmon 사진 확인 화면" loading="lazy"><img class="ph p2" src="img/app-05.jpg" alt="Petmon 카드 완성 화면" loading="lazy"></div></div>
-        <div><span class="proj__no">03</span><h3>Petmon</h3><p>반려동물 사진 한 장을 AI가 도트 캐릭터로 바꾸고, 도감과 카드로 모으는 앱입니다. 디자이너 2명, 개발자 2명이 함께 만들고 있습니다.</p><div class="tags"><span>2026</span><span>사이드 프로젝트</span><span>AI 프롬프트 설계</span></div><span class="more-link">자세히 보기</span></div>
+        <div class="proj__media"><span class="slot">IMAGE</span></div>
+        <div class="proj__meta"><span>(03) Lorem ipsum</span><span>20XX</span></div>
+        <h3>Project Title 03<i>VIEW →</i></h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
       </a>
       <a class="proj" href="case-thinq.html">
-        <div class="proj__media"><div class="thumb t-tq"><img class="ph p1" src="img/thumb-tq2.jpg" alt="ThinQ 챌린지 참여 방법 화면" loading="lazy"><img class="ph p2" src="img/thumb-tq1.jpg" alt="ThinQ 26도 챌린지 시즌2 키비주얼" loading="lazy"><img class="ph p3" src="img/thumb-tq3.jpg" alt="ThinQ 챌린지 경품 화면" loading="lazy"></div></div>
-        <div><span class="proj__no">04</span><h3>ThinQ 26℃ 챌린지</h3><p>한국에너지공단과 함께한 여름 에너지 절약 이벤트의 모바일 페이지입니다. 참여 방법을 두 단계로 줄였습니다.</p><div class="tags"><span>2025</span><span>한국에너지공단</span><span>페이지 디자인</span></div><span class="more-link">자세히 보기</span></div>
+        <div class="proj__media"><span class="slot">IMAGE</span></div>
+        <div class="proj__meta"><span>(04) Lorem ipsum</span><span>20XX</span></div>
+        <h3>Project Title 04<i>VIEW →</i></h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
       </a>
     </div>
   </section>
 
-  <section class="how" id="how" aria-labelledby="how-h">
-    <h2 class="h2" id="how-h"><span class="kr">일하는 방식</span></h2>
+  <section id="how" aria-labelledby="how-h">
+    <div class="sec-top"><span>(02) Process</span><span>Plan / Design / Build</span></div>
+    <h2 class="h2" id="how-h">Process</h2>
     <div class="steps">
-      <div class="step"><b>01</b><h3>기획</h3><p>정보구조도와 화면 설계서를 씁니다. 메뉴 하나의 동작까지 먼저 정해 두고 디자인을 시작합니다.</p></div>
-      <div class="step"><b>02</b><h3>디자인</h3><p>컴포넌트 단위로 화면을 만들고, 배너와 키비주얼도 같이 작업합니다.</p></div>
-      <div class="step"><b>03</b><h3>퍼블리싱</h3><p>디자인한 화면을 HTML과 CSS로 직접 퍼블리싱합니다.</p></div>
+      <div class="step"><b>01</b><h3>Plan</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.</p></div>
+      <div class="step"><b>02</b><h3>Design</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.</p></div>
+      <div class="step"><b>03</b><h3>Build</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.</p></div>
     </div>
   </section>
 
   <section aria-labelledby="more-h">
-    <div class="more">
-      <div><h2 class="h2" id="more-h"><span class="kr">그 밖의 작업</span></h2></div>
-      <ul>
-        <li><span>LG Streaming Week</span><span>글로벌 캠페인 키비주얼</span></li>
-        <li><span>LG Gaming Portal</span><span>메인 컨셉과 비주얼</span></li>
-        <li><span>멍심 애견유치원 알림장</span><span>앱 설계와 디자인</span></li>
-        <li><span>아로마 웰니스</span><span>커머스 앱 기획과 디자인</span></li>
-        <li><span>교복 중고판매 어드민</span><span>학교별 제품과 가격 관리</span></li>
-        <li><span>순수한 간식</span><span>캐릭터와 패키지 디자인</span></li>
-      </ul>
-    </div>
+    <div class="sec-top"><span>(03) Archive</span><span>06 Works</span></div>
+    <h2 class="h2" id="more-h">Archive</h2>
+    <ul class="more">
+      <li><span>01</span><span>Project Name 01</span><span>Lorem ipsum dolor sit</span></li>
+      <li><span>02</span><span>Project Name 02</span><span>Lorem ipsum dolor sit</span></li>
+      <li><span>03</span><span>Project Name 03</span><span>Lorem ipsum dolor sit</span></li>
+      <li><span>04</span><span>Project Name 04</span><span>Lorem ipsum dolor sit</span></li>
+      <li><span>05</span><span>Project Name 05</span><span>Lorem ipsum dolor sit</span></li>
+      <li><span>06</span><span>Project Name 06</span><span>Lorem ipsum dolor sit</span></li>
+    </ul>
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-h">
-    <h2 id="contact-h"><span class="row"><span>Contact</span></span></h2>
+    <div class="sec-top"><span>(04) Contact</span><span>Open to full-time roles</span></div>
+    <h2 id="contact-h">CONTACT</h2>
     <div class="line">
-      <p>UX/UI 디자이너로 이직을 준비하고 있습니다. 메일 주시면 이력서를 보내 드리겠습니다.</p>
-      <a class="btn" href="mailto:a47956295@gmail.com?subject=%EC%B1%84%EC%9A%A9%20%EA%B4%80%EB%A0%A8%20%EC%97%B0%EB%9D%BD%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4">메일 보내기</a>
+      <p>I’m looking for a full-time UX/UI role. Send me an email and I’ll reply with my résumé.</p>
+      <a class="btn" href="mailto:a47956295@gmail.com?subject=Hiring%20inquiry">Send an email <span aria-hidden="true">→</span></a>
     </div>
-    <div class="foot"><span>© 2026 Kim Subin</span><span>작업에 나온 제품명과 로고는 각 회사의 상표입니다.</span></div>
+    <div class="foot"><span>© 2026 Kim Subin</span><span>Product names and logos belong to their owners.</span></div>
   </section>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
-<script type="module" src="paper.js?v=12151713"></script>
+<script type="module" src="paper.js?v=12151808"></script>
 <script>
 (() => {
   if (!window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   gsap.registerPlugin(ScrollTrigger);
-  // projects deal in like cards from a deck
-  gsap.utils.toArray('.proj').forEach((p, i) => {
-    gsap.timeline({ scrollTrigger: { trigger: p, start: 'top 82%' } })
-      .from(p.querySelector('.proj__media'), { y: 120, rotate: i % 2 ? 4 : -4, opacity: 0, duration: 1.3, ease: 'expo.out' })
-      .from(p.querySelectorAll('.proj__no, h3, p, .tags'), { y: 24, opacity: 0, duration: .9, stagger: .07, ease: 'expo.out' }, .2);
-  });
-  gsap.from('#work .h2', { y: 50, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '#work', start: 'top 80%' } });
-  gsap.from('.step', { y: 50, opacity: 0, duration: 1.1, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.steps', start: 'top 82%' } });
-  gsap.from('.more li', { y: 16, opacity: 0, duration: .8, stagger: .06, ease: 'expo.out', scrollTrigger: { trigger: '.more', start: 'top 80%' } });
-  gsap.from('.contact h2 .row > span', { yPercent: 110, duration: 1.3, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '.contact', start: 'top 70%' } });
+  // sections: headings rise, cards and rows follow
+  gsap.utils.toArray('.h2').forEach(h => gsap.from(h, { yPercent: 40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } }));
+  gsap.utils.toArray('.proj').forEach(p => gsap.from(p, { y: 60, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 88%' } }));
+  gsap.from('.step', { y: 40, opacity: 0, duration: 1, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '.steps', start: 'top 85%' } });
+  gsap.from('.more li', { y: 14, opacity: 0, duration: .7, stagger: .05, ease: 'expo.out', scrollTrigger: { trigger: '.more', start: 'top 85%' } });
 })();
 </script>
 </body>

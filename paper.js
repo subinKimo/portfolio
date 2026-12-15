@@ -1,5 +1,5 @@
-// Hero: a paper plane flies in, opens into a flat poster, and on scroll
-// gets crumpled up and bounces off the screen.
+// Hero: a paper plane glides in and hovers; scrolling flies it to the centre,
+// opens it into a poster and creases it a little.
 import * as THREE from 'three';
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -7,99 +7,11 @@ const hero = document.querySelector('.hero');
 const cv = document.getElementById('paper');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap;
 
-// ── the poster, drawn with real type ──
-async function drawPoster() {
-  await Promise.all([
-    document.fonts.load('400 200px Tanker'),
-    document.fonts.load('700 30px "Space Mono"'),
-    document.fonts.load('600 40px "Inter Tight"'),
-    document.fonts.load('900 60px "Pretendard Variable"'),
-  ]).catch(() => {});
-  const W = 1500, H = 2000, c = document.createElement('canvas');
-  c.width = W; c.height = H;
-  const g = c.getContext('2d');
-  g.fillStyle = '#D4FF2A'; g.fillRect(0, 0, W, H);
-  // paper grain
-  const im = g.getImageData(0, 0, W, H), d = im.data;
-  for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - .5) * 14; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
-  g.putImageData(im, 0, 0);
+import { drawPoster } from './poster.js?v=12151808';
 
-  const M = 80, ink = '#0C0C0C', lime = '#D4FF2A';
-  const mono = (sz) => `700 ${sz}px "Space Mono"`;
-  g.fillStyle = ink; g.textBaseline = 'alphabetic';
-
-  // crop marks in the corners
-  g.lineWidth = 3; g.strokeStyle = ink;
-  for (const [x, y] of [[40, 40], [W - 40, 40], [40, H - 40], [W - 40, H - 40]]) {
-    g.beginPath(); g.moveTo(x - 22, y); g.lineTo(x + 22, y); g.moveTo(x, y - 22); g.lineTo(x, y + 22); g.stroke();
-    g.beginPath(); g.arc(x, y, 10, 0, Math.PI * 2); g.stroke();
-  }
-
-  // top row
-  g.font = mono(30);
-  g.fillText('(PORTFOLIO)', M, 130);
-  g.textAlign = 'center'; g.fillText('№ 2026', W / 2, 130);
-  g.textAlign = 'right'; g.fillText('SEOUL / KR', W - M, 130); g.textAlign = 'left';
-  g.fillRect(M, 152, W - M * 2, 4);
-
-  // the name, as big as the sheet allows
-  const big = (txt, y, width, x = M) => {
-    g.font = '400 100px Tanker';
-    const size = 100 * width / g.measureText(txt).width;
-    g.font = `400 ${size}px Tanker`;
-    const m = g.measureText(txt);
-    g.fillText(txt, x, y + m.actualBoundingBoxAscent);
-    return y + m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
-  };
-  let y = big('KIM', 190, W - M * 2) + 24;
-  y = big('SUBIN', y, W - M * 2) + 34;
-
-  // black band with the job title knocked out
-  const bandH = 220;
-  g.fillRect(0, y, W, bandH);
-  g.fillStyle = lime;
-  g.font = '400 100px Tanker';
-  let size = 100 * (W - M * 2) / g.measureText('UX/UI DESIGNER').width;
-  g.font = `400 ${size}px Tanker`;
-  const mt = g.measureText('UX/UI DESIGNER');
-  const th = mt.actualBoundingBoxAscent + mt.actualBoundingBoxDescent;
-  const sc = Math.min(1, (bandH - 60) / th);
-  g.font = `400 ${size * sc}px Tanker`;
-  g.fillText('UX/UI DESIGNER', M, y + (bandH + th * sc) / 2 - mt.actualBoundingBoxDescent * sc);
-  g.fillStyle = ink;
-  y += bandH + 50;
-
-  // bottom: barcode, a few lines, the Korean name
-  let bx = M;
-  for (let i = 0; i < 46; i++) { const w = [3, 3, 6, 9][(i * 7 + (i >> 2)) % 4]; if (i % 3 !== 1) g.fillRect(bx, y, w, 130); bx += w + 5; }
-  g.font = mono(22); g.fillText('KS-2016-2026', M, y + 165);
-  g.font = mono(28);
-  g.fillText('LG APPS', 620, y + 30);
-  g.fillText('DODAM', 620, y + 72);
-  g.fillText('PETMON', 620, y + 114);
-  g.fillText('THINQ', 620, y + 156);
-  g.textAlign = 'right';
-  g.font = '900 120px "Pretendard Variable"';
-  g.fillText('김수빈', W - M, y + 150);
-  g.textAlign = 'left';
-
-  // a round sticker slapped on at an angle
-  g.save();
-  g.translate(W - 290, 820); g.rotate(-.21);
-  g.beginPath(); g.arc(0, 0, 190, 0, Math.PI * 2); g.fillStyle = ink; g.fill();
-  g.strokeStyle = lime; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 172, 0, Math.PI * 2); g.stroke();
-  g.fillStyle = lime; g.font = mono(26); g.textAlign = 'center';
-  const ring = '• OPEN TO WORK • OPEN TO WORK ';
-  for (let i = 0; i < ring.length; i++) {
-    g.save(); g.rotate(i / ring.length * Math.PI * 2); g.fillText(ring[i], 0, -140); g.restore();
-  }
-  g.font = '400 150px Tanker'; g.fillText('10Y', 0, 48);
-  g.restore();
-  g.textAlign = 'left';
-  return c;
-}
-
-const poster = await drawPoster();
+// wide screens get a landscape sheet, phones and tall screens a portrait one
+const LAND = innerWidth > 860 && innerWidth / innerHeight > 1.1;
+const poster = await drawPoster(undefined, LAND);
 
 function fallback() {
   cv.remove();
@@ -120,7 +32,7 @@ function start() {
   const camera = new THREE.PerspectiveCamera(35, 1, .1, 100);
   camera.position.z = 10;
 
-  const PW = 3, PH = 4;
+  const PW = LAND ? 4 : 3, PH = LAND ? 3 : 4;
   const tex = new THREE.CanvasTexture(poster);
   tex.colorSpace = THREE.NoColorSpace;
   tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -133,7 +45,7 @@ function start() {
     uniforms: u, side: THREE.DoubleSide,
     vertexShader: /* glsl */`
       uniform vec2 uSize; uniform float uPlane, uCrumple, uCrease, uTime;
-      varying vec2 vUv; varying vec3 vPos;
+      varying vec2 vUv; varying vec3 vPos; varying float vIn;
       vec3 m289(vec3 x){return x-floor(x*(1./289.))*289.;} vec4 m289(vec4 x){return x-floor(x*(1./289.))*289.;}
       vec4 perm(vec4 x){return m289(((x*34.)+1.)*x);} vec4 tis(vec4 r){return 1.79284291400159-.85373472095314*r;}
       float snoise(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);
@@ -153,14 +65,19 @@ function start() {
         // a dart: the centre third folds down into a keel, the rest opens into wings
         // that widen toward the tail; the top of the sheet closes into a sharp nose
         float s=p.x/(uSize.x*.5), t=p.y/uSize.y+.5, a=abs(s), sg=sign(s);
-        float nose=smoothstep(0.,.18,1.-t);
-        float span=(1.-t)*.9+.04;
-        float k=.34, x, z;
-        float y=(t-.5)*uSize.y*.95;
-        float keel=.62*nose;
-        if(a<k){ float f=a/k; x=sg*(.02+f*.03)*nose; z=-keel*(1.-f); }
-        else { float w=(a-k)/(1.-k); x=sg*(.05*nose+w*uSize.x*.6*span); z=w*w*.12+w*.3*span; }
-        z+=sin(y*2.2-uTime*10.)*.022*span;
+        // classic dart, like the reference: broad flat triangular wings, and a keel
+        // that is a sharp triangle: nothing at the nose, deepest at the tail
+        float span=1.-t;                                  // 0 at the nose, 1 at the tail
+        float k=.22, x, z;
+        float y=(t-.5)*uSize.y*.98;
+        float depth=.78*span;
+        if(a<k){ float f=a/k; x=sg*(.015+.2*f)*span; z=-depth*(1.-f); }   // the two body halves open into a V
+        else {
+          float w=(a-k)/(1.-k);
+          x=sg*(.215*span+w*1.75*span);
+          z=w*.1*span;                                     // wings almost flat, a touch of V
+        }
+        z+=sin(y*2.2-uTime*10.)*.012*span;
         return vec3(x,y,z);
       }
       vec3 shape(vec2 p,float c){
@@ -189,35 +106,104 @@ function start() {
       }
       void main(){
         vUv=uv; vec2 p=position.xy;
+        float ak=abs(p.x/(uSize.x*.5));
+        vIn=uPlane*(1.-smoothstep(.0,.22,ak))*smoothstep(.0,.3,.5-p.y/uSize.y);   // body halves, deeper toward the tail
         float c=uCrumple;
         vec3 pos=c>.001?mix(shape(p,c),facets(p,c),smoothstep(0.,.12,c)):shape(p,0.);
         vec4 mv=modelViewMatrix*vec4(pos,1.);
         vPos=mv.xyz; gl_Position=projectionMatrix*mv;
       }`,
     fragmentShader: /* glsl */`
-      uniform sampler2D uMap; varying vec2 vUv; varying vec3 vPos;
+      uniform sampler2D uMap; uniform float uPlane; varying vec2 vUv; varying vec3 vPos; varying float vIn;
       void main(){
         vec3 n=normalize(cross(dFdx(vPos),dFdy(vPos)));
+        if(dot(n,-vPos)<0.) n=-n;                         // light both sides of the paper
         vec3 L=normalize(vec3(-.45,.6,1.));
         float d=max(dot(n,L),0.);
-        float sp=pow(max(dot(n,normalize(L+vec3(0.,0.,1.))),0.),48.)*.22;
-        vec3 col=gl_FrontFacing?texture2D(uMap,vUv).rgb:vec3(.8,.95,.2);
-        gl_FragColor=vec4(col*(.46+.72*d)+sp,1.);
+        vec3 col;
+        if(gl_FrontFacing) col=texture2D(uMap,vUv).rgb;
+        else {
+          // the back of an old sheet: the print showing through mirrored and soft,
+          // the front's stains and wear seen through the paper, and its own grain
+          vec2 bu=vec2(1.-vUv.x,vUv.y);
+          vec3 thru=texture2D(uMap,bu,2.5).rgb;
+          float ink=1.-clamp(dot(thru,vec3(.3,.6,.1))/.85,0.,1.);
+          float gr=fract(sin(dot(floor(vUv*900.),vec2(12.9898,78.233)))*43758.5453);
+          col=vec3(.79,.93,.2)*(1.-.2*ink)*(.94+.1*gr);
+          col=mix(col,thru*vec3(.95,.97,.9),.12);
+        }
+        col*=1.-.55*vIn;                                   // shade inside the open fold
+        // matte paper: soft light when flat, a little more contrast between faces as a plane
+        float key=mix(.64+.34*d, .5+.5*d, uPlane);      // matte: never brighter than the paper itself
+        gl_FragColor=vec4(col*key,1.);
       }`,
   });
 
-  const geo = new THREE.PlaneGeometry(PW, PH, 150, 200);
+
+  // ── space: stars of different sizes that twinkle, a few big ones, and shooting stars ──
+  const N = 1600, sp = new Float32Array(N * 3), sc0 = new Float32Array(N * 3), ssz = new Float32Array(N), sph = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    sp[i * 3] = (Math.random() - .5) * 40; sp[i * 3 + 1] = (Math.random() - .5) * 26; sp[i * 3 + 2] = -41 + Math.random() * 40;
+    const lime = Math.random() < .1, b = .6 + Math.random() * .4;
+    sc0[i * 3] = lime ? .83 * b : b; sc0[i * 3 + 1] = b; sc0[i * 3 + 2] = lime ? .16 * b : b;
+    const big = Math.random() < .03;
+    ssz[i] = big ? 3 + Math.random() * 2.5 : .6 + Math.pow(Math.random(), 3) * 1.6;
+    sph[i] = Math.random() * 6.283;
+  }
+  const sg2 = new THREE.BufferGeometry();
+  sg2.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+  sg2.setAttribute('color', new THREE.BufferAttribute(sc0, 3));
+  sg2.setAttribute('size', new THREE.BufferAttribute(ssz, 1));
+  sg2.setAttribute('phase', new THREE.BufferAttribute(sph, 1));
+  const starMat = new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uPx: { value: Math.min(devicePixelRatio, 2) } },
+    vertexShader: `attribute float size; attribute float phase; uniform float uTime; uniform float uPx; varying vec3 vC; varying float vA;
+      void main(){ vec4 mv = modelViewMatrix * vec4(position,1.); gl_Position = projectionMatrix * mv;
+        float tw = .55 + .45 * sin(uTime * (1.2 + fract(phase) * 2.5) + phase * 7.);
+        vA = tw * smoothstep(-50., -35., mv.z) * smoothstep(-11., -15., mv.z); vC = color;
+        gl_PointSize = size * uPx * (42. / -mv.z) * (.8 + .4 * tw); }`,
+    fragmentShader: `varying vec3 vC; varying float vA;
+      void main(){ vec2 q = gl_PointCoord - .5; float d = length(q);
+        float core = smoothstep(.5, .0, d); float cross = max(0., 1. - abs(q.x) * 14.) * smoothstep(.5,.0,abs(q.y)) + max(0., 1. - abs(q.y) * 14.) * smoothstep(.5,.0,abs(q.x));
+        float a = (pow(core, 3.) + cross * .35) * vA; if (a < .01) discard; gl_FragColor = vec4(vC * a, a); }`,
+    vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+  });
+  const stars = new THREE.Points(sg2, starMat);
+  scene.add(stars);
+  // shooting stars: thin streaks that fade out at the tail
+  const shots = [];
+  for (let k = 0; k < 3; k++) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
+    g.setAttribute('color', new THREE.BufferAttribute(new Float32Array([1, 1, 1, 0, 0, 0]), 3));
+    const l = new THREE.Line(g, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    l.visible = false; scene.add(l); shots.push({ l, life: 0, next: 1 + k * 2.3 + Math.random() * 2 });
+  }
+  const fireShot = (o) => {
+    const z = -6 - Math.random() * 10, spread = (8 - z) * .5;
+    o.p = new THREE.Vector3((Math.random() - .2) * spread * 1.6, spread * (.3 + Math.random() * .5), z);
+    const ang = Math.PI + .35 + Math.random() * .5; o.d = new THREE.Vector3(Math.cos(ang), Math.sin(ang), 0).multiplyScalar(spread * (1.4 + Math.random()));
+    o.len = spread * (.15 + Math.random() * .12); o.life = 1; o.l.visible = true;
+  };
+  const tickShots = (dt) => {
+    for (const o of shots) {
+      if (o.life <= 0) { o.next -= dt; if (o.next <= 0) { fireShot(o); o.next = 2.5 + Math.random() * 4; } continue; }
+      o.life -= dt * 1.4; o.p.addScaledVector(o.d, dt);
+      const tail = o.p.clone().addScaledVector(o.d.clone().normalize(), -o.len);
+      const pa = o.l.geometry.attributes.position.array; pa.set([o.p.x, o.p.y, o.p.z, tail.x, tail.y, tail.z]);
+      o.l.geometry.attributes.position.needsUpdate = true;
+      const fade = Math.sin(Math.max(o.life, 0) * Math.PI); o.l.geometry.attributes.color.array.set([fade, fade, fade * .9, 0, 0, 0]);
+      o.l.geometry.attributes.color.needsUpdate = true;
+      if (o.life <= 0) o.l.visible = false;
+    }
+  };
+  let lastY = scrollY, warp = 0;
+
+  const geo = new THREE.PlaneGeometry(PW, PH, LAND ? 200 : 150, LAND ? 150 : 200);
   const mesh = new THREE.Mesh(geo, mat);
   const fly = new THREE.Group(), tilt = new THREE.Group(), out = new THREE.Group();
   fly.add(mesh); tilt.add(fly); out.add(tilt); scene.add(out);
 
-  // soft shadow that shows up when the ball hits the floor
-  const sc = document.createElement('canvas'); sc.width = sc.height = 128;
-  const sg = sc.getContext('2d'), gr = sg.createRadialGradient(64, 64, 0, 64, 64, 64);
-  gr.addColorStop(0, 'rgba(0,0,0,.75)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-  sg.fillStyle = gr; sg.fillRect(0, 0, 128, 128);
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.4, .5), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, opacity: 0, depthWrite: false }));
-  scene.add(shadow);
 
   let visW = 1, visH = 1, scale = 1;
   const size = () => {
@@ -226,69 +212,89 @@ function start() {
     camera.aspect = w / h; camera.updateProjectionMatrix();
     visH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     visW = visH * camera.aspect;
-    scale = Math.min(1, visW * .84 / PW, visH * .72 / PH);
+    scale = Math.min(1.45, visW * .84 / PW, visH * .72 / PH);
     tilt.scale.setScalar(scale);
   };
   size(); addEventListener('resize', size);
 
   // ── intro: the plane flies in on a curve, then opens flat ──
-  const f = { p: 0 };
+  // p = where it is on the curve: the load carries it in a little, scrolling does the rest
+  const f = { p: 0, auto: 0, s: 0, t: 0 };
   // a quadratic curve: in low from the bottom left, a lift, then a glide into the centre
-  const pts = () => [new THREE.Vector3(-visW * .8, -visH * .35, 2.5), new THREE.Vector3(-visW * .42, -visH * .32, 1.2), new THREE.Vector3(0, .1, 0)];
+  // a new route on every visit: side, height, depth, bend and where the loop happens
+  const rr = (a, b) => a + Math.random() * (b - a);
+  const RT = { dir: Math.random() < .5 ? -1 : 1, sy: rr(-.3, .35), sz: rr(-11, -6), by: rr(-.45, .1), bz: rr(-4, -1.5), bx: rr(.12, .32) };
+  const pts = () => [new THREE.Vector3(RT.dir * visW * .95, visH * RT.sy, RT.sz), new THREE.Vector3(RT.dir * visW * RT.bx, visH * RT.by, RT.bz), new THREE.Vector3(0, .1, 0)];
   const path = t => { const [a, b, e] = pts(), m = 1 - t; return a.multiplyScalar(m * m).add(b.multiplyScalar(2 * m * t)).add(e.multiplyScalar(t * t)); };
   // its direction, worked out from the curve itself so it never snaps at the end
   const tangent = t => { const [a, b, e] = pts(); return b.clone().sub(a).multiplyScalar(2 * (1 - t)).add(e.sub(b).multiplyScalar(2 * t)); };
   const qFly = new THREE.Quaternion(), qFlat = new THREE.Quaternion(), mBasis = new THREE.Matrix4(), qBank = new THREE.Quaternion();
+  // roller-coaster loop: between L0 and L1 on the curve the plane goes once round a vertical circle
+  const L0 = rr(.42, .5), L1 = L0 + rr(.3, .36), R = rr(.9, 1.35);
+  const theta = p => { const x = Math.min(Math.max((p - L0) / (L1 - L0), 0), 1); return Math.PI * 2 * x * x * (3 - 2 * x); };
+  const pos = p => { const th = theta(p); return path(p).add(new THREE.Vector3(-RT.dir * R * Math.sin(th), R * (1 - Math.cos(th)), 0)); };
   const placeFly = () => {
-    fly.position.copy(path(f.p));
+    f.p = f.s;
+    fly.position.copy(pos(f.p));
     const air = u.uPlane.value;
-    // nose along the flight path, wing tops facing up and a little toward us, keel hanging below
-    const fwd = tangent(f.p).normalize();
-    const up = new THREE.Vector3(0, 1, .7).normalize();
+    // nose along the real path (loop included); wing tops face the loop's centre, so it rides inside it upside down at the top
+    const h = .002, p0 = Math.max(f.p - h, 0), p1 = Math.min(f.p + h, 1);
+    const fwd = pos(p1).sub(pos(p0)); if (fwd.lengthSq() < 1e-10) fwd.copy(tangent(f.p)); fwd.normalize();
+    const th = theta(f.p);
+    const up = new THREE.Vector3(RT.dir * Math.sin(th), Math.cos(th), .45).normalize();
     up.sub(fwd.clone().multiplyScalar(up.dot(fwd))).normalize();
     const side = new THREE.Vector3().crossVectors(fwd, up);
     mBasis.makeBasis(side, fwd, up);
     qFly.setFromRotationMatrix(mBasis);
-    qBank.setFromAxisAngle(new THREE.Vector3(0, 1, 0), .22 * Math.sin(f.p * 7));
+    qBank.setFromAxisAngle(new THREE.Vector3(0, 1, 0), .15 * Math.sin(f.p * 9 + f.t * 1.3));
     qFly.multiply(qBank);
     fly.quaternion.slerpQuaternions(qFlat, qFly, air);
-    fly.scale.setScalar(1 - .45 * air);
+    // far away it is small; it grows as it comes close
+    const sf = Math.min(.4 + .65 * f.p, 1);
+    fly.scale.setScalar(1 - (1 - sf) * air);
   };
   placeFly();
-  gsap.timeline({ delay: .2 })
-    .to(f, { p: 1, duration: 2.3, ease: 'power2.inOut', onUpdate: placeFly })
-    .to(u.uPlane, { value: 0, duration: 1.4, ease: 'expo.inOut', onUpdate: placeFly }, '-=.25')
-    .to(u.uCrease, { value: 1, duration: .6 }, '<')
-    .to(u.uCrease, { value: .35, duration: 1.2, ease: 'power2.out' })
-    .from('.bar, .hint', { opacity: 0, duration: 1 }, 2.2);
+  // nothing on screen at first but space: the plane waits out of view until the scroll
+  gsap.from('.bar, .hint', { opacity: 0, duration: 1, delay: .8 });
 
-  // ── scroll: crumple, then bounce out to the right ──
-  const st = { c: 0, q: 0 };
-  gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: '+=140%', pin: true, scrub: .8 } })
-    .to(st, { c: 1, duration: .38, ease: 'power2.in' })
-    .to(st, { q: 1, duration: .62, ease: 'none' });
-  gsap.to('.hint', { opacity: 0, scrollTrigger: { trigger: hero, start: 'top top', end: '+=15%', scrub: true } });
+  // scroll: it flies to the centre, opens into the poster, then creases a little
+  const st = { c: 0 };
+  // long pinned story: loop-the-loop flight → unfold → grow → slight crease → hold
+  const dive = { k: 0 }, grow = { g: 0 };
+  gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: '+=380%', pin: true, scrub: .8 } })
+    .to(f, { s: 1, duration: .62, ease: 'none' }, 0)
+    .to(u.uPlane, { value: 0, duration: .12, ease: 'power2.inOut' }, .6)
+    .to(grow, { g: 1, duration: .1, ease: 'power2.out' }, .7)
+    .to(u.uCrease, { value: .5, duration: .1 }, .82)
+    .to(st, { c: 1, duration: .12, ease: 'none' }, .82)
+    .to({}, { duration: .06 }, .94);
+  gsap.to('.hint', { opacity: 0, scrollTrigger: { trigger: hero, start: 'top top', end: '+=10%', scrub: true } });
 
   // pointer: the poster leans a little toward the cursor
   const ptr = { x: 0, y: 0 };
   addEventListener('pointermove', e => { ptr.x = e.clientX / innerWidth - .5; ptr.y = e.clientY / innerHeight - .5; });
 
-  gsap.ticker.add(t => {
+  gsap.ticker.add((t, dt) => {
     u.uTime.value = t;
-    u.uCrumple.value = st.c;
-    const ground = -visH / 2 + 1.5 * scale + .2;
-    const q = st.q;
-    const y = q > 0 ? ground * (1 - Math.abs(Math.cos(q * Math.PI * 3.3)) * Math.pow(1 - q, 1.4)) : 0;
-    out.position.set(q * (visW / 2 + 2.4), y, 0);
-    out.rotation.z = -q * 11 - st.c * .6;
-    out.rotation.x = st.c * .4;
-    const lean = 1 - st.c;
-    tilt.rotation.y += ((ptr.x * .35) * lean - tilt.rotation.y) * .06;
-    tilt.rotation.x += ((ptr.y * .25) * lean - tilt.rotation.x) * .06;
-    const air = Math.max(0, out.position.y - ground);
-    shadow.position.set(out.position.x, ground - .9 * scale, -1);
-    shadow.scale.setScalar(scale * (1.1 - Math.min(air, 2) * .2));
-    shadow.material.opacity = q > 0 ? Math.max(0, .55 - air * .2) : 0;
+    // stars drift toward us; a scroll gives them a burst of speed
+    const dy = Math.abs(scrollY - lastY); lastY = scrollY;
+    warp += (Math.min(dy * .02, 1.2) - warp) * .08;
+    const v = (.012 + warp * .25) * dt / 16;
+    starMat.uniforms.uTime.value = t; tickShots(Math.min(dt / 1000, .05));
+    const pa = sg2.attributes.position.array;
+    for (let i = 2; i < pa.length; i += 3) { pa[i] += v; if (pa[i] > -1) pa[i] -= 40; }
+    sg2.attributes.position.needsUpdate = true;
+    stars.rotation.z = t * .01 + ptr.x * .05; stars.rotation.x = ptr.y * .04;
+    f.t = t; placeFly();
+    u.uCrumple.value = st.c * .26;
+    const k = dive.k, calm = 1 - Math.min(k * 2, 1);
+    out.rotation.z = -st.c * .12 * calm;
+    out.rotation.x = -st.c * .35 * calm;
+    // aim at the top lines of type while closing in, then fly through them
+    out.position.set(0, st.c * .25 * calm - k * 1.3 * tilt.scale.x, k * 9.6);
+    out.scale.setScalar((1 + grow.g * .22) * (1 - st.c * .1 * calm));
+    tilt.rotation.y += ((ptr.x * .3) - tilt.rotation.y) * .06;
+    tilt.rotation.x += ((ptr.y * .2) - tilt.rotation.x) * .06;
     renderer.render(scene, camera);
   });
 }

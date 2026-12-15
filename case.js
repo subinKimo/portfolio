@@ -1,22 +1,20 @@
 (() => {
   if (!window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   gsap.registerPlugin(ScrollTrigger);
+  // title letters drop in one by one, then the rest settles
   gsap.timeline({ defaults: { ease: 'expo.out' } })
-    .from('.top h1 .row > span', { yPercent: 105, duration: 1.3, stagger: .1 })
-    .from('.top .kind, .top .lead, .facts > div', { y: 16, opacity: 0, duration: 1, stagger: .05 }, .3)
-    .from('.cover .kv', { y: 80, opacity: 0, duration: 1.4 }, .4)
-    .from('.kv .ph, .kv .win', { y: 160, opacity: 0, duration: 1.6, stagger: .08 }, .6);
-  // each screen opens from the bottom edge as it arrives
-  gsap.utils.toArray('.blk .frame').forEach(f => {
-    gsap.fromTo(f, { clipPath: 'inset(18% 0 0 0 round 18px)', y: 40 }, {
-      clipPath: 'inset(0% 0 0 0 round 18px)', y: 0, duration: 1.3, ease: 'expo.out',
-      scrollTrigger: { trigger: f, start: 'top 88%' }
-    });
-  });
-  gsap.utils.toArray('.nums b').forEach(b => {
-    const end = parseFloat(b.dataset.n); if (isNaN(end)) return;
-    const o = { v: 0 }, fmt = v => Math.round(v).toLocaleString('ko-KR') + (b.dataset.s || '');
-    b.textContent = fmt(0);
-    gsap.to(o, { v: end, duration: 1.6, ease: 'power3.out', onUpdate: () => b.textContent = fmt(o.v), scrollTrigger: { trigger: b, start: 'top 85%' } });
-  });
+    .from('.top h1 .ch', { yPercent: 110, rotate: 8, duration: 1.2, stagger: .035 })
+    .from('.top .sec-top, .lead, .facts > div', { y: 18, opacity: 0, duration: 1, stagger: .05 }, .35)
+    .from('.cover .slot', { y: 80, opacity: 0, duration: 1.3 }, .5);
+  // the cover grows to the full width as you scroll past it
+  gsap.fromTo('.cover', { paddingLeft: () => getComputedStyle(document.documentElement).getPropertyValue('--pad'), paddingRight: () => getComputedStyle(document.documentElement).getPropertyValue('--pad') },
+    { paddingLeft: 0, paddingRight: 0, ease: 'none', scrollTrigger: { trigger: '.cover', start: 'top 70%', end: 'bottom 60%', scrub: true } });
+  // frames open up as they arrive
+  gsap.utils.toArray('.blk .slot').forEach(f => gsap.fromTo(f, { clipPath: 'inset(20% 6% 0 6%)' }, { clipPath: 'inset(0% 0% 0 0%)', ease: 'none', scrollTrigger: { trigger: f, start: 'top 95%', end: 'top 45%', scrub: true } }));
+  // screens slide sideways while the section is pinned (wide screens only)
+  ScrollTrigger.matchMedia({ '(min-width: 861px)': () => {
+    const track = document.querySelector('.track'); if (!track) return;
+    const dist = () => track.scrollWidth - innerWidth;
+    gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.gal', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .6, invalidateOnRefresh: true } });
+  } });
 })();
