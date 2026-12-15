@@ -44,13 +44,13 @@ body.playing .hud{opacity:1}
 .card__sub{font:400 12px var(--mono);color:var(--soft);margin-top:10px}
 .card p{font-family:var(--text);font-weight:400;font-size:12px;line-height:1.8;margin-top:12px;color:#d6d6d0}
 .card__go{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.key{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:var(--lime);color:#000;font:400 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;transition:transform .15s}
+.key{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:var(--lime) url(img/lime-bg.jpg);color:#000;font:400 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;transition:transform .15s}
 .key:hover{transform:translateY(-2px)}.key:active{transform:translateY(1px)}
 .key.line{background:none;color:var(--lime);border:1px solid var(--lime)}
 .key kbd{font:inherit;opacity:.6}
 .hint{position:absolute;right:var(--pad);bottom:var(--pad);text-align:right;color:var(--soft);font:400 12px/2 var(--text);letter-spacing:0}
 .hint span{color:var(--paper);font:400 9px var(--mono);letter-spacing:0}
-.toast{position:fixed;left:50%;top:80px;transform:translate(-50%,-20px);opacity:0;background:var(--lime);color:#000;padding:12px 18px;font:400 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;transition:.35s;pointer-events:none;z-index:30;text-align:center}
+.toast{position:fixed;left:50%;top:80px;transform:translate(-50%,-20px);opacity:0;background:var(--lime) url(img/lime-bg.jpg);color:#000;padding:12px 18px;font:400 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;transition:.35s;pointer-events:none;z-index:30;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast small{display:block;font-weight:400;letter-spacing:0;text-transform:none;font-family:var(--text);font-size:13px}
 
@@ -117,7 +117,7 @@ kbd.k{display:inline-block;min-width:28px;padding:3px 7px;border:1px solid #444;
 .rotate{position:fixed;inset:0;z-index:40;display:none;place-items:center;text-align:center;background:#000;padding:32px}
 .rotate__in{display:grid;justify-items:center;gap:18px}
 .rotate__phone{width:46px;height:78px;border:3px solid var(--lime);border-radius:8px;position:relative;animation:turn 2.2s steps(6) infinite}
-.rotate__phone::after{content:"";position:absolute;left:50%;bottom:6px;width:8px;height:3px;margin-left:-4px;background:var(--lime)}
+.rotate__phone::after{content:"";position:absolute;left:50%;bottom:6px;width:8px;height:3px;margin-left:-4px;background:var(--lime) url(img/lime-bg.jpg)}
 @keyframes turn{0%,35%{transform:rotate(0)}65%,100%{transform:rotate(-90deg)}}
 .rotate b{font:400 15px/1.6 var(--mono);color:var(--paper);text-transform:uppercase}
 .rotate p{font:400 13px/1.8 var(--text);color:var(--soft)}
@@ -161,7 +161,7 @@ kbd.k{display:inline-block;min-width:28px;padding:3px 7px;border:1px solid #444;
 .log__top button,.log__nav button,.log__nav a{min-height:44px;padding:0 12px;font:400 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--paper)}
 .log__top button:hover,.log__nav button:hover,.log__nav a:hover{color:var(--lime)}
 .log__nav button[disabled]{opacity:.25;cursor:default}
-.log__nav .next{background:var(--lime);color:#000}
+.log__nav .next{background:var(--lime) url(img/lime-bg.jpg);color:#000}
 .log__nav .next:hover{color:#000;transform:translateY(-1px)}
 .log__body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:0}
 .log__text{padding:clamp(20px,3vw,40px);overflow:auto;border-right:1px solid #222}

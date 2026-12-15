@@ -86,7 +86,7 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 .space2{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;-webkit-mask-image:linear-gradient(transparent,#000 120px,#000 calc(100% - 160px),transparent);mask-image:linear-gradient(transparent,#000 120px,#000 calc(100% - 160px),transparent)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ai__lead{font-size:clamp(34px,5vw,84px);font-weight:800;line-height:1.12;letter-spacing:-.045em;margin-top:clamp(40px,5vw,72px);word-break:keep-all}
-.ai__lead mark{background:var(--lime);color:#000;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ai__lead mark{background:var(--lime) url(img/lime-bg.jpg);color:#000;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .ai__run{overflow:hidden;margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--line2);padding:18px 0}
 .ai__run div{display:flex;width:max-content;animation:airun 30s linear infinite}
 .ai__run span{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute2);padding-right:3em}
@@ -187,7 +187,7 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 @property --run{syntax:'<number>';inherits:false;initial-value:1}
 @property --fill{syntax:'<number>';inherits:false;initial-value:100}
 .steps{position:relative}
-.steps::before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--lime);transform-origin:left;transform:scaleX(var(--run));z-index:1}
+.steps::before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--lime) url(img/lime-bg.jpg);transform-origin:left;transform:scaleX(var(--run));z-index:1}
 .step b{background:linear-gradient(90deg,var(--lime) calc(var(--fill) * 1%),transparent 0);-webkit-background-clip:text;background-clip:text}
 .contact h2{clip-path:inset(-20% -100vw 0 -20%);padding-bottom:.04em;white-space:nowrap}
 .contact h2 .cc{display:inline-block}
