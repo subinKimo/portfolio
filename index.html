@@ -8,8 +8,8 @@
 <meta name="claude:search" content="A UX/UI designer portfolio site. A fluorescent paper plane flies through a black starfield and opens into a large type poster as you scroll. Below are selected work, process, an archive list and a contact band.">
 <meta name="description" content="Portfolio of Kim Subin, a UX/UI designer with 10 years of planning, designing and publishing apps and websites.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&family=Black+Han+Sans&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/pretendard/pretendard.css">
 <style>
 @font-face{font-family:"Panchang";src:url("fonts/Panchang-Extrabold.woff2") format("woff2");font-weight:800;font-display:swap}
 :root{color-scheme:only dark;
@@ -51,7 +51,7 @@ a{color:inherit;text-decoration:none}
 
 /* ── body: same black as the hero, lime as the one accent, flat colour only ── */
 body{background:#000;color:#EDEDE8}
-:root{--lime:#D4FF2A;--line2:#232323;--mute2:#8C8C88;--mono:"Space Mono",ui-monospace,monospace;--wide:"Panchang","Black Han Sans","Pretendard Variable",sans-serif}
+:root{--lime:#D4FF2A;--line2:#232323;--mute2:#8C8C88;--mono:"Space Mono",ui-monospace,monospace;--wide:"Panchang","Pretendard Variable",sans-serif}
 section{padding:clamp(96px,12vw,170px) var(--pad)}
 .sec-top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-top:1px solid var(--line2);padding-top:18px;font:700 12px/1.4 var(--mono);letter-spacing:.06em;color:var(--mute2);text-transform:uppercase}
 .h2{font-family:var(--wide);font-weight:800;font-size:6.5vw;line-height:.92;letter-spacing:-.02em;margin-top:28px;text-transform:uppercase}
@@ -119,7 +119,7 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 .peek__nav{display:flex;justify-content:space-between;margin-top:18px;border-top:1px solid var(--line2);padding-top:6px}
 @media (max-width:860px){.peek h3{font-size:7.5vw}.peek__gal{grid-template-columns:1fr;grid-template-rows:none;height:auto}.peek__gal div{aspect-ratio:16/10}.peek__gal div:first-child{grid-row:auto}}
 @media (prefers-reduced-motion:reduce){.peek[open] .peek__in,.peek.closing .peek__in{animation:none}}
-.contact{overflow:hidden;background:var(--lime) linear-gradient(var(--lime),var(--lime));color:#000;-webkit-text-fill-color:#000;padding-bottom:36px}
+.contact{overflow:hidden;background:var(--lime) url(img/lime.png) repeat;color:#000;-webkit-text-fill-color:#000;padding-bottom:36px}
 .contact .sec-top{border-color:rgba(0,0,0,.2);color:rgba(0,0,0,.6);-webkit-text-fill-color:rgba(0,0,0,.6)}
 .contact h2{font-family:var(--wide);font-weight:800;font-size:clamp(34px,13vw,230px);line-height:.88;letter-spacing:-.03em;margin-top:28px}
 .contact .line{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:56px}
