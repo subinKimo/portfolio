@@ -187,7 +187,7 @@ kbd.k{display:inline-block;min-width:28px;padding:3px 7px;border:1px solid #444;
   .log__body.wide .log__text{border-right:0;border-top:1px solid #222;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px;align-content:start;padding-top:22px}
   .log__body.wide .log__text > *{grid-column:1}
   .log__body.wide #logExtra{grid-column:2;grid-row:1 / span 3}
-  .log__body.wide #logExtra ul:first-child{margin-top:0}
+  .log__body.wide #logExtra ul:first-child{margin-top:-11px}.log__body.wide #logExtra ul:first-child li:first-child{border-top:0}
 }
 @media (min-width:861px){.log__media.one{grid-auto-rows:minmax(0,1fr);align-content:stretch}.log__media.one img{height:100%;min-height:0;object-fit:contain;border:0;background:#0d0d0d}}
 @keyframes scan{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
@@ -1228,6 +1228,7 @@ function frame(){
   camps.forEach((c, i) => {
     c.planet.rotation.y += c.planet.userData.spin * dt;
     c.board.position.y = c.board.userData.base + Math.sin(t * .8 + i) * .5;
+    c.board.quaternion.copy(camera.quaternion);   // always square to the screen, never leaning
     { const fit = Math.min(1.5, boardFitW / c.board.userData.w, boardFitH / c.board.userData.h), k = i === Math.round(cy / GAP) ? fit : Math.min(fit, 1) * .7;   // boards up and down the route stay smaller c.board.scale.setScalar(c.board.scale.x + (k - c.board.scale.x) * .2);
       // keep the camp planet beside the board, never through it, however big the board gets
       const p = c.planet, half = c.board.userData.w / 2 * c.board.scale.x;
