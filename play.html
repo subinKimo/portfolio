@@ -139,6 +139,9 @@ kbd.k{display:inline-block;min-width:28px;padding:3px 7px;border:1px solid #444;
 .lives{display:block;margin-top:6px;color:var(--lime);font-size:13px;letter-spacing:.2em}
 .lives.hurt{animation:hurt .5s steps(2) 3}
 @keyframes hurt{50%{color:var(--hot)}}
+.ouch{position:fixed;left:0;top:0;z-index:7;pointer-events:none;font:400 13px var(--mono);letter-spacing:.14em;color:var(--hot);text-transform:uppercase;text-shadow:2px 2px 0 #000;opacity:0;white-space:nowrap}
+.ouch.on{animation:ouch 1s steps(8) forwards}
+@keyframes ouch{0%,60%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -16px}}
 .banner{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 58px);text-align:center;pointer-events:none;z-index:7;opacity:0;transition:opacity .3s}
 .banner.on{opacity:1}
 .banner small{display:block;font:400 11px var(--mono);letter-spacing:.3em;color:var(--hot);text-transform:uppercase}
@@ -240,6 +243,7 @@ kbd.k{display:inline-block;min-width:28px;padding:3px 7px;border:1px solid #444;
 </div>
 <p class="foot">© 2026 Kim Subin</p>
 
+<div class="ouch" id="ouch" aria-hidden="true">Ouch</div>
 <div class="hud" aria-hidden="false">
   <div class="hud__top">
     <div><b id="score" hidden>000000</b><span class="lives" id="lives" aria-hidden="true"></span></div>
@@ -297,7 +301,7 @@ kbd.k{display:inline-block;min-width:28px;padding:3px 7px;border:1px solid #444;
     <li><div class="row"><i>★</i><span>벌레에 맞으면 점수가 조금 깎여요. 마시멜로를 먹으면 잠시 3연발</span><span></span></div></li>
     <li><div class="row"><i>04</i><span>작업 열기 (전광판 클릭)</span><span><kbd class="k">Enter</kbd></span></div></li>
     <li><div class="row"><i>05</i><span>메뉴</span><span><kbd class="k">Esc</kbd></span></div></li>
-    <li><div class="row"><i>06</i><span>마우스 휠로도 이동 · 폰은 왼쪽 스틱 좌우로 조종, 위아래로 튕기면 캠프 이동, 오른쪽 Fire로 발사</span><span></span></div></li>
+    <li><div class="row"><i>06</i><span>마우스 휠로도 이동 · 폰은 왼쪽 스틱 좌우로 조종, 위로 튕기면 다음 캠프, 오른쪽 Fire로 발사 · 지난 캠프는 Map에서</span><span></span></div></li>
   </ul></div></div>
 <div class="panel" id="p-ach" role="dialog" aria-modal="true" aria-labelledby="h-ach"><div class="panel__in">
   <h2 id="h-ach">Achievements <button data-close>Back</button></h2><ul class="list" id="achList"></ul></div></div>
@@ -967,13 +971,13 @@ function killBug(b){
     if (cleared.size >= 3) unlock('bug');
   }
 }
+let ouchT = 0;
 function hurt(){
   // a hit never ends the run: the ship blinks, a few points drop, and you carry on
   if (inv > 0) return;
   inv = 1.6; burst(ship.position); sfx.boom();
   const lost = Math.min(score, 200); if (lost){ score -= lost; $('#score').textContent = pad6(score); }
-  const l = $('#lives'); l.textContent = 'Ouch'; l.classList.remove('hurt'); void l.offsetWidth; l.classList.add('hurt');
-  clearTimeout(hurt.t); hurt.t = setTimeout(() => { l.textContent = ''; }, 1200);
+  const o = $('#ouch'); o.classList.remove('on'); void o.offsetWidth; o.classList.add('on'); ouchT = 1;
 }
 
 // ── mission log: the case study, read inside the game ──
@@ -1195,9 +1199,9 @@ function stickMove(e){
   let dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
   const d = Math.hypot(dx, dy); if (d > 30){ dx *= 30 / d; dy *= 30 / d; }
   stickX = Math.abs(dx) < 6 ? 0 : dx / 30; knob.style.transform = `translate(${dx}px, ${dy}px)`;
-  // push up past the rim: next camp, down: previous; once per push
-  if (!stickFlick && Math.abs(dy) > 24 && Math.abs(dy) > Math.abs(dx) * 1.4){ stickFlick = dy < 0 ? 1 : -1; step(stickFlick); }
-  else if (stickFlick && Math.abs(dy) < 10) stickFlick = 0;
+  // push up past the rim: next camp, once per push. No pull-down: steering slips sent players back a whole trip (going back is in the Map)
+  if (!stickFlick && dy < -24 && -dy > Math.abs(dx) * 1.4){ stickFlick = 1; step(1); }
+  else if (stickFlick && dy > -10) stickFlick = 0;
 }
 stick.addEventListener('pointerdown', e => { e.preventDefault(); stickId = e.pointerId; try { stick.setPointerCapture(e.pointerId); } catch {} stick.classList.add('on'); ptrX = null; stickMove(e); });
 stick.addEventListener('pointermove', e => { if (e.pointerId === stickId) stickMove(e); });
@@ -1242,6 +1246,10 @@ function frame(){
   ship.position.set(sx, cy - 15 + Math.sin(t*2)*.3, 3);
   ship.rotation.set(-.25, vx * -.012 - lean * .2, vx * -.012 - lean * .35);
   ship.visible = inv > 0 ? Math.floor(t * 14) % 2 === 0 : true;
+  if (ouchT > 0){   // the "Ouch" rides beside the ship, not up in the corner
+    ouchT -= dt; tmp.copy(ship.position).project(camera);
+    const o = $('#ouch'); o.style.left = ((tmp.x + 1) / 2 * innerWidth + 26) + 'px'; o.style.top = ((1 - tmp.y) / 2 * innerHeight - 30) + 'px';
+  }
   const jet = ship.userData.jet; jet.scale.set(1, .8 + Math.random()*.5 + Math.min(speed, 40)*.04, 1);
 
   // camera rides behind the ship, looking up the route
