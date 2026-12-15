@@ -15,12 +15,15 @@
   --mono:"Press Start 2P","Galmuri11",monospace;--wide:"Press Start 2P","Galmuri14",monospace;
   --text:"Galmuri11","Galmuri9",monospace;--pad:clamp(16px,3vw,36px)}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#000;color:var(--paper);overflow:hidden;font-family:var(--text);word-break:keep-all;-webkit-font-smoothing:none;font-smooth:never;touch-action:none}
+html,body{height:100%;background:#000;color:var(--paper);overflow:hidden;font-family:var(--text);word-break:keep-all;-webkit-font-smoothing:none;font-smooth:never;overscroll-behavior:none}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#gl{position:fixed;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;touch-action:none}
+.pad,.stick{touch-action:none}
+/* the log and its pictures scroll with a finger */
+.log__body,.log__text,.log__media,#zoom{touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #gl.aim{cursor:pointer}
 
 /* HUD: arcade numbers along the top, the camp card bottom-left */
@@ -99,11 +102,11 @@ kbd.k{display:inline-block;min-width:28px;padding:3px 7px;border:1px solid #444;
 .pad{position:fixed;right:var(--pad);bottom:calc(var(--pad) + 4px);display:none;gap:8px;z-index:6}
 .pad button{width:56px;height:56px;border:1px solid var(--lime);color:var(--lime);font:400 12px var(--mono);background:rgba(0,0,0,.5)}
 /* phones: a thumb stick on the left, fire on the right, like a mobile shooter */
-.stick{position:fixed;left:calc(var(--pad) + env(safe-area-inset-left));bottom:var(--pad);width:124px;height:124px;border-radius:50%;border:1.5px solid rgba(255,255,255,.22);background:radial-gradient(circle,rgba(255,255,255,.08) 0,rgba(255,255,255,.03) 70%);display:none;z-index:6;touch-action:none;opacity:.75;transition:opacity .15s}
+.stick{position:fixed;left:calc(var(--pad) + env(safe-area-inset-left));bottom:var(--pad);width:96px;height:96px;border-radius:50%;border:1.5px solid rgba(255,255,255,.2);background:radial-gradient(circle,rgba(255,255,255,.08) 0,rgba(255,255,255,.03) 70%);display:none;z-index:6;touch-action:none;opacity:.75;transition:opacity .15s}
 .stick.on{opacity:1}
-.stick__knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(212,255,42,.28);border:1.5px solid rgba(212,255,42,.7);backdrop-filter:blur(2px);transition:transform .12s}
+.stick__knob{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(212,255,42,.28);border:1.5px solid rgba(212,255,42,.7);backdrop-filter:blur(2px);transition:transform .12s}
 .stick.on .stick__knob{transition:none;background:rgba(212,255,42,.42)}
-.pad .fire{width:88px;height:88px;border-radius:50%;background:rgba(255,74,28,.22);border:1.5px solid rgba(255,74,28,.7);color:rgba(255,255,255,.85);font-size:12px;opacity:.8;backdrop-filter:blur(2px);transition:transform .08s,opacity .15s,background .15s}
+.pad .fire{width:66px;height:66px;border-radius:50%;background:rgba(255,74,28,.22);border:1.5px solid rgba(255,74,28,.7);color:rgba(255,255,255,.85);font-size:12px;opacity:.8;backdrop-filter:blur(2px);transition:transform .08s,opacity .15s,background .15s}
 .pad .fire.on{transform:scale(.93);opacity:1;background:rgba(255,74,28,.45)}
 @media (pointer:coarse){body.playing .pad,body.playing .stick{display:flex}.pad{align-items:end;right:calc(var(--pad) + env(safe-area-inset-right));bottom:var(--pad)}.hint{display:none}
   .card{left:50%;transform:translateX(-50%);bottom:var(--pad);width:min(300px,36vw)}}
@@ -120,7 +123,9 @@ kbd.k{display:inline-block;min-width:28px;padding:3px 7px;border:1px solid #444;
 .rotate a{margin-top:6px;font:400 12px var(--mono);color:var(--lime);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--lime);padding-bottom:3px}
 @media (pointer:coarse) and (orientation:portrait){.rotate{display:grid}}
 /* phones held sideways: the camp card shrinks to one slim, see-through line between the thumbs */
-@media (pointer:coarse) and (orientation:landscape){.card{display:flex;align-items:center;gap:14px;width:auto;max-width:44vw;padding:7px 8px 7px 14px;background:rgba(0,0,0,.4);border-color:rgba(255,255,255,.12);backdrop-filter:blur(3px)}.card__no,.card__sub,.card p{display:none}.card h2{margin:0;font-size:13px;white-space:nowrap}.card__go{margin:0;flex-wrap:nowrap}.card .key{min-height:34px;padding:0 10px;font-size:11px}}
+@media (pointer:coarse) and (orientation:landscape){body .card,body .card.on{display:flex;align-items:center;gap:14px;width:auto;max-width:calc(100vw - 340px);left:50%;right:auto;transform:translateX(-50%);padding:7px 8px;background:rgba(0,0,0,.4);border-color:rgba(255,255,255,.12);backdrop-filter:blur(3px)}body .card{transform:translate(-50%,12px)}body .card.on{transform:translateX(-50%)}.card__no,.card__sub,.card p,body .card h2{display:none}.card__go,body .card__go{margin:0;flex-wrap:nowrap;gap:6px}body .card .key{min-height:36px;padding:0 10px;font-size:10px;white-space:nowrap}.card .key kbd{display:none}}
+/* short screens: the log gives its room to the text */
+@media (max-height:520px){.log{padding:8px}.log__top,.log__nav{min-height:40px}.log__top button,.log__nav button,.log__nav a{min-height:36px}.log__text{padding:16px 18px}.log h2{margin-top:8px}}
 @media (max-height:520px){
   .card{width:min(300px,34vw);padding:10px 14px 12px}.card p,.card__sub{display:none}.card h2{font-size:15px;margin-top:4px}.card .key{min-height:38px}.card__go{margin-top:8px}
   .hint{display:none}
@@ -141,8 +146,8 @@ kbd.k{display:inline-block;min-width:28px;padding:3px 7px;border:1px solid #444;
 
 /* mission log: the case study, read inside the game */
 .log{position:fixed;inset:0;z-index:15;display:none;background:rgba(0,0,0,.9);padding:clamp(12px,3vw,40px)}
-.log.on{display:grid;place-items:center}
-.log__in{position:relative;width:min(1240px,100%);height:min(780px,100%);display:grid;grid-template-rows:auto 1fr auto;border:1px solid var(--lime);background:#070707}
+.log.on{display:flex;align-items:center;justify-content:center}
+.log__in{position:relative;width:min(1240px,100%);height:min(780px,100%);display:grid;grid-template-rows:auto minmax(0,1fr) auto;border:1px solid var(--lime);background:#070707}
 .log__top,.log__nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 18px;min-height:52px;font:400 12px var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .log__top{border-bottom:1px solid #222;color:var(--lime)}
 .log__nav{border-top:1px solid #222;color:var(--soft)}
@@ -993,7 +998,7 @@ $('#mapList').addEventListener('click', e => { const b = e.target.closest('[data
 function start(){
   playing = true; document.body.classList.add('playing'); unlock('launch'); sfx.blip(880);
   if (coarse){
-    setTimeout(() => banner('Stick to steer, flick up for next camp', 'Ready', 2000), 600);
+    setTimeout(() => banner('Steer with the stick', 'Ready', 2000), 600);
     const el = document.documentElement;   // Android allows a landscape lock only in full screen; iOS ignores this
     el.requestFullscreen?.().then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
   }
@@ -1093,11 +1098,11 @@ let stickFlick = 0;
 function stickMove(e){
   const r = stick.getBoundingClientRect();
   let dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-  const d = Math.hypot(dx, dy); if (d > 40){ dx *= 40 / d; dy *= 40 / d; }
-  stickX = Math.abs(dx) < 6 ? 0 : dx / 40; knob.style.transform = `translate(${dx}px, ${dy}px)`;
+  const d = Math.hypot(dx, dy); if (d > 30){ dx *= 30 / d; dy *= 30 / d; }
+  stickX = Math.abs(dx) < 6 ? 0 : dx / 30; knob.style.transform = `translate(${dx}px, ${dy}px)`;
   // push up past the rim: next camp, down: previous; once per push
-  if (!stickFlick && Math.abs(dy) > 32 && Math.abs(dy) > Math.abs(dx) * 1.4){ stickFlick = dy < 0 ? 1 : -1; step(stickFlick); }
-  else if (stickFlick && Math.abs(dy) < 14) stickFlick = 0;
+  if (!stickFlick && Math.abs(dy) > 24 && Math.abs(dy) > Math.abs(dx) * 1.4){ stickFlick = dy < 0 ? 1 : -1; step(stickFlick); }
+  else if (stickFlick && Math.abs(dy) < 10) stickFlick = 0;
 }
 stick.addEventListener('pointerdown', e => { e.preventDefault(); stickId = e.pointerId; try { stick.setPointerCapture(e.pointerId); } catch {} stick.classList.add('on'); ptrX = null; stickMove(e); });
 stick.addEventListener('pointermove', e => { if (e.pointerId === stickId) stickMove(e); });
