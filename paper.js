@@ -41,12 +41,13 @@ function start() {
   const u = {
     uMap: { value: tex }, uSize: { value: new THREE.Vector2(PW, PH) },
     uPlane: { value: 1 }, uCrumple: { value: 0 }, uCrease: { value: 0 }, uTime: { value: 0 },
+    uHits: { value: Array.from({ length: 8 }, () => new THREE.Vector3(0, 0, 0)) },
   };
   const mat = new THREE.ShaderMaterial({
     uniforms: u, side: THREE.DoubleSide,
     vertexShader: /* glsl */`
-      uniform vec2 uSize; uniform float uPlane, uCrumple, uCrease, uTime;
-      varying vec2 vUv; varying vec3 vPos; varying float vIn;
+      uniform vec2 uSize; uniform float uPlane, uCrumple, uCrease, uTime; uniform vec3 uHits[8];
+      varying vec2 vUv; varying vec3 vPos; varying float vIn; varying vec2 vP;
       vec3 m289(vec3 x){return x-floor(x*(1./289.))*289.;} vec4 m289(vec4 x){return x-floor(x*(1./289.))*289.;}
       vec4 perm(vec4 x){return m289(((x*34.)+1.)*x);} vec4 tis(vec4 r){return 1.79284291400159-.85373472095314*r;}
       float snoise(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);
@@ -81,6 +82,9 @@ function start() {
         z+=sin(y*2.2-uTime*10.)*.012*span;
         return vec3(x,y,z);
       }
+      // shots: each hit (x, y on the sheet, strength) crumples the paper around it and punches a dent
+      float hitC(vec2 p){ float k=0.; for(int i=0;i<8;i++){ vec3 h=uHits[i]; vec2 d=p-h.xy; k+=h.z*exp(-dot(d,d)/.55); } return k; }
+      float dent(vec2 p){ float k=0.; for(int i=0;i<8;i++){ vec3 h=uHits[i]; vec2 d=p-h.xy; k+=h.z*exp(-dot(d,d)/.08); } return k; }
       vec3 shape(vec2 p,float c){
         vec3 sheet=vec3(p,0.);
         float a=abs(p.x/(uSize.x*.5));
@@ -91,6 +95,8 @@ function start() {
         vec3 mid=base*(1.-.28*c);
         mid.xy+=vec2(snoise(vec3(p*.5,3.)),snoise(vec3(p*.5,9.)))*.22*c;
         mid.z+=(snoise(vec3(p*.55,.4))*.75+snoise(vec3(p*1.3,2.))*.25)*.85*c;
+        float hc=hitC(p);
+        mid.z+=(snoise(vec3(p*1.4,5.))*.6+snoise(vec3(p*3.,7.))*.25)*.35*hc - dent(p)*.12;
         return mid;
       }
       vec2 h2(vec2 q){ return fract(sin(vec2(dot(q,vec2(127.1,311.7)),dot(q,vec2(269.5,183.3))))*43758.5453); }
@@ -106,17 +112,39 @@ function start() {
         return w.x*shape(pA,c)+w.y*shape(pB,c)+w.z*shape(pC,c);
       }
       void main(){
-        vUv=uv; vec2 p=position.xy;
+        vUv=uv; vec2 p=position.xy; vP=p;
         float ak=abs(p.x/(uSize.x*.5));
         vIn=uPlane*(1.-smoothstep(.0,.22,ak))*smoothstep(.0,.3,.5-p.y/uSize.y);   // body halves, deeper toward the tail
         float c=uCrumple;
-        vec3 pos=c>.001?mix(shape(p,c),facets(p,c),smoothstep(0.,.12,c)):shape(p,0.);
+        vec3 pos=(c+hitC(p))>.001?mix(shape(p,c),facets(p,c),smoothstep(0.,.12,c)):shape(p,0.);
         vec4 mv=modelViewMatrix*vec4(pos,1.);
         vPos=mv.xyz; gl_Position=projectionMatrix*mv;
       }`,
     fragmentShader: /* glsl */`
-      uniform sampler2D uMap; uniform float uPlane; varying vec2 vUv; varying vec3 vPos; varying float vIn;
+      uniform sampler2D uMap; uniform float uPlane; uniform vec3 uHits[8]; varying vec2 vUv; varying vec3 vPos; varying float vIn; varying vec2 vP;
       void main(){
+        // bullet holes, flat comic style: a see-through hole, thin black spikes bursting out of it,
+        // and broken rings round it, all in the poster's own black ink
+        float ink=0.;
+        for(int i=0;i<8;i++){
+          vec3 h=uHits[i]; if(h.z<.01) continue;
+          vec2 d=vP-h.xy; float a=atan(d.y,d.x), l=length(d), sd=float(i)*1.7+.3, sz=h.z;
+          float r=.1*sz*(1.+.07*sin(a*5.+sd)+.05*abs(fract(a*2.2+sd)*2.-1.));
+          if(l<r) discard;
+          for(int k=0;k<9;k++){                                       // spikes: thin, tapering, uneven lengths
+            float fk=float(k), ang=sd+fk*.698+.25*sin(sd*3.+fk*1.9);
+            vec2 dir=vec2(cos(ang),sin(ang)); float along=dot(d,dir), side=abs(d.x*dir.y-d.y*dir.x);
+            float L=r*(1.45+1.2*fract(sin(sd*12.9+fk*78.2)*437.5)), t=clamp((along-r*.7)/(L-r*.7),0.,1.);
+            float w=.016*sz*(1.-t);
+            if(along>r*.7 && along<L) ink=max(ink,1.-smoothstep(w*.6,w,side));
+          }
+          for(int k=0;k<2;k++){                                       // broken rings: three arcs each, thick in the middle
+            float R=r*(1.5+.38*float(k)), seg=fract((a+sd*(1.+float(k)))/6.2832*3.);
+            float on=step(seg,.58)*sin(clamp(seg/.58,0.,1.)*3.1416);
+            float w=.0065*sz*on;
+            ink=max(ink,(1.-smoothstep(w*.5,w,abs(l-R)))*step(.05,on));
+          }
+        }
         vec3 n=normalize(cross(dFdx(vPos),dFdy(vPos)));
         if(dot(n,-vPos)<0.) n=-n;                         // light both sides of the paper
         vec3 L=normalize(vec3(-.45,.6,1.));
@@ -136,6 +164,7 @@ function start() {
         col*=1.-.55*vIn;                                   // shade inside the open fold
         // matte paper: soft light when flat, a little more contrast between faces as a plane
         float key=mix(.64+.34*d, .5+.5*d, uPlane);      // matte: never brighter than the paper itself
+        col=mix(col,vec3(.04),ink);
         gl_FragColor=vec4(col*key,1.);
       }`,
   });
@@ -294,6 +323,39 @@ function start() {
     .to({}, { duration: .06 }, .94);
   gsap.to('.hint', { opacity: 0, scrollTrigger: { trigger: hero, start: 'top top', end: '+=10%', scrub: true } });
 
+  // shots: once the plane has opened into the poster, a click (or tap) on it punches a dent where it lands
+  // and crumples the paper around it, cartoon-style; stop shooting and it slowly smooths back out
+  // where on the sheet a shot lands: render the bent sheet once, 1 pixel under the pointer, writing
+  // each fragment's flat sheet position, so the hole goes exactly where the shot was seen to land
+  const pickMat = new THREE.ShaderMaterial({ uniforms: u, side: THREE.DoubleSide, vertexShader: mat.vertexShader,
+    fragmentShader: 'varying vec2 vP; void main(){ gl_FragColor = vec4(vP, 1., 1.); }' });
+  const pickRT = new THREE.WebGLRenderTarget(1, 1, { type: THREE.FloatType }), px = new Float32Array(4);
+  const pick = (cx, cy) => {
+    const r = cv.getBoundingClientRect(), x = cx - r.left, y = cy - r.top;
+    if (x < 0 || y < 0 || x > r.width || y > r.height) return null;
+    const keep = renderer.getClearAlpha(), kc = new THREE.Color(); renderer.getClearColor(kc);
+    camera.setViewOffset(r.width, r.height, x, y, 1, 1);
+    mesh.material = pickMat; renderer.setRenderTarget(pickRT); renderer.setClearColor(0x000000, 0); renderer.clear();
+    renderer.render(out, camera);
+    renderer.readRenderTargetPixels(pickRT, 0, 0, 1, 1, px);
+    renderer.setRenderTarget(null); renderer.setClearColor(kc, keep); mesh.material = mat; camera.clearViewOffset();
+    return px[3] > .5 ? { x: px[0], y: px[1] } : null;
+  };
+  const hits = Array.from({ length: 8 }, () => ({ x: 0, y: 0, s: 0 })); let hitN = 0, lastHit = -9, kick = 0;
+  addEventListener('pointerdown', e => {
+    if (u.uPlane.value > .15 || e.button > 0 || e.target.closest('a,button,dialog,input')) return;
+    const hr = hero.getBoundingClientRect(); if (hr.bottom < innerHeight * .5) return;
+    const lp = pick(e.clientX, e.clientY); if (!lp) return;
+    const h = hits[hitN++ % hits.length]; h.x = lp.x; h.y = lp.y; h.s = 0;
+    gsap.to(h, { s: 1, duration: .45, ease: 'back.out(3)' });
+    lastHit = performance.now(); kick = 1;
+  });
+  const tickHits = (dt) => {
+    const idle = (performance.now() - lastHit) / 1000;
+    hits.forEach((h, i) => { if (idle > 2) h.s = Math.max(0, h.s - dt * .4); u.uHits.value[i].set(h.x, h.y, h.s); });
+    kick *= .86;
+  };
+
   // pointer: the poster leans a little toward the cursor
   const ptr = { x: 0, y: 0 };
   addEventListener('pointermove', e => { ptr.x = e.clientX / innerWidth - .5; ptr.y = e.clientY / innerHeight - .5; });
@@ -309,7 +371,7 @@ function start() {
     for (let i = 2; i < pa.length; i += 3) { pa[i] += v; if (pa[i] > -1) pa[i] -= 40; }
     sg2.attributes.position.needsUpdate = true;
     stars.rotation.z = t * .01 + ptr.x * .05; stars.rotation.x = ptr.y * .04;
-    f.t = t; placeFly();
+    f.t = t; placeFly(); tickHits(Math.min(dt / 1000, .05));
     u.uCrumple.value = st.c * .26;
     const k = dive.k, calm = 1 - Math.min(k * 2, 1);
     out.rotation.z = -st.c * .12 * calm;
@@ -319,6 +381,7 @@ function start() {
     out.scale.setScalar((1 + grow.g * .22) * (1 - st.c * .1 * calm));
     tilt.rotation.y += ((ptr.x * .3) - tilt.rotation.y) * .06;
     tilt.rotation.x += ((ptr.y * .2) - tilt.rotation.x) * .06;
+    tilt.position.set((Math.random() - .5) * kick * .08, (Math.random() - .5) * kick * .08, -kick * .15);
     renderer.render(scene, camera);
   });
 }
