@@ -13,7 +13,7 @@ async function drawPoster() {
     document.fonts.load('400 200px Tanker'),
     document.fonts.load('700 30px "Space Mono"'),
     document.fonts.load('600 40px "Inter Tight"'),
-    document.fonts.load('800 60px "Pretendard Variable"'),
+    document.fonts.load('900 60px "Pretendard Variable"'),
   ]).catch(() => {});
   const W = 1500, H = 2000, c = document.createElement('canvas');
   c.width = W; c.height = H;
@@ -24,38 +24,78 @@ async function drawPoster() {
   for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - .5) * 14; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
   g.putImageData(im, 0, 0);
 
-  const M = 90, ink = '#0C0C0C';
+  const M = 80, ink = '#0C0C0C', lime = '#D4FF2A';
+  const mono = (sz) => `700 ${sz}px "Space Mono"`;
   g.fillStyle = ink; g.textBaseline = 'alphabetic';
-  g.font = '700 32px "Space Mono"';
-  g.fillText('(PORTFOLIO) ©2026', M, 128);
-  g.textAlign = 'right'; g.fillText('UX/UI — 10 YRS', W - M, 128); g.textAlign = 'left';
-  g.fillRect(M, 156, W - M * 2, 4);
 
-  // big lines fitted to the width, then shrunk together if they run into the footer
-  const lines = ['KIM', 'SUBIN', 'UX/UI DESIGNER'], gap = 26, top0 = 205, bottom = H - 290;
-  const meas = lines.map(t => {
-    g.font = '400 100px Tanker';
-    const size = 100 * (W - M * 2) / g.measureText(t).width;
-    g.font = `400 ${size}px Tanker`;
-    const m = g.measureText(t);
-    return { t, size, a: m.actualBoundingBoxAscent, d: m.actualBoundingBoxDescent };
-  });
-  const total = meas.reduce((v, m) => v + m.a + m.d, 0) + gap * (lines.length - 1);
-  const k = Math.min(1, (bottom - top0) / total);
-  let y = top0;
-  for (const m of meas) {
-    g.font = `400 ${m.size * k}px Tanker`;
-    g.fillText(m.t, M, y + m.a * k);
-    y += (m.a + m.d) * k + gap;
+  // crop marks in the corners
+  g.lineWidth = 3; g.strokeStyle = ink;
+  for (const [x, y] of [[40, 40], [W - 40, 40], [40, H - 40], [W - 40, H - 40]]) {
+    g.beginPath(); g.moveTo(x - 22, y); g.lineTo(x + 22, y); g.moveTo(x, y - 22); g.lineTo(x, y + 22); g.stroke();
+    g.beginPath(); g.arc(x, y, 10, 0, Math.PI * 2); g.stroke();
   }
 
-  g.fillRect(M, H - 250, W - M * 2, 4);
-  g.font = '700 30px "Space Mono"';
-  g.fillText('LG APPS  /  DODAM  /  PETMON  /  THINQ', M, H - 190);
-  g.fillText('SEOUL, KR', M, H - 140);
+  // top row
+  g.font = mono(30);
+  g.fillText('(PORTFOLIO)', M, 130);
+  g.textAlign = 'center'; g.fillText('№ 2026', W / 2, 130);
+  g.textAlign = 'right'; g.fillText('SEOUL / KR', W - M, 130); g.textAlign = 'left';
+  g.fillRect(M, 152, W - M * 2, 4);
+
+  // the name, as big as the sheet allows
+  const big = (txt, y, width, x = M) => {
+    g.font = '400 100px Tanker';
+    const size = 100 * width / g.measureText(txt).width;
+    g.font = `400 ${size}px Tanker`;
+    const m = g.measureText(txt);
+    g.fillText(txt, x, y + m.actualBoundingBoxAscent);
+    return y + m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+  };
+  let y = big('KIM', 190, W - M * 2) + 24;
+  y = big('SUBIN', y, W - M * 2) + 34;
+
+  // black band with the job title knocked out
+  const bandH = 220;
+  g.fillRect(0, y, W, bandH);
+  g.fillStyle = lime;
+  g.font = '400 100px Tanker';
+  let size = 100 * (W - M * 2) / g.measureText('UX/UI DESIGNER').width;
+  g.font = `400 ${size}px Tanker`;
+  const mt = g.measureText('UX/UI DESIGNER');
+  const th = mt.actualBoundingBoxAscent + mt.actualBoundingBoxDescent;
+  const sc = Math.min(1, (bandH - 60) / th);
+  g.font = `400 ${size * sc}px Tanker`;
+  g.fillText('UX/UI DESIGNER', M, y + (bandH + th * sc) / 2 - mt.actualBoundingBoxDescent * sc);
+  g.fillStyle = ink;
+  y += bandH + 50;
+
+  // bottom: barcode, a few lines, the Korean name
+  let bx = M;
+  for (let i = 0; i < 46; i++) { const w = [3, 3, 6, 9][(i * 7 + (i >> 2)) % 4]; if (i % 3 !== 1) g.fillRect(bx, y, w, 130); bx += w + 5; }
+  g.font = mono(22); g.fillText('KS-2016-2026', M, y + 165);
+  g.font = mono(28);
+  g.fillText('LG APPS', 620, y + 30);
+  g.fillText('DODAM', 620, y + 72);
+  g.fillText('PETMON', 620, y + 114);
+  g.fillText('THINQ', 620, y + 156);
   g.textAlign = 'right';
-  g.font = '800 96px "Pretendard Variable"';
-  g.fillText('김수빈', W - M, H - 120);
+  g.font = '900 120px "Pretendard Variable"';
+  g.fillText('김수빈', W - M, y + 150);
+  g.textAlign = 'left';
+
+  // a round sticker slapped on at an angle
+  g.save();
+  g.translate(W - 290, 820); g.rotate(-.21);
+  g.beginPath(); g.arc(0, 0, 190, 0, Math.PI * 2); g.fillStyle = ink; g.fill();
+  g.strokeStyle = lime; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 172, 0, Math.PI * 2); g.stroke();
+  g.fillStyle = lime; g.font = mono(26); g.textAlign = 'center';
+  const ring = '• OPEN TO WORK • OPEN TO WORK ';
+  for (let i = 0; i < ring.length; i++) {
+    g.save(); g.rotate(i / ring.length * Math.PI * 2); g.fillText(ring[i], 0, -140); g.restore();
+  }
+  g.font = '400 150px Tanker'; g.fillText('10Y', 0, 48);
+  g.restore();
+  g.textAlign = 'left';
   return c;
 }
 
@@ -198,16 +238,20 @@ function start() {
   const path = t => { const [a, b, e] = pts(), m = 1 - t; return a.multiplyScalar(m * m).add(b.multiplyScalar(2 * m * t)).add(e.multiplyScalar(t * t)); };
   // its direction, worked out from the curve itself so it never snaps at the end
   const tangent = t => { const [a, b, e] = pts(); return b.clone().sub(a).multiplyScalar(2 * (1 - t)).add(e.sub(b).multiplyScalar(2 * t)); };
-  fly.rotation.order = 'ZXY';
+  const qFly = new THREE.Quaternion(), qFlat = new THREE.Quaternion(), mBasis = new THREE.Matrix4(), qBank = new THREE.Quaternion();
   const placeFly = () => {
     fly.position.copy(path(f.p));
-    const dir = tangent(f.p);
     const air = u.uPlane.value;
-    const heading = Math.atan2(dir.y, dir.x) - Math.PI / 2;
-    // roll onto its side so the keel and both wings read, rock a little as it glides
-    const roll = (1.0 + .28 * Math.sin(f.p * 7)) * air;
-    const pitch = (.55 + .15 * Math.sin(f.p * 5 + 1)) * air;
-    fly.rotation.set(pitch, roll, heading * air);
+    // nose along the flight path, wing tops facing up and a little toward us, keel hanging below
+    const fwd = tangent(f.p).normalize();
+    const up = new THREE.Vector3(0, 1, .7).normalize();
+    up.sub(fwd.clone().multiplyScalar(up.dot(fwd))).normalize();
+    const side = new THREE.Vector3().crossVectors(fwd, up);
+    mBasis.makeBasis(side, fwd, up);
+    qFly.setFromRotationMatrix(mBasis);
+    qBank.setFromAxisAngle(new THREE.Vector3(0, 1, 0), .22 * Math.sin(f.p * 7));
+    qFly.multiply(qBank);
+    fly.quaternion.slerpQuaternions(qFlat, qFly, air);
     fly.scale.setScalar(1 - .45 * air);
   };
   placeFly();
