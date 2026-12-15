@@ -309,7 +309,7 @@ import * as THREE from 'three';
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(pointer:coarse)').matches;
 const $ = s => document.querySelector(s);
-const GAP = 72;            // distance between camps along the route
+const GAP = 200;           // distance between camps: far enough that the next camp is out of sight (fog ends at 190)
 const PX = Math.min(innerWidth, innerHeight) < 560 ? 2 : 3; // size of one dithered pixel (finer on phones, whose screens are small)
 
 // ── the camps ──
@@ -825,12 +825,12 @@ const ship = new THREE.Group(); scene.add(ship);
 
 // ── asteroids, shots, sparks ──
 const rockMat = flat(0x8a8780);
-const rocks = Array.from({ length:6 }, () => {
+const rocks = Array.from({ length:8 }, () => {
   const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 0), rockMat); scene.add(m); return m;
 });
 function spawnRock(m, ahead){
   const r = 1 + Math.random()*1.6; m.scale.set(r*(.8+Math.random()*.5), r, r*(.8+Math.random()*.4)); m.userData.r = r;
-  const y = cy + (ahead ? 30 + Math.random()*40 : -10 + Math.random()*70);
+  const y = cy + (ahead ? (trip ? 60 : 30) + Math.random()*40 : -10 + Math.random()*70);
   m.position.set(routeX(y) + (Math.random()-.5)*90, y, 1 + Math.random()*3);
   m.userData.v = new THREE.Vector3((Math.random()-.5)*3, -1 - Math.random()*3, 0);
   m.userData.s = new THREE.Vector3(Math.random(), Math.random(), Math.random()).multiplyScalar(1.5);
@@ -850,13 +850,33 @@ function burst(p){
 }
 
 // ── state ──
-let cy = 0, target = 0, shipX = 0, shipTX = 0, vx = 0, playing = false, cool = 0, firing = false, cur = -1;
+let cy = 0, target = 0, shipX = 0, shipTX = 0, vx = 0, playing = false, cool = 0, firing = false, cur = -1, trip = null, vel = 0;
 let inv = 0, triple = 0, logOpen = false;
 rocks.forEach(m => spawnRock(m, false));
 const keys = {};
 
-function go(i){ target = Math.max(0, Math.min(LAST, i)) * GAP; }
+// a trip between camps is a fixed-length cruise (about 3.6 s a camp), not an instant jump
+function go(i){
+  const to = Math.max(0, Math.min(LAST, i)) * GAP, n = Math.abs(to - cy) / GAP;
+  target = to;
+  if (n < .05){ trip = null; return; }
+  trip = { from:cy, to, t0:t, dur: n < 1 ? 3.6 * Math.max(n, .3) : Math.min(3.6 + (n - 1) * 1.2, 8) };
+  layGems(cy, to);
+}
 function step(d){ const i = Math.round(target / GAP) + d; if (i < 0 || i > LAST) return; go(i); sfx.blip(d > 0 ? 740 : 520); }
+// gems laid along the way: steer through them while cruising
+const gemMat = new THREE.MeshBasicMaterial({ color:0xD4FF2A });
+const gems = Array.from({ length:12 }, () => { const m = new THREE.Mesh(new THREE.OctahedronGeometry(1.1, 0), gemMat); m.visible = false; scene.add(m); return m; });
+let gemGot = 0;
+function layGems(from, to){
+  gems.forEach(g => g.visible = false); gemGot = 0;
+  if (to - from < GAP * .5) return;   // only on the way up
+  const len = Math.min(to - from, GAP), ph = Math.random() * 6, amp = 12 + Math.random() * 14, f = .35 + Math.random() * .3;
+  gems.forEach((g, k) => {
+    const y = from + 25 + k * (len - 60) / (gems.length - 1);
+    g.position.set(routeX(y) + Math.sin(k * f + ph) * amp, y, 3); g.visible = true;
+  });
+}
 function fire(){
   if (cool > 0) return; cool = .16;
   const guns = triple > 0 ? [[-2.4,-9],[0,0],[2.4,9]] : [[-2.4,0],[2.4,0]];
@@ -1191,9 +1211,14 @@ function frame(){
   const dt = Math.min(clock.getDelta(), .05); t += dt;
 
   // travel between camps; on the title screen drift slowly upward and back
-  if (!playing) target = 0;   // the title waits at base camp until Start
-  cy += (target - cy) * (1 - Math.exp(-dt * (still ? 20 : 2.4)));
-  const speed = Math.abs(target - cy), live = playing && !logOpen && !panel;
+  if (!playing){ target = 0; trip = null; }   // the title waits at base camp until Start
+  const py = cy;
+  if (trip && !still){
+    const u = Math.min(1, (t - trip.t0) / trip.dur), e = (1 - Math.cos(Math.PI * u)) / 2;   // ease in, cruise, ease out
+    cy = trip.from + (trip.to - trip.from) * e; if (u >= 1) trip = null;
+  } else cy += (target - cy) * (1 - Math.exp(-dt * (still ? 20 : 2.4)));
+  vel = (cy - py) / Math.max(dt, 1e-4);
+  const speed = Math.min(Math.abs(vel) * .6, 60), live = playing && !logOpen && !panel;
   const cx = routeX(cy), lean = slopeX(cy);
   inv = Math.max(0, inv - dt); triple = Math.max(0, triple - dt);
 
@@ -1221,7 +1246,7 @@ function frame(){
 
   // camera rides behind the ship, looking up the route
   // near a camp the camera squares up on its billboard, so the work sits in the middle of the screen
-  const nc = Math.max(0, Math.min(LAST, Math.round(cy / GAP))), lock = Math.max(0, 1 - Math.abs(cy - nc * GAP) / (GAP * .45));
+  const nc = Math.max(0, Math.min(LAST, Math.round(cy / GAP))), lock = Math.max(0, 1 - Math.abs(cy - nc * GAP) / 34);
   const ease = lock * lock * (3 - 2 * lock), campX = routeX(nc * GAP);
   const camX = routeX(cy - 15) + (campX - routeX(cy - 15)) * ease, lookX = routeX(cy + 12) + (campX - routeX(cy + 12)) * ease;
   camera.position.set(camX + shipX * .12 * (1 - ease), cy - 40, 52);
@@ -1274,7 +1299,7 @@ function frame(){
   if (live && firing) fire();
   shots.forEach(b => {
     if (!b.visible) return;
-    b.position.y += 95 * dt; b.position.x += (b.userData.vx || 0) * dt;
+    b.position.y += (95 + Math.max(vel, 0)) * dt; b.position.x += (b.userData.vx || 0) * dt;
     if (b.position.y > cy + 70) { b.visible = false; return; }
     for (const g of bugs){
       if (g.alive && Math.hypot(g.m.position.x - b.position.x, g.m.position.y - b.position.y) < 2){ b.visible = false; killBug(g); return; }
@@ -1291,7 +1316,18 @@ function frame(){
   rocks.forEach(r => {
     r.position.addScaledVector(r.userData.v, dt);
     r.rotation.x += r.userData.s.x * dt; r.rotation.y += r.userData.s.y * dt;
+    if (live && trip && inv <= 0 && Math.hypot(r.position.x - ship.position.x, r.position.y - ship.position.y) < r.userData.r + 1.3){ burst(r.position); spawnRock(r, true); hurt(); return; }
     if (r.position.y < cy - 34 || r.position.y > cy + 90 || Math.abs(r.position.x - routeX(r.position.y)) > 46) spawnRock(r, r.position.y < cy);
+  });
+  // gems on the way
+  gems.forEach((g, k) => {
+    if (!g.visible) return;
+    g.rotation.y += dt * 3; g.position.z = 3 + Math.sin(t * 3 + k) * .3;
+    if (g.position.y < cy - 40){ g.visible = false; return; }
+    if (live && Math.hypot(g.position.x - ship.position.x, g.position.y - ship.position.y) < 3){
+      g.visible = false; burst(g.position); addScore(50); sfx.blip(1200 + gemGot * 60); gemGot++;
+      if (gemGot === gems.length){ addScore(500); banner('All gems', '+500', 1200); }
+    }
   });
   // the bug wave
   if (wave >= 0 && live){
