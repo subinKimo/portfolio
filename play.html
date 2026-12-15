@@ -31,6 +31,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 body.playing .hud{opacity:1}
 .hud__top{position:absolute;inset:var(--pad) var(--pad) auto;display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:start}
 .hud__top .r{text-align:right}
+.hud [hidden]{display:none !important}
 .hud b{display:block;font-size:14px;color:var(--paper);margin-top:4px}
 .hud .lbl{color:var(--hot)}
 .hud .c{text-align:center}
@@ -219,8 +220,8 @@ kbd.k{display:inline-block;min-width:28px;padding:3px 7px;border:1px solid #444;
 
 <div class="hud" aria-hidden="false">
   <div class="hud__top">
-    <div><span class="lbl">1UP</span><b id="score">000000</b><span class="lives" id="lives" aria-hidden="true"></span></div>
-    <div class="c"><span class="lbl">Hi-score</span><b id="hi">000000</b></div>
+    <div><b id="score" hidden>000000</b><span class="lives" id="lives" aria-hidden="true"></span></div>
+    <div class="c"><b id="hi" hidden>000000</b></div>
     <div class="r"><span class="lbl">Camp</span><b id="campNo">00 / 06</b></div>
   </div>
   <section class="card" id="card" aria-live="polite">
@@ -293,13 +294,13 @@ const PX = Math.min(innerWidth, innerHeight) < 560 ? 2 : 3; // size of one dithe
 // ── mission logs written here (the case studies are read from their own pages) ──
 const PROFILE_LOG = [
   { label:'Pilot profile', title:'Kim Subin',
-    text:['기획부터 디자인, 퍼블리싱까지 직접 하는 10년 차 UI/UX 디자이너입니다.', 'LG전자 웹 서비스의 리뉴얼을 혼자 맡아 진행했고, 반복 업무는 AI와 Python으로 자동화해 디자인에 더 집중합니다.'],
+    text:['기획부터 디자인, 퍼블리싱까지 직접 하는 10년 차 UI/UX 디자이너입니다.', 'LG전자 웹 서비스 리뉴얼을 혼자 맡아 진행했고, 반복 업무는 AI와 Python으로 자동화합니다.'],
     facts:[['Role', 'UI/UX 디자이너 · 퍼블리셔'], ['Career', '2015 — 현재, 10년 차'], ['Now', '오픈아이넷컨설팅 · LG전자 웹 서비스'], ['Looking for', '정규직 UX/UI 포지션'], ['Language', '한국어, 중국어(일상 회화)']] },
   { label:'Skills', title:'Toolkit',
-    text:['디자인한 화면을 직접 퍼블리싱하고, 반복되는 일은 도구를 만들어 줄입니다.'],
+    text:[],
     points:[['Design', 'Figma, Photoshop, Illustrator, XD, Zeplin'], ['Publishing', 'HTML5, CSS3, JavaScript, jQuery, GSAP, Swiper, Vue'], ['AI · Automation', 'Claude Code, Codex, ChatGPT, Gemini, Python, Selenium'], ['Collaboration', 'Git, GitLab, Sourcetree, Jira']] },
   { label:'Career log', title:'Flight record',
-    text:['쇼핑몰 웹디자인에서 시작해 퍼블리싱과 UI/UX로 일을 넓혀 왔습니다.'],
+    text:[],
     points:[
       ['2023.06 — 현재', '오픈아이넷컨설팅 · GUI 디자이너, 퍼블리셔. LG Apps와 LG Seller Lounge 운영과 리뉴얼, 스마트TV 프로모션 배너, ThinQ 이벤트 페이지'],
       ['2023.04 — 06', '알지비에이 · UI/UX 디자이너. 도담하랑 앱과 판매자 어드민, 멍심 알림장 앱'],
@@ -307,7 +308,7 @@ const PROFILE_LOG = [
       ['2016.11 — 2021.08', '신우산업안전 · 디자이너'],
       ['2015.02 — 2016.02', '레드스카이 · 웹디자이너. 온라인몰 상품 등록과 상세페이지'] ] },
   { label:'Process', title:'How I work',
-    text:['화면을 그리기 전에 문제부터 정리하고, 디자인한 화면은 직접 코드로 옮깁니다.'],
+    text:[],
     points:[
       ['01 Plan', '지금 서비스의 문제와 사용자가 막히는 지점부터 정리합니다. 정보구조와 화면 설계서로 메뉴 하나의 동작까지 정해 둡니다.'],
       ['02 Design', '설계서를 화면으로 옮기고, 앱과 웹, PC와 모바일을 같은 규칙으로 맞춥니다. 사용자 화면과 운영자 화면을 함께 설계합니다.'],
@@ -316,10 +317,10 @@ const PROFILE_LOG = [
 ];
 const AI_LOG = [
   { label:'Briefing', title:'AI Lab',
-    text:['반복되는 일이 보이면 자동화할 방법부터 찾습니다.', '여러 나라 언어의 검수, 업무 요청, QA처럼 손으로 하던 일을 도구로 바꿨고, 여기서 아낀 시간은 디자인을 한 번 더 들여다보는 데 씁니다.'],
+    text:['LG전자 웹 서비스를 운영하면서 손으로 하던 다국어 검수, 업무 요청, QA를 도구로 바꿨습니다.'],
     facts:[['Where', 'LG전자 웹 서비스 운영'], ['Period', '2023 — 현재'], ['Tools', 'Claude Code, Codex, ChatGPT, Gemini, Python, Selenium']] },
   { label:'(A) Tools', title:'What I built',
-    text:['팀이 매일 쓰는 도구를 직접 만들었습니다.'],
+    text:[],
     points:[
       ['AI 다국어 검수 툴', '서비스하는 모든 국가의 다국어 콘텐츠에서 오타와 실수를 자동으로 찾아, 눈으로 하던 검수를 줄였습니다.'],
       ['다국어 반영 자동화', '전 국가 다국어 반영 작업을 Python 스크립트로 바꿔 시간과 실수를 줄였습니다.'],
@@ -332,7 +333,7 @@ const AI_LOG = [
 ];
 const ARCHIVE_LOG = [
   { label:'Briefing', title:'Archive',
-    text:['케이스로 다 풀지 못한 작업들입니다. 이벤트 페이지, 캠페인 비주얼, 앱, 패키지까지 맡아 왔습니다.'],
+    text:['이벤트 페이지, 캠페인 비주얼, 앱, 패키지 작업입니다.'],
     points:[['ThinQ 26°', 'KEA × LG ThinQ · Event'], ['LG Streaming Week', 'Campaign · Key visual'], ['LG Gaming Portal', 'Concept · Visual'], ['Mungsim', 'App · UX/UI'], ['Sunsuhan Treats', 'Package'], ['Earlier work', 'SK planet, LS ELECTRIC 시스템']] },
   { label:'01 · Event', title:'ThinQ 26°',
     text:['한국에너지공단과 함께한 여름 에너지 절약 이벤트의 모바일 페이지입니다.', '참여 방법을 두 단계로 줄였습니다.'],
@@ -344,7 +345,7 @@ const ARCHIVE_LOG = [
     text:['게이밍 포털의 메인 컨셉과 비주얼을 만들었습니다.'],
     imgs:[{ src:'img/arc-gaming.jpg', alt:'보라색 포털이 열리는 LG Gaming Portal 메인 비주얼과 앱 화면' }] },
   { label:'04 · App', title:'Mungsim',
-    text:['애견유치원 알림장 앱입니다. 설계와 디자인을 혼자 맡았습니다.', '체크 위주로 입력하게 해서 매일 쓰는 기록을 빠르게 끝낼 수 있게 했습니다.'],
+    text:['애견유치원 알림장 앱입니다. 설계와 디자인을 혼자 맡았습니다.'],
     imgs:[{ src:'img/arc-mungsim.jpg', alt:'멍심 애견유치원 알림장 앱 화면' }] },
   { label:'05 · Package', title:'Sunsuhan Treats',
     text:['캐릭터와 재료 아이콘으로 반려동물 간식 패키지를 만들었습니다.'],
@@ -359,7 +360,7 @@ const ARCHIVE_LOG = [
       ['FMES', '자사 스마트팩토리 서비스 디자인과 퍼블리싱'] ] },
 ];
 const CAMPS = [
-  { no:'00', name:'Base Camp', sub:'UX/UI Designer · 10 years', text:'기획부터 디자인, 퍼블리싱까지 10년 동안 웹과 앱을 만들었습니다. 조종사 프로필을 먼저 읽고, 위로 날아가며 캠프를 둘러보세요.',
+  { no:'00', name:'Base Camp', sub:'UX/UI Designer · 10 years', text:'기획부터 디자인, 퍼블리싱까지 10년 동안 웹과 앱을 만들었습니다.',
     look:'slate', type:'rock', tent:0xEDEDE8, art:'base', log:PROFILE_LOG, go:[{label:'Pilot profile', log:true, enter:true},{label:'Main site', href:'index.html', line:true}] },
   { no:'01', name:'LG Apps', sub:'2026 · 기획, 디자인, 퍼블리싱', text:'앱스토어보다 기업 사이트처럼 보이던 LG Apps를 앱을 둘러보는 흐름 중심으로 다시 짰습니다.',
     look:'rust', type:'storm', r:6.4, tent:0xD4FF2A, ring:true, ringTilt:1.35, img:'img/thumb-lg.jpg', ar:1644/1028, go:[{label:'Open case', href:'case-lgapps.html', enter:true}] },
@@ -369,7 +370,7 @@ const CAMPS = [
     look:'sand', type:'rock', r:4.6, moons:2, tent:0xFF4A1C, img:'img/work-dodam.jpg', ar:2940/1260, go:[{label:'Open case', href:'case-dodam.html', enter:true}] },
   { no:'04', name:'AI Lab', sub:'2023 — 현재 · 자동화, AI 툴', text:'다국어 검수, 업무 요청, QA처럼 손으로 하던 일을 AI와 Python 도구로 바꿨습니다.',
     look:'mint', type:'crystal', r:5, tent:0x8ee06a, art:'ai', log:AI_LOG, go:[{label:'Open log', log:true, enter:true}] },
-  { no:'05', name:'Archive', sub:'이벤트, 캠페인, 앱, 패키지', text:'케이스로 다 풀지 못한 작업들입니다. 이벤트 페이지부터 캠페인 비주얼, 패키지까지 담았습니다.',
+  { no:'05', name:'Archive', sub:'이벤트, 캠페인, 앱, 패키지', text:'이벤트 페이지, 캠페인 비주얼, 앱, 패키지 작업입니다.',
     look:'gold', type:'gas', r:6, ring:true, ringCol:'#EDEDE8', ringW:.35, ringTilt:.9, moons:1, tent:0xEDEDE8, img:'img/work-thinq.jpg', ar:2940/1260, log:ARCHIVE_LOG, go:[{label:'Open archive', log:true, enter:true}] },
   { no:'06', name:'Last Camp', sub:'Contact', text:'여기까지 와 주셔서 고맙습니다. 메일이나 이력서로 편하게 연락 주세요.',
     look:'lava', type:'lava', r:5.4, tent:0xD4FF2A, ring:false, moons:1, art:'end',
@@ -485,7 +486,7 @@ function resize(){
 function fitBoards(){
   const W = innerWidth, H = innerHeight, upp = 2 * 58 * Math.tan(baseFov * Math.PI / 360) / H;
   const phone = matchMedia('(pointer:coarse)').matches;
-  const top = (H < 520 ? 52 : 76) + 8;
+  const top = H < 520 ? 28 : 48;   // only the camp counter sits up there now
   const card = $('#card'), bottom = phone ? 62 : Math.min(card.offsetHeight + 28, H * .38);
   const sides = phone ? 2 * 132 : W < 700 ? 32 : W * .14;
   boardFitW = (W - sides) * upp;
@@ -671,6 +672,7 @@ function makeCamp(camp, i){
   const R = camp.r || 5.5;
   const planet = planetMesh(R, camp.look, { type:camp.type, rings:camp.ring, ringCol:camp.ringCol || '#D4FF2A', ringW:camp.ringW || .7, ringTilt:camp.ringTilt || 1.2, moons:camp.moons || 0, seed:i * 7.3 });
   planet.position.set(side*31, -6, -4); root.add(planet);
+  planet.userData.side = side; planet.userData.reach = R * (camp.ring ? 1.4 + (camp.ringW || .7) : 1.2) + 3;   // how far it reaches, rings included
   // the camp sits on the planet's top edge as we see it, so the tent stands upright against the sky
   const n = new THREE.Vector3(-side*.1, .72, .7).normalize();
   const camp3 = new THREE.Group(); camp3.position.copy(n).multiplyScalar(R*.97); camp3.scale.setScalar(.75);
@@ -926,7 +928,7 @@ function hurt(){
   if (inv > 0) return;
   inv = 1.6; burst(ship.position); sfx.boom();
   const lost = Math.min(score, 200); if (lost){ score -= lost; $('#score').textContent = pad6(score); }
-  const l = $('#lives'); l.textContent = lost ? `−${lost}` : 'Ouch'; l.classList.remove('hurt'); void l.offsetWidth; l.classList.add('hurt');
+  const l = $('#lives'); l.textContent = 'Ouch'; l.classList.remove('hurt'); void l.offsetWidth; l.classList.add('hurt');
   clearTimeout(hurt.t); hurt.t = setTimeout(() => { l.textContent = ''; }, 1200);
 }
 
@@ -1216,7 +1218,10 @@ function frame(){
   camps.forEach((c, i) => {
     c.planet.rotation.y += c.planet.userData.spin * dt;
     c.board.position.y = c.board.userData.base + Math.sin(t * .8 + i) * .5;
-    { const k = Math.min(1.5, boardFitW / c.board.userData.w, boardFitH / c.board.userData.h); c.board.scale.setScalar(c.board.scale.x + (k - c.board.scale.x) * .2); }
+    { const fit = Math.min(1.5, boardFitW / c.board.userData.w, boardFitH / c.board.userData.h), k = i === Math.round(cy / GAP) ? fit : Math.min(fit, 1) * .7;   // boards up and down the route stay smaller c.board.scale.setScalar(c.board.scale.x + (k - c.board.scale.x) * .2);
+      // keep the camp planet beside the board, never through it, however big the board gets
+      const p = c.planet, half = c.board.userData.w / 2 * c.board.scale.x;
+      p.position.x = p.userData.side * Math.max(31, half + p.userData.reach); }
     c.board.userData.tip.visible = Math.sin(t * 5 + i) > 0;
   });
   fires.forEach(f => {
