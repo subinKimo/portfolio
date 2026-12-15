@@ -133,10 +133,11 @@ kbd.k{display:inline-block;min-width:28px;padding:3px 7px;border:1px solid #444;
 .lives{display:block;margin-top:6px;color:var(--lime);font-size:13px;letter-spacing:.2em}
 .lives.hurt{animation:hurt .5s steps(2) 3}
 @keyframes hurt{50%{color:var(--hot)}}
-.banner{position:fixed;left:0;right:0;top:34%;text-align:center;pointer-events:none;z-index:7;opacity:0;transition:opacity .3s}
+.banner{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 58px);text-align:center;pointer-events:none;z-index:7;opacity:0;transition:opacity .3s}
 .banner.on{opacity:1}
-.banner small{display:block;font:400 13px var(--mono);letter-spacing:.3em;color:var(--hot);text-transform:uppercase}
-.banner b{display:block;font-family:var(--wide);font-weight:400;font-size:clamp(22px,4vw,56px);line-height:1.2;color:var(--lime);text-transform:uppercase;margin-top:12px;text-shadow:0 0 0 #000,4px 4px 0 #000}
+.banner small{display:block;font:400 11px var(--mono);letter-spacing:.3em;color:var(--hot);text-transform:uppercase}
+.banner b{display:block;font-family:var(--wide);font-weight:400;font-size:clamp(14px,1.8vw,22px);line-height:1.2;color:var(--lime);text-transform:uppercase;margin-top:8px;text-shadow:3px 3px 0 #000}
+.banner{display:flex;flex-direction:column;align-items:center}.banner > *{background:rgba(0,0,0,.7);padding:6px 12px}
 
 /* mission log: the case study, read inside the game */
 .log{position:fixed;inset:0;z-index:15;display:none;background:rgba(0,0,0,.9);padding:clamp(12px,3vw,40px)}
@@ -425,17 +426,33 @@ scene.fog = new THREE.Fog(0x000000, 70, 190);
 const camera = new THREE.PerspectiveCamera(50, 1, .5, 600);
 let baseFov = 50, boardFitW = 999, boardFitH = 999, boardLift = 0;
 const rt = new THREE.WebGLRenderTarget(2, 2, { minFilter:THREE.NearestFilter, magFilter:THREE.NearestFilter });
+// the billboard screens are drawn a second time at full size and shown without the dither, so the work stays sharp
+const rtHi = new THREE.WebGLRenderTarget(2, 2);
+function sharp(mesh){
+  mesh.layers.enable(1);
+  // marks its pixels in the small pass (alpha 0) so the dither pass knows where to show the sharp copy
+  mesh.material.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n gl_FragColor.a = 0.0;'); };
+  return mesh;
+}
 const post = new THREE.Mesh(new THREE.PlaneGeometry(2,2), new THREE.ShaderMaterial({
-  uniforms:{ tex:{ value:rt.texture }, res:{ value:new THREE.Vector2(2,2) } },
+  uniforms:{ tex:{ value:rt.texture }, hi:{ value:rtHi.texture }, res:{ value:new THREE.Vector2(2,2) }, resHi:{ value:new THREE.Vector2(2,2) } },
   vertexShader:`varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`,
   fragmentShader:`
-    uniform sampler2D tex; uniform vec2 res; varying vec2 vUv;
+    uniform sampler2D tex; uniform sampler2D hi; uniform vec2 res; uniform vec2 resHi; varying vec2 vUv;
     float b2(vec2 a){ a = floor(a); return fract(dot(a, vec2(.5, a.y * .75))); }
     float b4(vec2 a){ return b2(.5 * a) * .25 + b2(a); }
     void main(){
       vec2 px = floor(vUv * res);
-      vec3 c = texture2D(tex, (px + .5) / res).rgb;
-      c = pow(max(c, 0.), vec3(1. / 2.2));
+      vec4 s = texture2D(tex, (px + .5) / res);
+      if (s.a < .5){
+        // the screens: full size and readable, but with a fine dither and the same scanlines as everything else
+        vec2 q = floor(vUv * resHi);
+        vec3 h = pow(max(texture2D(hi, vUv).rgb, 0.), vec3(1. / 2.2));
+        h = floor(h * 9. + b4(q)) / 9.;
+        h *= .9 + .1 * mod(px.y, 2.);
+        gl_FragColor = vec4(h, 1.); return;
+      }
+      vec3 c = pow(max(s.rgb, 0.), vec3(1. / 2.2));
       float t = b4(px);
       float L = 5.;
       c = floor(c * (L - 1.) + t) / (L - 1.);
@@ -451,7 +468,7 @@ function resize(){
   const W = innerWidth, H = innerHeight;
   renderer.setSize(W, H, false);
   const w = Math.ceil(W / PX), h = Math.ceil(H / PX);
-  rt.setSize(w, h); post.material.uniforms.res.value.set(w, h);
+  rt.setSize(w, h); rtHi.setSize(W, H); post.material.uniforms.resHi.value.set(W, H); post.material.uniforms.res.value.set(w, h);
   camera.aspect = W / H;
   baseFov = W / H < .8 ? 66 : 50; camera.fov = baseFov;
   // how wide a billboard may be and still fit the screen from the camera's resting spot at a camp (about 58 units away)
@@ -548,6 +565,16 @@ const loader = new THREE.TextureLoader();
 const screens = [];   // billboard meshes, for clicks
 const fires = [];     // campfire lights and flames, to flicker
 
+function statusTexture(camp, w){
+  const c = document.createElement('canvas'); c.width = Math.round(w * 40); c.height = 88;
+  const g = c.getContext('2d');
+  g.fillStyle = '#0c0d10'; g.fillRect(0, 0, c.width, c.height);
+  g.textBaseline = 'middle'; g.font = '26px "Press Start 2P"';
+  g.fillStyle = '#D4FF2A'; g.fillText(`CAMP ${camp.no}`, 24, 46);
+  g.fillStyle = '#EDEDE8'; g.fillText(camp.name.toUpperCase(), 24 + g.measureText(`CAMP ${camp.no}`).width + 40, 46);
+  g.fillStyle = 'rgba(237,237,232,.4)'; g.textAlign = 'right'; g.fillText('ON AIR', c.width - 70, 46);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
 function artTexture(kind, camp){
   const c = document.createElement('canvas'); c.width = 1176; c.height = 504;
   const g = c.getContext('2d');
@@ -630,29 +657,31 @@ function makeCamp(camp, i){
   fires.push({ fire, flame, seed:Math.random()*10 });
   planet.userData.spin = .05 * side;
 
-  // the billboard: a floating screen with solar wings, turned to the camera
+  // the billboard: a floating monitor with a status bar, turned to the camera; every screen the same height
   const board = new THREE.Group(); board.position.set(0, 4, 14); root.add(board);
-  const ar = camp.ar || 2940/1260, h = Math.min(30, 60 / ar), w = h * ar;
+  const ar = camp.ar || 2940/1260, h = 24, w = h * ar;
   const local = location.protocol === 'file:';   // browsers block images in WebGL from a file: page
   const tex = camp.img && !local ? loader.load(camp.img, t => { t.colorSpace = THREE.SRGBColorSpace; }, undefined, () => { const m = screens[i].material; m.map = artTexture('name', camp); m.needsUpdate = true; }) : artTexture(camp.img ? 'name' : camp.art, camp);
   if (camp.img) tex.colorSpace = THREE.SRGBColorSpace;
-  const screen = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map:tex }));
+  if (tex.anisotropy !== undefined) tex.anisotropy = 4;
+  const screen = sharp(new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map:tex })));
   screen.userData.camp = i; board.add(screen); screens.push(screen);
-  const frame = new THREE.Mesh(new THREE.BoxGeometry(w+1.2, h+1.2, .8), flat(0x1c1d21));
-  frame.position.z = -.45; board.add(frame);
-  for (const s of [-1, 1]){
-    const arm = new THREE.Mesh(new THREE.BoxGeometry(2.4,.3,.3), flat(0x777777)); arm.position.set(s*(w/2+1.8), 0, -.4); board.add(arm);
-    const wing = new THREE.Mesh(new THREE.BoxGeometry(3.4, 6, .2), flat(0x23324a, { emissive:0x0a1020 })); wing.position.set(s*(w/2+4.6), 0, -.4); board.add(wing);
-  }
-  const ant = new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,3,4), flat(0xaaaaaa)); ant.position.set(w/2-1, h/2+2, -.4); board.add(ant);
-  const tip = new THREE.Mesh(new THREE.BoxGeometry(.5,.5,.5), new THREE.MeshBasicMaterial({ color:0xFF4A1C })); tip.position.set(w/2-1, h/2+3.6, -.4); board.add(tip);
+  // bezel: thicker on top where the status bar sits
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(w + 1.6, h + 4.4, 1.4), flat(0x16171b));
+  frame.position.set(0, 1.4, -.75); board.add(frame);
+  const status = sharp(new THREE.Mesh(new THREE.PlaneGeometry(w, 2.2), new THREE.MeshBasicMaterial({ map:statusTexture(camp, w) })));
+  status.position.set(0, h / 2 + 1.5, .01); board.add(status); board.userData.status = status;
+  const led = new THREE.Mesh(new THREE.BoxGeometry(3, .22, .2), new THREE.MeshBasicMaterial({ color:0xD4FF2A }));
+  led.position.set(0, -h / 2 - .45, -.02); board.add(led);
+  const tip = new THREE.Mesh(new THREE.BoxGeometry(.6,.6,.3), new THREE.MeshBasicMaterial({ color:0xFF4A1C })); tip.position.set(w/2 - .2, h/2 + 3.1, -.05); board.add(tip);
   board.userData.tip = tip;
   board.lookAt(routeX(i*GAP), i*GAP - 40, 52);   // faces the camera's resting spot at this camp
-  board.userData.base = board.position.y; board.userData.w = w + 13; board.userData.h = h + 6;
+  board.userData.base = board.position.y; board.userData.w = w + 3; board.userData.h = h + 6;
   return { root, planet, board };
 }
 const camps = CAMPS.map(makeCamp);
 document.fonts.load('32px "Press Start 2P"').then(() => {   // redraw the drawn boards once the face is in
+  camps.forEach((c, i) => { const st = c.board.userData.status.material; st.map = statusTexture(CAMPS[i], st.map.image.width / 40); st.needsUpdate = true; });
   camps.forEach((c, i) => { const local = location.protocol === 'file:'; if (!CAMPS[i].img || local){ const m = c.board.children[0].material; m.map = artTexture(CAMPS[i].img ? 'name' : CAMPS[i].art, CAMPS[i]); m.needsUpdate = true; } });
 });
 
@@ -1240,6 +1269,7 @@ function frame(){
   else if (near === cur && Math.abs(cy - near*GAP) > 14){ cur = -1; $('#card').classList.remove('on'); clearWave(); }
 
   renderer.setRenderTarget(rt); renderer.render(scene, camera);
+  camera.layers.set(1); renderer.setRenderTarget(rtHi); renderer.render(scene, camera); camera.layers.set(0);
   renderer.setRenderTarget(null); renderer.render(postScene, postCam);
   requestAnimationFrame(frame);
 }
