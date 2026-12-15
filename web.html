@@ -83,22 +83,21 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ai__lead{font-size:clamp(34px,5vw,84px);font-weight:800;line-height:1.12;letter-spacing:-.045em;margin-top:clamp(40px,5vw,72px);word-break:keep-all}
 .ai__lead mark{background:var(--lime);color:#000;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.ai__run{overflow:hidden;margin:clamp(40px,5vw,72px) calc(var(--pad)*-1) 0;border-block:1px solid var(--line2);padding:14px 0}
-.ai__run div{display:flex;width:max-content;animation:airun 26s linear infinite}
-.ai__run span{font-family:var(--wide);font-weight:800;font-size:clamp(36px,5vw,84px);line-height:1;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.2px var(--lime);padding-right:.6em}
-.ai__run span:nth-child(odd){color:var(--lime);-webkit-text-stroke:0}
+.ai__run{overflow:hidden;margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--line2);padding:18px 0}
+.ai__run div{display:flex;width:max-content;animation:airun 30s linear infinite}
+.ai__run span{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute2);padding-right:3em}
+.ai__run span::before{content:"✦ ";color:var(--lime)}
 @keyframes airun{to{transform:translateX(-50%)}}
-.ai__list{list-style:none;margin:clamp(40px,5vw,72px) calc(var(--pad)*-1) 0;border-top:1px solid var(--line2)}
-.ai__list li{position:relative;display:grid;grid-template-columns:clamp(54px,6vw,100px) minmax(0,7fr) minmax(0,4fr);gap:clamp(14px,2.4vw,40px);align-items:center;padding:clamp(18px,2vw,30px) var(--pad);border-bottom:1px solid var(--line2);transition:background .25s,color .25s}
-.ai__list b{font:700 13px var(--mono);color:var(--mute2);transition:color .25s}
-.ai__list strong{font-family:var(--wide);font-weight:800;font-size:clamp(30px,5.2vw,92px);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.ai__list p{font-size:17px;font-weight:600;line-height:1.55;color:#cfcfca;word-break:keep-all;transition:color .25s}
-.ai__list li:hover{background:var(--lime);color:#000}
-.ai__list li:hover b,.ai__list li:hover p{color:#000}
-.ai__list li:hover strong{transform:translateX(12px)}
+.ai__list{list-style:none;border-top:1px solid var(--line2)}
+.ai__list li{display:grid;grid-template-columns:clamp(54px,6vw,100px) minmax(0,6fr) minmax(0,5fr);gap:clamp(14px,2.4vw,40px);align-items:baseline;padding:clamp(26px,3vw,44px) 0;border-bottom:1px solid var(--line2);transition:padding .3s}
+.ai__list b{font:700 12px/1.4 var(--mono);letter-spacing:.04em;color:var(--mute2)}
+.ai__list strong{font-family:var(--wide);font-weight:800;font-size:clamp(24px,3vw,52px);line-height:.95;letter-spacing:-.01em;text-transform:uppercase;transition:color .3s}
+.ai__list p{font-size:16px;line-height:1.75;color:var(--mute2);word-break:keep-all}
+.ai__list li:hover{padding-left:10px}
+.ai__list li:hover strong{color:var(--lime)}
 @media (max-width:760px){
   .ai__list li{grid-template-columns:1fr;gap:10px}
-  .ai__list strong{font-size:10.4vw}
+  .ai__list strong{font-size:7.4vw}
   .ai__list p{font-size:16px}
   #how .h2{font-size:9.4vw;white-space:nowrap}
 }
@@ -233,9 +232,9 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
   </section>
 
   <section id="how" aria-labelledby="how-h">
-    <div class="sec-top"><span>(02) Where I use AI</span><span>LG전자 웹 서비스 운영 · 2023 — Now</span></div>
+    <div class="sec-top"><span>(02) Where I use AI</span><span>LG Electronics web · 2023 — Now</span></div>
     <h2 class="h2" id="how-h">AI at work</h2>
-    <div class="ai__run" aria-hidden="true"><div><span>Claude Code</span><span>Codex</span><span>ChatGPT</span><span>Gemini</span><span>Python</span><span>Selenium</span><span>Claude Code</span><span>Codex</span><span>ChatGPT</span><span>Gemini</span><span>Python</span><span>Selenium</span></div></div>
+    <div class="ai__run" aria-hidden="true"><div><span>Claude Code</span><span>Codex</span><span>ChatGPT</span><span>Gemini</span><span>Python</span><span>Selenium</span><span>Claude Code</span><span>Codex</span><span>ChatGPT</span><span>Gemini</span><span>Python</span><span>Selenium</span><span>Claude Code</span><span>Codex</span><span>ChatGPT</span><span>Gemini</span><span>Python</span><span>Selenium</span><span>Claude Code</span><span>Codex</span><span>ChatGPT</span><span>Gemini</span><span>Python</span><span>Selenium</span></div></div>
     <p class="sr">쓰는 도구: Claude Code, Codex, ChatGPT, Gemini, Python, Selenium</p>
     <ol class="ai__list">
       <li><b>01</b><strong>Typo hunter</strong><p>전 국가 다국어 콘텐츠의 오타를 찾아내는 AI 검수 툴을 개발했습니다.</p></li>
