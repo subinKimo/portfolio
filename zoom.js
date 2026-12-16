@@ -44,7 +44,7 @@ window.fitZoom = (box, img, prev, next) => {
   });
   // drag to move
   let drag = null;
-  box.addEventListener('pointerdown', e => { if (e.button || !box.classList.contains('zm-big')) return; drag = { x: e.clientX, y: e.clientY, l: box.scrollLeft, t: box.scrollTop }; box.classList.add('zm-drag'); box.setPointerCapture(e.pointerId); });
+  box.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button || !box.classList.contains('zm-big')) return; drag = { x: e.clientX, y: e.clientY, l: box.scrollLeft, t: box.scrollTop }; box.classList.add('zm-drag'); box.setPointerCapture(e.pointerId); });
   box.addEventListener('pointermove', e => { if (!drag) return; box.scrollLeft = drag.l - (e.clientX - drag.x); box.scrollTop = drag.t - (e.clientY - drag.y); });
   const end = () => { drag = null; box.classList.remove('zm-drag'); };
   box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
