@@ -79,7 +79,12 @@ a{color:inherit;text-decoration:none}
 @media (max-width:760px){
   html,body{overflow:auto}
   .split{position:static;flex-direction:column;min-height:100svh}
-  .side{flex:none;min-height:calc(50svh - 23px);padding-bottom:var(--pad)}
+  html,body{overflow-x:hidden}
+  /* room at the top for the name bar and the 01 / 02 label, so a short or narrow screen never puts the title over them */
+  .side{flex:none;min-height:calc(50svh - 23px);padding-top:calc(var(--pad) + 64px);padding-bottom:var(--pad);min-width:0}
+  .game.side{padding-top:calc(var(--pad) + 48px)}
+  .web h2{font-size:clamp(48px,15vw,96px)}
+  .game h2{font-size:clamp(28px,9vw,56px)}
   .split:has(.side:hover) .side:not(:hover){flex-grow:0}
   .side__n{top:calc(var(--pad) + 26px)}
   .web .side__n{top:calc(var(--pad) + 30px)}
