@@ -122,6 +122,12 @@ a{color:inherit;text-decoration:none}
   </a>
 </main>
 <div class="or" aria-hidden="true">OR</div>
+<script>
+/* on a phone the lime half grows with its text, so pin OR to where it really ends, not to half the screen */
+(function(){var or=document.querySelector('.or'),web=document.querySelector('.web'),m=matchMedia('(max-width:760px)');
+function place(){or.style.top=m.matches?(web.offsetTop+web.offsetHeight)+'px':''}
+place();addEventListener('resize',place);addEventListener('load',place);if(window.ResizeObserver)new ResizeObserver(place).observe(web)})();
+</script>
 
 <footer class="ticker mono">
   <div class="ticker__run" aria-hidden="true">
