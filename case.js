@@ -33,9 +33,9 @@
   const show = k => { i = (k + set.length) % set.length; const s = set[i].querySelector('img'); img.src = s.dataset.full || s.currentSrc || s.src; img.alt = s.alt; no.textContent = `${i + 1} / ${set.length}`; lb.querySelector('.lb__img').scrollTop = 0; };
   document.querySelectorAll('.shots').forEach(g => {
     const btns = [...g.querySelectorAll('.zoom')];
-    btns.forEach((b, k) => b.addEventListener('click', () => { opener = b; set = btns; show(k); lb.showModal(); document.documentElement.style.overflow = 'hidden'; }));
+    btns.forEach((b, k) => b.addEventListener('click', () => { opener = b; set = btns; show(k); lb.showModal(); document.documentElement.style.overflow = 'hidden'; lb.append(...document.querySelectorAll('body > .cur, body > .cur-lock')); }));
   });
-  lb.addEventListener('close', () => { document.documentElement.style.overflow = ''; opener?.focus({ preventScroll: true }); });
+  lb.addEventListener('close', () => { document.documentElement.style.overflow = ''; document.body.append(...lb.querySelectorAll(':scope > .cur, :scope > .cur-lock')); opener?.focus({ preventScroll: true }); });
   lb.querySelector('.lb__x').addEventListener('click', () => lb.close());
   lb.querySelector('.lb__prev').addEventListener('click', () => show(i - 1));
   lb.querySelector('.lb__next').addEventListener('click', () => show(i + 1));
