@@ -23,7 +23,7 @@ window.fitZoom = (box, img, prev, next) => {
   const refit = () => {
     if (!img.naturalWidth) return;
     const [px, py] = pad();
-    fit = Math.min((box.clientWidth - px) / img.naturalWidth, (box.clientHeight - py) / img.naturalHeight, 1.5);
+    fit = Math.min((box.clientWidth - px) / img.naturalWidth, (box.clientHeight - py) / img.naturalHeight, 1);
     if (fitted) { apply(fit); box.scrollTop = box.scrollLeft = 0; }
   };
   const zoomTo = (ns, cx, cy) => { fitted = false; apply(ns, cx, cy); };
