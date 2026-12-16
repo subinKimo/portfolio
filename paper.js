@@ -7,7 +7,7 @@ const hero = document.querySelector('.hero');
 const cv = document.getElementById('paper');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap;
 
-import { drawPoster } from './poster.js?v=12151808';
+import { drawPoster } from './poster.js?v=12162155';
 
 // wide screens get a landscape sheet, phones and tall screens a portrait one
 const isLand = () => innerWidth > 860 && innerWidth / innerHeight > 1.1;

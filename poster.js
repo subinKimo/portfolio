@@ -41,7 +41,7 @@ export async function drawPoster(F = { family: 'Panchang', weight: 800 }, land =
     g.font = '700 30px "Space Mono"';
     g.fillText('(PORTFOLIO 2026)', M, 100);
     g.textAlign = 'right'; g.fillText('SEOUL', W - M, 100); g.textAlign = 'left';
-    g.fillText('UX/UI DESIGNER — 10 YEARS', M, H - 52);
+    g.fillText('UX/UI DESIGNER', M, H - 52);
     g.textAlign = 'right'; g.fillText('APP / WEB / PUBLISHING', W - M, H - 52); g.textAlign = 'left';
     const L = [['KIM', 1.32, -.1, 'fill'], ['SUBIN', 1.18, -.02, 'fill'], ['UX/UI', .98, .07, 'line'],
                ['DESIGN', 1.3, -.2, 'fill'], ['KIM SUBIN', 1.55, -.12, 'line'], ['SUBIN', 1.18, -.02, 'fill']];
@@ -67,7 +67,7 @@ export async function drawPoster(F = { family: 'Panchang', weight: 800 }, land =
     g.font = '700 30px "Space Mono"';
     g.fillText('(PORTFOLIO 2026)', M, 110);
     g.textAlign = 'right'; g.fillText('SEOUL', W - M, 110); g.textAlign = 'left';
-    g.fillText('UX/UI DESIGNER — 10 YEARS', M, H - 70);
+    g.fillText('UX/UI DESIGNER', M, H - 70);
     g.textAlign = 'right'; g.fillText('APP / WEB / PUBLISHING', W - M, H - 70); g.textAlign = 'left';
 
     // the name: each line wider than the sheet, nudged left or right so it is cut at the edges
