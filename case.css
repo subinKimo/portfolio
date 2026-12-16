@@ -142,6 +142,7 @@ main>.blk:last-child{padding-bottom:clamp(90px,11vw,160px)}
 }
 .shots.pair{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
 .zoom.tall img{aspect-ratio:16/27;object-fit:cover;object-position:50% 0}
+.shots.mob .zoom.tall img{aspect-ratio:375/812}
 @media (max-width:860px){.shots.pair{grid-template-columns:1fr 1fr}.shots.pair .zoom:first-child{grid-column:1/-1}.shots.pair .zoom.tall{grid-column:auto}}
 /* cards in one row share the same height; the dark stage takes the extra space */
 .dsf [data-name="components grid"] > div,.dsf [data-name^="A-4"] > div{align-items:stretch!important}
