@@ -24,3 +24,20 @@
     gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.gal', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .6, invalidateOnRefresh: true } });
   } });
 })();
+
+// screens: click a thumbnail to see it large, arrows to move between screens of the same block
+(() => {
+  const lb = document.querySelector('.lb'); if (!lb) return;
+  const img = lb.querySelector('.lb__img img'), no = lb.querySelector('.lb__no');
+  let set = [], i = 0, opener = null;
+  const show = k => { i = (k + set.length) % set.length; const s = set[i].querySelector('img'); img.src = s.dataset.full || s.currentSrc || s.src; img.alt = s.alt; no.textContent = `${i + 1} / ${set.length}`; lb.querySelector('.lb__img').scrollTop = 0; };
+  document.querySelectorAll('.shots').forEach(g => {
+    const btns = [...g.querySelectorAll('.zoom')];
+    btns.forEach((b, k) => b.addEventListener('click', () => { opener = b; set = btns; show(k); lb.showModal(); document.documentElement.style.overflow = 'hidden'; }));
+  });
+  lb.addEventListener('close', () => { document.documentElement.style.overflow = ''; opener?.focus({ preventScroll: true }); });
+  lb.querySelector('.lb__x').addEventListener('click', () => lb.close());
+  lb.querySelector('.lb__prev').addEventListener('click', () => show(i - 1));
+  lb.querySelector('.lb__next').addEventListener('click', () => show(i + 1));
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(i + 1); if (e.key === 'ArrowLeft') show(i - 1); });
+})();

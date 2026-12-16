@@ -192,6 +192,22 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 .contact h2{clip-path:inset(-20% -100vw 0 -20%);padding-bottom:.04em;white-space:nowrap}
 .contact h2 .cc{display:inline-block}
 @media (max-width:860px){.steps::before{display:none}}
+.peek p:empty{display:none}
+.peek__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--min,300px),1fr));gap:12px;margin-top:24px;align-items:start}
+.peek__grid.phone{--min:150px}
+.peek__grid.one{grid-template-columns:1fr}
+.peek__grid button{all:unset;box-sizing:border-box;display:block;cursor:zoom-in;border:1px solid var(--line2);background:#0A0A0A;border-radius:6px;overflow:hidden;transition:border-color .2s,transform .2s}
+.peek__grid button:hover,.peek__grid button:focus-visible{border-color:var(--lime);transform:translateY(-2px)}
+.peek__grid img{display:block;width:100%;height:auto;max-height:70vh;object-fit:cover;object-position:50% 0}
+.peek__grid.one img{max-height:60vh;object-fit:contain;background:#0A0A0A}
+.peek__view{position:fixed;inset:0;z-index:5;background:rgba(0,0,0,.94);display:flex;flex-direction:column}
+.peek__view[hidden]{display:none}
+.peek__vbar{display:flex;justify-content:space-between;align-items:center;padding:8px clamp(16px,3vw,40px);border-bottom:1px solid var(--line2);font:700 12px var(--mono);letter-spacing:.08em;color:var(--mute2)}
+.peek__vbar button{all:unset;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px;font:700 13px var(--mono);letter-spacing:.08em;color:#F3F2EE;cursor:pointer}
+.peek__vbar button:hover,.peek__vbar button:focus-visible{color:var(--lime)}
+.peek__vimg{flex:1;overflow:auto;overscroll-behavior:contain;padding:clamp(16px,3vw,40px);display:flex;justify-content:center;align-items:flex-start}
+.peek__vimg img{display:block;max-width:min(1400px,100%);height:auto;border-radius:6px}
+
 .peek__img{margin-top:24px;border:1px solid var(--line2);background:#0A0A0A}
 .peek__img img{display:block;width:100%;height:auto;max-height:56vh;object-fit:contain}
 </style>
@@ -222,17 +238,17 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
         <div class="proj__media"><picture><source media="(max-width:860px)" srcset="img/work-lgapps-m.jpg"><img src="img/work-lgapps.jpg" alt="리뉴얼한 LG Apps 웹 스토어 메인 화면" loading="lazy" width="2100" height="900"></picture></div>
         <p>기업 사이트처럼 보이던 앱스토어를 앱을 둘러보는 흐름 중심으로 다시 짰습니다. 기획서부터 디자인, 퍼블리싱까지 맡았습니다.</p>
       </a>
+      <a class="proj" href="case-seller.html">
+        <span class="proj__n">(02)</span><h3>Seller Lounge</h3><span class="proj__y">LG webOS / 2023 — Now</span>
+        <div class="proj__media"><picture><source media="(max-width:860px)" srcset="img/work-seller-m.jpg?v=1216"><img src="img/work-seller.jpg?v=1216" alt="LG Seller Lounge 메인 화면과 모바일 Partner Support 화면" loading="lazy" width="2100" height="900"></picture></div>
+        <p>webOS TV 앱 개발사가 앱을 등록하고 출시 전 검증 서비스를 쓰는 LG전자 웹사이트입니다.</p>
+      </a>
+
       <a class="proj" href="case-dodam.html">
-        <span class="proj__n">(02)</span><h3>Dodam Harang</h3><span class="proj__y">App · Admin / 2023</span>
+        <span class="proj__n">(03)</span><h3>Dodam Harang</h3><span class="proj__y">App · Admin / 2023</span>
         <div class="proj__media"><picture><source media="(max-width:860px)" srcset="img/work-dodam-m.jpg"><img src="img/work-dodam.jpg" alt="도담하랑 시작, 커뮤니티, 프로필, 회원가입 화면" loading="lazy" width="2100" height="900"></picture></div>
         <p>반려생활 공유 커머스 앱입니다. 정보구조부터 화면, 판매자 어드민까지 맡아 오픈했습니다.</p>
-      </a>
-      <a class="proj" href="case-seller.html">
-        <span class="proj__n">(03)</span><h3>Seller Lounge</h3><span class="proj__y">LG webOS / 2025</span>
-        <div class="proj__media"><picture><source media="(max-width:860px)" srcset="img/work-seller-m.jpg"><img src="img/work-seller.jpg" alt="LG Seller Lounge 메인 화면과 모바일 Partner Support 화면" loading="lazy" width="2100" height="900"></picture></div>
-        <p>webOS 앱 개발사가 쓰는 LG Seller Lounge 웹사이트의 화면을 디자인했습니다. 목록과 상세 화면을 PC와 모바일로 설계했습니다.</p>
-      </a>
-    </div>
+      </a>    </div>
   </section>
 
   <section id="how" aria-labelledby="how-h">
@@ -250,7 +266,7 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
   </section>
 
   <section aria-labelledby="more-h">
-    <div class="sec-top"><span>(03) Archive</span><span>06 Works</span></div>
+    <div class="sec-top"><span>(03) Archive</span><span>14 Works</span></div>
     <h2 class="h2" id="more-h">Archive</h2>
     <ul class="more">
       <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="work-petmon.jpg" data-alt="Petmon 사진 확인, 카드 완성 화면과 카드 디자인" data-desc="반려동물 사진 한 장을 AI가 도트 캐릭터로 바꾸고 도감과 카드로 모으는 앱입니다. 기획, UX/UI, AI 프롬프트 설계를 맡았습니다."><span>01</span><span>Petmon</span><span>Side project / AI</span></button></li>
@@ -259,13 +275,22 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
       <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="arc-gaming.jpg" data-alt="보라색 포털이 열리는 LG Gaming Portal 메인 비주얼과 앱 화면" data-desc="게이밍 포털의 메인 컨셉과 비주얼을 만들었습니다."><span>04</span><span>LG Gaming Portal</span><span>Concept / Visual</span></button></li>
       <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="arc-mungsim.jpg" data-alt="멍심 애견유치원 알림장 앱 화면" data-desc="애견유치원 알림장 앱입니다. 설계와 디자인을 맡았습니다."><span>05</span><span>Mungsim</span><span>App / UX·UI</span></button></li>
       <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="arc-package.jpg" data-alt="순수한 간식 파우치와 상자, 연어 파우더 병 패키지" data-desc="캐릭터와 재료 아이콘으로 반려동물 간식 패키지를 만들었습니다."><span>06</span><span>Sunsuhan Treats</span><span>Package</span></button></li>
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="arc-lgoo.jpg" data-alt="LG Radio+, LG Travel+, LG Movies&amp;TV 배너와 브라질 랜딩 페이지 시안" data-desc=""><span>07</span><span>LG O&amp;O</span><span>Landing / Brazil</span></button></li>
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="arc-banners.jpg" data-alt="시즌별 웹 배너 모음" data-desc=""><span>08</span><span>Banners</span><span>Web banner</span></button></li>
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="arc-tvshop.jpg" data-alt="LG Shoptime 화면 Favorites, Alerts, Support, On sale, Chat" data-desc=""><span>09</span><span>LG Shoptime</span><span>Screens</span></button></li>
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="arc-landing.jpg" data-alt="침구와 베개 상세 페이지 디자인" data-desc=""><span>10</span><span>Landing Page</span><span>Page design / Commerce</span></button></li>
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="arc-wellbess.jpg" data-alt="에센셜 오일 쇼핑 앱 화면" data-desc=""><span>11</span><span>Wellbess Group</span><span>App</span></button></li>
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="arc-shop.jpg" data-alt="가구와 소품 쇼핑 앱 화면" data-desc=""><span>12</span><span>Shop App</span><span>Concept</span></button></li>
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="arc-school.jpg" data-alt="학교와 제품을 관리하는 어드민 화면" data-desc=""><span>13</span><span>School Admin</span><span>Web / Admin</span></button></li>
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="arc-si.jpg" data-alt="LS ELECTRIC, SK planet 프로젝트 목록" data-desc=""><span>14</span><span>SI Project</span><span>LS ELECTRIC · SK planet / Web</span></button></li>
     </ul>
   <dialog class="peek" aria-labelledby="peek-h">
     <div class="peek__in">
       <div class="peek__top"><span class="peek__no">(A-01) Archive</span><button type="button" class="peek__x">Close ×</button></div>
       <h3 id="peek-h">Project Name 01</h3>
       <div class="peek__meta">Campaign / Key visual</div>
-      <figure class="peek__img"><img alt="" src="" decoding="async"></figure>
+      <div class="peek__grid"></div>
+      <div class="peek__view" hidden><div class="peek__vbar"><span class="peek__vno">1 / 1</span><span><button type="button" class="peek__vprev" aria-label="이전 화면">←</button><button type="button" class="peek__vnext" aria-label="다음 화면">→</button><button type="button" class="peek__vx">Close ×</button></span></div><div class="peek__vimg"><img alt="" src="" decoding="async"></div></div>
       <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
       <div class="peek__nav"><button type="button" class="peek__prev">← Prev</button><button type="button" class="peek__next">Next →</button></div>
     </div>
@@ -350,10 +375,26 @@ document.querySelectorAll('.h2').forEach(h => {
     dlg.querySelector('.peek__no').textContent = `(A-${n}) Archive`;
     dlg.querySelector('h3').textContent = name;
     dlg.querySelector('.peek__meta').textContent = desc;
-    const b = rows[cur].dataset, fig = dlg.querySelector('.peek__img'), im = fig.querySelector('img');
-    fig.hidden = !b.img; if (b.img) { im.src = 'img/' + b.img; im.alt = b.alt; }
-    dlg.querySelector('.peek p').textContent = b.desc;
+    const b = rows[cur].dataset, grid = dlg.querySelector('.peek__grid');
+    shots = (b.imgs ? b.imgs.split('|') : b.img ? [b.img] : []).map(f => 'img/' + f);
+    grid.className = 'peek__grid' + (shots.length === 1 ? ' one' : '') + (b.kind === 'phone' ? ' phone' : '');
+    grid.replaceChildren(...shots.map((src, k) => {
+      const btn = document.createElement('button'); btn.type = 'button';
+      btn.setAttribute('aria-label', `${name} 화면 ${k + 1} 크게 보기`);
+      const im = document.createElement('img'); im.src = src; im.alt = k === 0 ? (b.alt || '') : ''; im.loading = 'lazy'; im.decoding = 'async';
+      btn.append(im); btn.addEventListener('click', () => view(k)); return btn;
+    }));
+    dlg.querySelector('.peek p').textContent = b.desc || '';
+    dlg.querySelector('.peek__in').scrollTop = 0;
   };
+  // full-size viewer for one screen
+  let shots = [], vi = 0;
+  const vw = dlg.querySelector('.peek__view'), vimg = vw.querySelector('img');
+  const view = k => { vi = (k + shots.length) % shots.length; vimg.src = shots[vi]; vw.querySelector('.peek__vno').textContent = `${vi + 1} / ${shots.length}`; vw.querySelector('.peek__vimg').scrollTop = 0; vw.hidden = false; vw.querySelector('.peek__vx').focus(); };
+  const unview = () => { if (vw.hidden) return false; vw.hidden = true; dlg.querySelectorAll('.peek__grid button')[vi]?.focus(); return true; };
+  vw.querySelector('.peek__vx').addEventListener('click', unview);
+  vw.querySelector('.peek__vprev').addEventListener('click', () => view(vi - 1));
+  vw.querySelector('.peek__vnext').addEventListener('click', () => view(vi + 1));
   // the custom cursor lives in the page; while the preview is open it has to sit in the dialog's top layer
   const moveCursor = into => document.querySelectorAll('.cur, .cur-lock').forEach(c => (into ? dlg : document.body).append(c));
   const lock = on => { document.documentElement.style.overflow = on ? 'hidden' : ''; document.body.style.overflow = on ? 'hidden' : ''; };
@@ -367,9 +408,9 @@ document.querySelectorAll('.h2').forEach(h => {
   dlg.querySelector('.peek__x').addEventListener('click', close);
   dlg.querySelector('.peek__prev').addEventListener('click', () => show(cur - 1));
   dlg.querySelector('.peek__next').addEventListener('click', () => show(cur + 1));
-  dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
+  dlg.addEventListener('cancel', e => { e.preventDefault(); if (!unview()) close(); });
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });   // click on the dark backdrop
-  dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+  dlg.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; if (!vw.hidden) view(vi + d); else show(cur + d); });
 })();
 </script>
 <script src="cursor.js?v=1215184801"></script>
