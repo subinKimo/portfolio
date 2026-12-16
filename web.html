@@ -210,13 +210,46 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 .peek__grid button:hover,.peek__grid button:focus-visible{border-color:var(--lime);transform:translateY(-2px)}
 .peek__grid img{display:block;width:100%;height:auto;max-height:70vh;object-fit:cover;object-position:50% 0}
 .peek__grid.one img{max-height:60vh;object-fit:contain;background:#0A0A0A}
+/* several screens: one sideways row, every card the same size, snaps to each card, arrows above */
+.peek__grid.slide{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin:12px calc(-1*clamp(20px,2.6vw,40px)) 0;padding:4px clamp(20px,2.6vw,40px) 8px;scroll-padding-inline:clamp(20px,2.6vw,40px)}
+.peek__grid.slide::-webkit-scrollbar{display:none}
+.peek__grid.slide{cursor:grab}.peek__grid.slide.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}.peek__grid.slide.dragging>*{pointer-events:none}
+.peek__grid.slide button{flex:none;scroll-snap-align:start;width:min(calc(min(46vh,420px)*var(--ar,1.6)),78%);aspect-ratio:var(--ar,1.6)}
+.peek__grid.slide img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% 0}
+.peek__grid.slide img.whole{object-fit:contain;object-position:50% 50%}
+/* SI archive: the project list set in the site's own type, not a picture */
+.peek__grid.list{display:block}
+.si{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+.si>li{display:grid;grid-template-columns:minmax(180px,1fr) 2fr auto;gap:12px 32px;align-items:start;padding:22px 0;border-bottom:1px solid var(--line2)}
+.si__who span{display:block;font:700 11px var(--mono);letter-spacing:.08em;color:var(--mute2);text-transform:uppercase}
+.si__who strong{display:block;margin-top:6px;font:800 clamp(18px,1.6vw,24px)/1.2 var(--wide);text-transform:uppercase;color:#F3F2EE}
+.si__work{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.7;color:#D9D8D3}
+.si__tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.si__tags span{font:700 11px var(--mono);letter-spacing:.06em;padding:6px 10px;border:1px solid var(--line2);border-radius:999px;color:var(--lime)}
+@media (max-width:860px){.si>li{grid-template-columns:1fr}.si__tags{justify-content:flex-start}}
+.peek__snav{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:24px;font:700 12px var(--mono);letter-spacing:.08em;color:var(--mute2)}
+.peek__snav[hidden]{display:none}
+.peek__snav span{margin-right:8px}
+.peek__snav button{all:unset;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line2);border-radius:50%;color:#fff;font:700 15px var(--mono);cursor:pointer;transition:border-color .2s,color .2s,opacity .2s}
+.peek__snav button:hover,.peek__snav button:focus-visible{border-color:var(--lime);color:var(--lime)}
+.peek__snav button:disabled{opacity:.25;cursor:default;border-color:var(--line2);color:#fff}
+@media (max-width:860px){.peek__grid.slide button{width:min(calc(min(46vh,420px)*var(--ar,1.6)),82%)}}
 .peek__view{position:fixed;inset:0;z-index:5;background:rgba(0,0,0,.94);display:flex;flex-direction:column}
 .peek__view[hidden]{display:none}
+.peek__vimg{padding-bottom:96px!important}
 .peek__vbar{display:flex;justify-content:space-between;align-items:center;padding:8px clamp(16px,3vw,40px);border-bottom:1px solid var(--line2);font:700 12px var(--mono);letter-spacing:.08em;color:var(--mute2)}
 .peek__vbar button{all:unset;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px;font:700 13px var(--mono);letter-spacing:.08em;color:#F3F2EE;cursor:pointer}
 .peek__vbar button:hover,.peek__vbar button:focus-visible{color:var(--lime)}
-.peek__vimg{flex:1;overflow:auto;overscroll-behavior:contain;padding:clamp(16px,3vw,40px);display:flex;justify-content:center;align-items:flex-start}
-.peek__vimg img{display:block;max-width:min(1400px,100%);height:auto;border-radius:6px}
+.peek__vimg{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:clamp(16px,3vw,40px);display:flex}
+.peek__vimg img{display:block;margin:auto;flex:none;max-width:100%;height:auto;border-radius:6px}
+/* zoom controls in the big-screen viewer */
+.zm{position:absolute;left:50%;bottom:clamp(16px,3vh,32px);transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:2px;padding:4px;background:rgba(21,21,21,.88);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.zm button{all:unset;box-sizing:border-box;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;border-radius:999px;font:700 15px var(--mono);letter-spacing:.06em;color:#fff;cursor:pointer;transition:background .2s,color .2s}
+.zm button:hover,.zm button:focus-visible{background:rgba(255,255,255,.08);color:var(--lime)}
+.zm__z{display:flex;align-items:center;margin:0 4px;padding:0 4px;border-left:1px solid rgba(255,255,255,.14);border-right:1px solid rgba(255,255,255,.14)}
+.zm__fit{min-width:64px!important;font-size:12px!important}
+.zm-big{cursor:grab}.zm-big.zm-drag{cursor:grabbing;user-select:none}
+
 
 .peek__img{margin-top:24px;border:1px solid var(--line2);background:#0A0A0A}
 .peek__img img{display:block;width:100%;height:auto;max-height:56vh;object-fit:contain}
@@ -291,20 +324,22 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
       <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="arc-streaming.jpg" data-alt="빨간 선물 상자와 쿠폰이 있는 LG Streaming Week 배너 세 종류" data-desc="캠페인 키비주얼"><span>02</span><span>LG Streaming Week</span><span>Campaign / Key visual</span></button></li>
       <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="arc-gaming.jpg" data-alt="보라색 포털이 열리는 LG Gaming Portal 메인 비주얼과 앱 화면" data-desc="메인 컨셉 · 비주얼"><span>03</span><span>LG Gaming Portal</span><span>Concept / Visual</span></button></li>
       <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="arc-package.jpg" data-alt="순수한 간식 파우치와 상자, 연어 파우더 병 패키지" data-desc="반려동물 간식 패키지"><span>04</span><span>Sunsuhan Treats</span><span>Package</span></button></li>
-      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-imgs="arc/lgoo-01.jpg|arc/lgoo-02.jpg|arc/lgoo-03.jpg|arc/lgoo-04.jpg|arc/lgoo-05.jpg" data-alt="LG Radio+, LG Travel+, LG Movies&amp;TV 배너와 브라질 랜딩 페이지 시안" data-desc="앱 프로모션 배너 · 브라질 랜딩 페이지"><span>05</span><span>LG O&amp;O</span><span>Landing / Brazil</span></button></li>
-      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-imgs="arc/banners-01.jpg|arc/banners-02.jpg|arc/banners-03.jpg|arc/banners-04.jpg|arc/banners-05.jpg|arc/banners-06.jpg|arc/banners-07.jpg|arc/banners-08.jpg|arc/banners-09.jpg|arc/banners-10.jpg|arc/banners-11.jpg|arc/banners-12.jpg|arc/banners-13.jpg|arc/banners-14.jpg|arc/banners-15.jpg|arc/banners-16.jpg|arc/banners-17.jpg" data-alt="시즌별 웹 배너 모음" data-desc="웹 배너"><span>06</span><span>Banners</span><span>Web banner</span></button></li>
-      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-imgs="arc/tvshop-01.jpg|arc/tvshop-02.jpg|arc/tvshop-03.jpg|arc/tvshop-04.jpg|arc/tvshop-05.jpg|arc/tvshop-06.jpg" data-alt="LG Shoptime 화면 Favorites, Alerts, Support, On sale, Chat" data-desc="TV 쇼핑 앱 화면"><span>07</span><span>LG Shoptime</span><span>Screens</span></button></li>
-      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-imgs="arc/landing-01.jpg|arc/landing-02.jpg|arc/landing-03.jpg|arc/landing-04.jpg|arc/landing-05.jpg|arc/landing-06.jpg|arc/landing-07.jpg|arc/landing-08.jpg|arc/landing-09.jpg|arc/landing-10.jpg|arc/landing-11.jpg" data-alt="침구와 베개 상세 페이지 디자인" data-desc="침구 상세 페이지"><span>08</span><span>Landing Page</span><span>Page design / Commerce</span></button></li>
-      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-imgs="arc/wellbess-01.jpg|arc/wellbess-02.jpg|arc/wellbess-03.jpg|arc/wellbess-04.jpg|arc/wellbess-05.jpg|arc/wellbess-06.jpg" data-kind="phone" data-alt="에센셜 오일 쇼핑 앱 화면" data-desc="에센셜 오일 쇼핑 앱"><span>09</span><span>Wellbess Group</span><span>App</span></button></li>
-      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-imgs="arc/shop-01.jpg|arc/shop-02.jpg|arc/shop-03.jpg|arc/shop-04.jpg" data-kind="phone" data-alt="가구와 소품 쇼핑 앱 화면" data-desc="가구 쇼핑 앱 컨셉"><span>10</span><span>Shop App</span><span>Concept</span></button></li>
-      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-imgs="arc/school-01.jpg|arc/school-02.jpg|arc/school-03.jpg" data-alt="학교와 제품을 관리하는 어드민 화면" data-desc="학교 관리 어드민"><span>11</span><span>School Admin</span><span>Web / Admin</span></button></li>
-      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-imgs="arc/si-02.jpg" data-alt="LS ELECTRIC, SK planet 프로젝트 목록" data-desc="기업용 시스템 디자인 · 퍼블리싱"><span>12</span><span>SI Project</span><span>LS ELECTRIC · SK planet / Web</span></button></li>
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-ar="1.124" data-imgs="arc/lgoo-01.jpg|arc/lgoo-02.jpg|arc/lgoo-03.jpg|arc/lgoo-04.jpg|arc/lgoo-05.jpg" data-alt="LG Radio+, LG Travel+, LG Movies&amp;TV 배너와 브라질 랜딩 페이지 시안" data-desc="앱 프로모션 배너 · 브라질 랜딩 페이지"><span>05</span><span>LG O&amp;O</span><span>Landing / Brazil</span></button></li>
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-ar="3.872" data-imgs="arc/banners-01.jpg|arc/banners-02.jpg|arc/banners-03.jpg|arc/banners-04.jpg|arc/banners-05.jpg|arc/banners-06.jpg|arc/banners-07.jpg|arc/banners-08.jpg|arc/banners-09.jpg|arc/banners-10.jpg|arc/banners-11.jpg|arc/banners-12.jpg|arc/banners-13.jpg|arc/banners-14.jpg|arc/banners-15.jpg|arc/banners-16.jpg|arc/banners-17.jpg" data-alt="시즌별 웹 배너 모음" data-desc="웹 배너"><span>06</span><span>Banners</span><span>Web banner</span></button></li>
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-ar="1.778" data-imgs="arc/tvshop-01.jpg|arc/tvshop-02.jpg|arc/tvshop-03.jpg|arc/tvshop-04.jpg|arc/tvshop-05.jpg|arc/tvshop-06.jpg" data-alt="LG Shoptime 화면 Favorites, Alerts, Support, On sale, Chat" data-desc="TV 쇼핑 앱 화면"><span>07</span><span>LG Shoptime</span><span>Screens</span></button></li>
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-ar=".3" data-imgs="arc/landing-01.jpg|arc/landing-02.jpg|arc/landing-03.jpg|arc/landing-04.jpg|arc/landing-05.jpg|arc/landing-06.jpg|arc/landing-07.jpg|arc/landing-08.jpg|arc/landing-09.jpg|arc/landing-10.jpg|arc/landing-11.jpg" data-alt="침구와 베개 상세 페이지 디자인" data-desc="침구 상세 페이지"><span>08</span><span>Landing Page</span><span>Page design / Commerce</span></button></li>
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-ar=".462" data-imgs="arc/wellbess-01.jpg|arc/wellbess-02.jpg|arc/wellbess-03.jpg|arc/wellbess-04.jpg|arc/wellbess-05.jpg|arc/wellbess-06.jpg" data-kind="phone" data-alt="에센셜 오일 쇼핑 앱 화면" data-desc="에센셜 오일 쇼핑 앱"><span>09</span><span>Wellbess Group</span><span>App</span></button></li>
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-ar=".462" data-imgs="arc/shop-01.jpg|arc/shop-02.jpg|arc/shop-03.jpg|arc/shop-04.jpg" data-kind="phone" data-alt="가구와 소품 쇼핑 앱 화면" data-desc="가구 쇼핑 앱 컨셉"><span>10</span><span>Shop App</span><span>Concept</span></button></li>
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-ar="1.776" data-imgs="arc/school-01.jpg|arc/school-02.jpg|arc/school-03.jpg" data-alt="학교와 제품을 관리하는 어드민 화면" data-desc="학교 관리 어드민"><span>11</span><span>School Admin</span><span>Web / Admin</span></button></li>
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-tpl="arc-si" data-desc="기업용 시스템 디자인 · 퍼블리싱"><span>12</span><span>SI / SM Project</span><span>LS ELECTRIC · SK planet / Web</span></button></li>
     </ul>
   <dialog class="peek" aria-labelledby="peek-h">
     <div class="peek__in">
       <div class="peek__top"><span class="peek__no">(A-01) Archive</span><button type="button" class="peek__x">Close ×</button></div>
       <h3 id="peek-h">Project Name 01</h3>
       <div class="peek__meta">Campaign / Key visual</div>
+      <div class="peek__snav" hidden><span aria-live="polite"></span><button type="button" aria-label="이전 화면들">←</button><button type="button" aria-label="다음 화면들">→</button></div>
+      <template id="arc-si"><ol class="si"><li><div class="si__who"><span>LS ELECTRIC</span><strong>Smart MV</strong></div><ul class="si__work"><li>이벤트 알람 페이지 디자인 · 퍼블리싱</li><li>시계열 데이터 분석 페이지 퍼블리싱</li><li>대시보드 아이템 추가 (날씨 · 이벤트)</li></ul><div class="si__tags"><span>Design</span><span>Publishing</span></div></li><li><div class="si__who"><span>LS ELECTRIC</span><strong>LIPS</strong></div><ul class="si__work"><li>사용자 메뉴 페이지 디자인 · 퍼블리싱</li><li>대시보드 · 알람 이벤트 페이지 퍼블리싱</li><li>기존 페이지 버그 수정 · 유지보수</li></ul><div class="si__tags"><span>Design</span><span>Publishing</span><span>Maintenance</span></div></li><li><div class="si__who"><span>LS ELECTRIC</span><strong>Edge Hub</strong></div><ul class="si__work"><li>IoT 관리 페이지 디자인 · 퍼블리싱</li></ul><div class="si__tags"><span>Design</span><span>Publishing</span><span>Maintenance</span></div></li><li><div class="si__who"><span>LS ELECTRIC</span><strong>인천공항 전기차 충전</strong></div><ul class="si__work"><li>전기차 충전 통합 시스템 퍼블리싱</li></ul><div class="si__tags"><span>Publishing</span></div></li><li><div class="si__who"><span>SK planet</span><strong>IPMS</strong></div><ul class="si__work"><li>내부 메일링 시스템 디자인 · 퍼블리싱</li></ul><div class="si__tags"><span>Design</span><span>Publishing</span><span>Maintenance</span></div></li></ol></template>
       <div class="peek__grid"></div>
       <div class="peek__view" hidden><div class="peek__vbar"><span class="peek__vno">1 / 1</span><span><button type="button" class="peek__vprev" aria-label="이전 화면">←</button><button type="button" class="peek__vnext" aria-label="다음 화면">→</button><button type="button" class="peek__vx">Close ×</button></span></div><div class="peek__vimg"><img alt="" src="" decoding="async"></div></div>
       <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -379,6 +414,7 @@ document.querySelectorAll('.h2').forEach(h => {
   walk(h);
 });
 </script>
+<script src="zoom.js?v=3"></script>
 <script>
 // archive preview
 (() => {
@@ -393,20 +429,44 @@ document.querySelectorAll('.h2').forEach(h => {
     dlg.querySelector('.peek__meta').textContent = desc;
     const b = rows[cur].dataset, grid = dlg.querySelector('.peek__grid');
     shots = (b.imgs ? b.imgs.split('|') : b.img ? [b.img] : []).map(f => 'img/' + f);
-    grid.className = 'peek__grid' + (shots.length === 1 ? ' one' : '') + (b.kind === 'phone' ? ' phone' : '');
+    if (b.tpl) { shots = []; grid.className = 'peek__grid list'; grid.replaceChildren(document.getElementById(b.tpl).content.cloneNode(true)); dlg.querySelector('.peek p').textContent = b.desc || ''; dlg.querySelector('.peek__in').scrollTop = 0; requestAnimationFrame(snavUpdate); return; }
+    grid.className = 'peek__grid' + (shots.length === 1 ? ' one' : ' slide');
+    grid.style.setProperty('--ar', b.ar || (b.kind === 'phone' ? .462 : 1.6));
     grid.replaceChildren(...shots.map((src, k) => {
       const btn = document.createElement('button'); btn.type = 'button';
       btn.setAttribute('aria-label', `${name} 화면 ${k + 1} 크게 보기`);
       const im = document.createElement('img'); im.src = src; im.alt = k === 0 ? (b.alt || '') : ''; im.loading = 'lazy'; im.decoding = 'async';
+      // a picture much taller or wider than the card shows whole instead of being cut
+      const ar = +grid.style.getPropertyValue('--ar'); im.addEventListener('load', () => { const r = im.naturalWidth / im.naturalHeight / ar; im.classList.toggle('whole', r < .75 || r > 1.05); }, { once: true });
       btn.append(im); btn.addEventListener('click', () => view(k)); return btn;
     }));
     dlg.querySelector('.peek p').textContent = b.desc || '';
     dlg.querySelector('.peek__in').scrollTop = 0;
+    grid.scrollLeft = 0; requestAnimationFrame(snavUpdate);
   };
+  // arrows and count for the sideways row
+  const grid0 = dlg.querySelector('.peek__grid'), snav = dlg.querySelector('.peek__snav');
+  const [scount, sprev, snext] = [snav.querySelector('span'), ...snav.querySelectorAll('button')];
+  const sstep = () => Math.max(grid0.firstElementChild?.offsetWidth || 0, grid0.clientWidth * .8);
+  sprev.addEventListener('click', () => grid0.scrollBy({ left: -sstep(), behavior: 'smooth' }));
+  snext.addEventListener('click', () => grid0.scrollBy({ left: sstep(), behavior: 'smooth' }));
+  function snavUpdate(){
+    const items = [...grid0.children], max = grid0.scrollWidth - grid0.clientWidth;
+    snav.hidden = !grid0.classList.contains('slide') || max <= 2; if (snav.hidden) return;
+    sprev.disabled = grid0.scrollLeft <= 2; snext.disabled = grid0.scrollLeft >= max - 2;
+    const box = grid0.getBoundingClientRect();
+    const seen = items.filter(it => { const r = it.getBoundingClientRect(); return r.right > box.left + 8 && r.left < box.right - 8; });
+    const a = items.indexOf(seen[0]) + 1, z = items.indexOf(seen[seen.length - 1]) + 1;
+    scount.textContent = seen.length ? (a === z ? `${a} / ${items.length}` : `${a}–${z} / ${items.length}`) : '';
+  }
+  window.dragScroll?.(grid0);
+  grid0.addEventListener('scroll', snavUpdate, { passive: true });
+  addEventListener('resize', snavUpdate);
   // full-size viewer for one screen
   let shots = [], vi = 0;
   const vw = dlg.querySelector('.peek__view'), vimg = vw.querySelector('img');
-  const view = k => { vi = (k + shots.length) % shots.length; vimg.src = shots[vi]; vw.querySelector('.peek__vno').textContent = `${vi + 1} / ${shots.length}`; vw.querySelector('.peek__vimg').scrollTop = 0; vw.hidden = false; vw.querySelector('.peek__vx').focus(); };
+  const vzm = window.fitZoom?.(vw.querySelector('.peek__vimg'), vimg, vw.querySelector('.peek__vprev'), vw.querySelector('.peek__vnext'));
+  const view = k => { vi = (k + shots.length) % shots.length; vimg.src = shots[vi]; vw.querySelector('.peek__vno').textContent = `${vi + 1} / ${shots.length}`; vw.querySelector('.peek__vimg').scrollTop = 0; vw.hidden = false; vzm?.refit(); vw.querySelector('.peek__vx').focus(); };
   const unview = () => { if (vw.hidden) return false; vw.hidden = true; dlg.querySelectorAll('.peek__grid button')[vi]?.focus(); return true; };
   vw.querySelector('.peek__vx').addEventListener('click', unview);
   vw.querySelector('.peek__vprev').addEventListener('click', () => view(vi - 1));

@@ -30,7 +30,8 @@
   const lb = document.querySelector('.lb'); if (!lb) return;
   const img = lb.querySelector('.lb__img img'), no = lb.querySelector('.lb__no');
   let set = [], i = 0, opener = null;
-  const show = k => { i = (k + set.length) % set.length; const s = set[i].querySelector('img'); img.src = s.dataset.full || s.currentSrc || s.src; img.alt = s.alt; no.textContent = `${i + 1} / ${set.length}`; lb.querySelector('.lb__img').scrollTop = 0; };
+  const show = k => { i = (k + set.length) % set.length; const s = set[i].querySelector('img'); img.src = s.dataset.full || s.src; img.alt = s.alt; no.textContent = `${i + 1} / ${set.length}`; lb.querySelector('.lb__img').scrollTop = 0; zm?.refit(); };
+  const zm = window.fitZoom?.(lb.querySelector('.lb__img'), img, lb.querySelector('.lb__prev'), lb.querySelector('.lb__next'));
   document.querySelectorAll('.shots').forEach(g => {
     const btns = [...g.querySelectorAll('.zoom')];
     btns.forEach((b, k) => b.addEventListener('click', () => { opener = b; set = btns; show(k); lb.showModal(); document.documentElement.style.overflow = 'hidden'; lb.append(...document.querySelectorAll('body > .cur, body > .cur-lock')); }));
@@ -62,6 +63,7 @@
       count.textContent = seen.length ? (a === b ? `${a} / ${items.length}` : `${a}–${b} / ${items.length}`) : '';
       nav.hidden = max <= 2;
     };
+    window.dragScroll?.(row);
     row.addEventListener('scroll', update, { passive: true });
     addEventListener('resize', update);
     row.querySelectorAll('img').forEach(i => i.complete || i.addEventListener('load', update, { once: true }));

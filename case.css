@@ -121,12 +121,21 @@ main>.blk:last-child{padding-bottom:clamp(90px,11vw,160px)}
 .zoom img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:0 0}
 .lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(0,0,0,.95);color:var(--ink)}
 .lb[open]{display:flex;flex-direction:column}
+.lb__img{padding-bottom:96px!important}
 .lb::backdrop{background:transparent}
 .lb__bar{display:flex;justify-content:space-between;align-items:center;padding:6px var(--pad);border-bottom:1px solid var(--line);font:700 12px var(--mono);letter-spacing:.08em;color:var(--mute)}
 .lb__bar button{all:unset;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px;font:700 13px var(--mono);letter-spacing:.08em;color:#fff;cursor:pointer}
 .lb__bar button:hover,.lb__bar button:focus-visible{color:var(--lime)}
-.lb__img{flex:1;overflow:auto;overscroll-behavior:contain;padding:clamp(16px,3vw,40px);display:flex;justify-content:center;align-items:flex-start}
-.lb__img img{display:block;max-width:min(1500px,100%);height:auto;border-radius:6px}
+.lb__img{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:clamp(16px,3vw,40px);display:flex}
+.lb__img img{display:block;margin:auto;flex:none;max-width:100%;height:auto;border-radius:6px}
+/* zoom controls in the big-screen viewer */
+.zm{position:absolute;left:50%;bottom:clamp(16px,3vh,32px);transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:2px;padding:4px;background:rgba(21,21,21,.88);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.zm button{all:unset;box-sizing:border-box;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;border-radius:999px;font:700 15px var(--mono);letter-spacing:.06em;color:#fff;cursor:pointer;transition:background .2s,color .2s}
+.zm button:hover,.zm button:focus-visible{background:rgba(255,255,255,.08);color:var(--lime)}
+.zm__z{display:flex;align-items:center;margin:0 4px;padding:0 4px;border-left:1px solid rgba(255,255,255,.14);border-right:1px solid rgba(255,255,255,.14)}
+.zm__fit{min-width:64px!important;font-size:12px!important}
+.zm-big{cursor:grab}.zm-big.zm-drag{cursor:grabbing;user-select:none}
+
 
 /* design system: built from the Figma guide (256:5836) */
 .dsf img{max-width:none}
@@ -262,6 +271,7 @@ main{overflow-x:clip}
 /* screens as a sideways slide row: runs edge to edge, snaps to each screen, arrows above on the right */
 .shots.slide{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:48px calc(-1*var(--pad)) 0;padding:4px var(--pad) 8px;scroll-padding-inline:var(--pad);overscroll-behavior-x:contain}
 .shots.slide::-webkit-scrollbar{display:none}
+.shots.slide{cursor:grab}.shots.slide.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}.shots.slide.dragging>*{pointer-events:none}
 .shots.slide>.zoom{flex:none;width:clamp(300px,40vw,620px);scroll-snap-align:start}
 .shots.slide>.zoom.tall{width:clamp(160px,15vw,240px)}
 .slide-nav{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:40px;font:700 12px var(--mono);letter-spacing:.08em;color:var(--mute)}
