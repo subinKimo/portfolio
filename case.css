@@ -211,9 +211,9 @@ main{overflow-x:clip}
 .dsimg{display:block;width:100%}
 .dsimg img{display:block;width:100%;height:auto}
 .dsimg--cover{margin-top:48px}
-.dsimg--a2{margin-top:72px}
+.dsimg--a2{margin-top:0}
 .dsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;width:100%;margin-top:40px}
-@media (max-width:860px){.dsgrid{grid-template-columns:minmax(0,1fr);gap:16px}.dsimg--cover{margin-top:32px}.dsimg--a2{margin-top:48px}}
+@media (max-width:860px){.dsgrid{grid-template-columns:minmax(0,1fr);gap:16px}.dsimg--cover{margin-top:32px}}
 /* A-3 layout diagram: stacked on phones */
 @media (max-width:860px){
   .dsf [data-name="diagram"]{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:47px auto auto 24px 16px auto auto auto auto 18px 16px;height:auto!important}
