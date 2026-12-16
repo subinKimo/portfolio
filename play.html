@@ -209,7 +209,10 @@ kbd.k{display:inline-block;min-width:28px;padding:3px 7px;border:1px solid #444;
 .zm-big{cursor:grab}.zm-big.zm-drag{cursor:grabbing;user-select:none}
 .log__media.row{grid-template-columns:repeat(3,1fr)}
 /* several screens: every card the same shape, a tall page shows from its top */
-.log__media.row img{aspect-ratio:4/3;height:auto;object-fit:cover;object-position:50% 0;background:#fff}
+.log__media.row img{aspect-ratio:var(--ar,4/3);height:auto;object-fit:cover;object-position:50% 0;background:#fff}
+.log__media.row img.whole{object-fit:contain;object-position:50% 50%;background:#0d0d0d}
+.log__media.row.wide3{grid-template-columns:repeat(2,1fr)}
+.log__media.row.tall3{grid-template-columns:repeat(4,1fr)}
 /* a single picture fills the whole panel height, shown whole; several stack at full width */
 /* one wide picture: it goes on top across the whole log, the text sits under it in two columns */
 @media (min-width:861px){
@@ -383,27 +386,45 @@ const AI_LOG = [
 const ARCHIVE_LOG = [
   { label:'Briefing', title:'Archive',
     text:[],
-    points:[['ThinQ 26°', 'KEA × LG ThinQ · Event'], ['LG Streaming Week', 'Campaign · Key visual'], ['LG Gaming Portal', 'Concept · Visual'], ['Sunsuhan Treats', 'Package'], ['Earlier work', 'SK planet, LS ELECTRIC 시스템']] },
+    points:[['ThinQ 26°', 'KEA × LG ThinQ · Event'], ['LG Streaming Week', 'Campaign · Key visual'], ['LG Gaming Portal', 'Concept · Visual'], ['Sunsuhan Treats', 'Package'], ['LG O&O', 'Landing · Brazil'], ['Banners', 'webOS banner'], ['LG Shoptime', 'Screens'], ['Wellbess Group', 'App'], ['Shop App', 'Concept'], ['Uniform Sales Admin', 'Web · Admin'], ['SI / SM Project', 'LS ELECTRIC · SK planet · Web']] },
   { label:'01 · Event', title:'ThinQ 26°',
     text:['모바일 이벤트 페이지'],
     imgs:[{ src:'img/work-thinq.jpg', alt:'ThinQ 26도 챌린지 시즌2 키비주얼, 참여 방법, 경품 화면' }] },
-  { label:'02 · Campaign', title:'LG Streaming Week',
+  { label:'02 · Key visual', title:'LG Streaming Week',
     text:['캠페인 키비주얼'],
     imgs:[{ src:'img/arc-streaming.jpg', alt:'빨간 선물 상자와 쿠폰이 있는 LG Streaming Week 배너 세 종류' }] },
-  { label:'03 · Concept', title:'LG Gaming Portal',
+  { label:'03 · Visual', title:'LG Gaming Portal',
     text:['메인 컨셉 · 비주얼'],
     imgs:[{ src:'img/arc-gaming.jpg', alt:'보라색 포털이 열리는 LG Gaming Portal 메인 비주얼과 앱 화면' }] },
   { label:'04 · Package', title:'Sunsuhan Treats',
     text:['반려동물 간식 패키지'],
     imgs:[{ src:'img/arc-package.jpg', alt:'순수한 간식 파우치와 상자, 연어 파우더 병 패키지' }] },
-  { label:'05 · Earlier', title:'Systems & dashboards',
-    text:['기업용 시스템 디자인 · 퍼블리싱'],
+  { label:'05 · Landing', title:'LG O&O', ar:1.124,
+    text:['앱 프로모션 배너 · 브라질 랜딩 페이지'],
+    imgs:[{ src:'img/arc/lgoo-01.jpg', alt:'LG Radio+, LG Travel+, LG Movies&TV 배너와 브라질 랜딩 페이지 시안' }, { src:'img/arc/lgoo-02.jpg', alt:'' }, { src:'img/arc/lgoo-03.jpg', alt:'' }, { src:'img/arc/lgoo-04.jpg', alt:'' }, { src:'img/arc/lgoo-05.jpg', alt:'' }] },
+  { label:'06 · webOS banner', title:'Banners', ar:3.872,
+    text:['webOS 배너'],
+    imgs:[{ src:'img/arc/banners-01.jpg', alt:'시즌별 webOS 배너 모음' }, { src:'img/arc/banners-02.jpg', alt:'' }, { src:'img/arc/banners-03.jpg', alt:'' }, { src:'img/arc/banners-04.jpg', alt:'' }, { src:'img/arc/banners-05.jpg', alt:'' }, { src:'img/arc/banners-06.jpg', alt:'' }, { src:'img/arc/banners-07.jpg', alt:'' }, { src:'img/arc/banners-08.jpg', alt:'' }, { src:'img/arc/banners-09.jpg', alt:'' }, { src:'img/arc/banners-10.jpg', alt:'' }, { src:'img/arc/banners-11.jpg', alt:'' }, { src:'img/arc/banners-12.jpg', alt:'' }, { src:'img/arc/banners-13.jpg', alt:'' }, { src:'img/arc/banners-14.jpg', alt:'' }, { src:'img/arc/banners-15.jpg', alt:'' }, { src:'img/arc/banners-16.jpg', alt:'' }, { src:'img/arc/banners-17.jpg', alt:'' }] },
+  { label:'07 · Screens', title:'LG Shoptime', ar:1.778,
+    text:['TV 쇼핑 앱 화면'],
+    imgs:[{ src:'img/arc/tvshop-01.jpg', alt:'LG Shoptime 화면 Favorites, Alerts, Support, On sale, Chat' }, { src:'img/arc/tvshop-02.jpg', alt:'' }, { src:'img/arc/tvshop-03.jpg', alt:'' }, { src:'img/arc/tvshop-04.jpg', alt:'' }, { src:'img/arc/tvshop-05.jpg', alt:'' }, { src:'img/arc/tvshop-06.jpg', alt:'' }] },
+  { label:'08 · App', title:'Wellbess Group', ar:.462,
+    text:['웰니스 그룹 사내 쇼핑몰 앱'],
+    imgs:[{ src:'img/arc/wellbess-01.jpg', alt:'웰니스 그룹 사내 쇼핑몰 앱 화면' }, { src:'img/arc/wellbess-02.jpg', alt:'' }, { src:'img/arc/wellbess-03.jpg', alt:'' }, { src:'img/arc/wellbess-04.jpg', alt:'' }, { src:'img/arc/wellbess-05.jpg', alt:'' }, { src:'img/arc/wellbess-06.jpg', alt:'' }] },
+  { label:'09 · Concept', title:'Shop App', ar:.462,
+    text:['가구 쇼핑 앱 컨셉'],
+    imgs:[{ src:'img/arc/shop-01.jpg', alt:'가구와 소품 쇼핑 앱 화면' }, { src:'img/arc/shop-02.jpg', alt:'' }, { src:'img/arc/shop-03.jpg', alt:'' }, { src:'img/arc/shop-04.jpg', alt:'' }] },
+  { label:'10 · Admin', title:'Uniform Sales Admin', ar:1.776,
+    text:['교복 판매 시스템 어드민'],
+    imgs:[{ src:'img/arc/school-01.jpg', alt:'교복 판매 시스템 어드민 화면' }, { src:'img/arc/school-02.jpg', alt:'' }, { src:'img/arc/school-03.jpg', alt:'' }] },
+  { label:'11 · SI / SM', title:'SI / SM Project',
+    text:[],
     points:[
-      ['SK planet IPMS', '내부 메일링 시스템 디자인과 퍼블리싱, 유지보수'],
-      ['LS ELECTRIC Smart MV', '위젯 대시보드, 이벤트 알람, 시계열 데이터 분석 페이지'],
-      ['LS ELECTRIC 충전 시스템', '인천공항 전기차 충전 통합 시스템 퍼블리싱'],
-      ['LS ELECTRIC Edge Hub', 'IoT 관리 페이지 디자인과 퍼블리싱'],
-      ['FMES', '자사 스마트팩토리 서비스 디자인과 퍼블리싱'] ] },
+      ['Smart MV · SM', 'LS ELECTRIC · 이벤트 알람 페이지 디자인 · 퍼블리싱, 시계열 데이터 분석 페이지 퍼블리싱, 대시보드 아이템 추가'],
+      ['LIPS · SM', 'LS ELECTRIC · 사용자 메뉴 페이지 디자인 · 퍼블리싱, 대시보드 · 알람 이벤트 페이지 퍼블리싱, 버그 수정 · 유지보수'],
+      ['Edge Hub · SM', 'LS ELECTRIC · IoT 관리 페이지 디자인 · 퍼블리싱'],
+      ['Incheon Airport EV Charging · SI', 'LS ELECTRIC · 전기차 충전 통합 시스템 퍼블리싱'],
+      ['IPMS · SM', 'SK planet · 내부 메일링 시스템 디자인 · 퍼블리싱'] ] },
 ];
 const CAMPS = [
   { no:'00', name:'Base Camp', sub:'UX/UI Designer', text:'기획부터 디자인, 퍼블리싱까지 웹과 앱을 만듭니다.',
@@ -1058,6 +1079,7 @@ function renderLog(){
     (p.nums?.length ? `<div class="stat">${p.nums.map(([a, b]) => `<div><span>${esc(a)}</span><i data-w="${parseFloat(b) || 100}"></i><em>${esc(b)}</em></div>`).join('')}</div>` : '');
   requestAnimationFrame(() => requestAnimationFrame(() => $('#logExtra').querySelectorAll('.stat i').forEach(el => el.style.width = el.dataset.w + '%')));
   const media = $('#logMedia'), imgs = p.imgs || [];
+  media.style.setProperty('--ar', p.ar || 4 / 3); media.classList.toggle('wide3', (p.ar || 0) > 2.5); media.classList.toggle('tall3', !!p.ar && p.ar < .7);
   media.classList.toggle('row', imgs.length >= 4); media.classList.toggle('one', imgs.length === 1); media.classList.toggle('set', imgs.length === 2 || imgs.length === 3);
   document.querySelector('.log__body').classList.toggle('solo', !imgs.length);   // text-only pages use the full width
   const tag = m => `<img src="${esc(m.src)}" alt="${esc(m.alt)}">`;
@@ -1065,6 +1087,8 @@ function renderLog(){
     // a set: one big picture with thumbnails to switch (phones get them stacked instead)
     ? `<img class="big" src="${esc(imgs[0].src)}" alt="${esc(imgs[0].alt)}"><div class="thumbs">${imgs.map((m, k) => `<button type="button" aria-label="${k + 1}번째 이미지 보기" aria-current="${k === 0}" data-k="${k}">${tag(m)}</button>`).join('')}</div><div class="all">${imgs.map(tag).join('')}</div>`
     : imgs.map(tag).join('');
+  // a picture much taller or wider than its card shows whole instead of being cut
+  if (p.ar && imgs.length >= 4) media.querySelectorAll('img').forEach(im => im.addEventListener('load', () => { const r = im.naturalWidth / im.naturalHeight / p.ar; im.classList.toggle('whole', r < .75 || r > 1.05); }, { once: true }));
   const body = document.querySelector('.log__body'); body.classList.remove('wide', 'tall');
   if (imgs.length === 2 || imgs.length === 3) body.classList.add('wide', 'tall');   // a set of pictures takes the top, the text goes under
   if (imgs.length === 1){   // a wide single picture gets the top of the log
