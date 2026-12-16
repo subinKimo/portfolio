@@ -137,7 +137,7 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 .peek{position:fixed;inset:0;margin:auto;padding:0;border:0;outline:none;background:transparent;color:#F3F2EE;width:min(1080px,92vw);height:fit-content;max-width:none;max-height:none;overflow:visible}
 .peek:focus,.peek:focus-visible{outline:none}
 .peek::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(14px) brightness(.6)}
-.peek__in{position:relative;outline:none;overscroll-behavior:contain;background:#151515;border:1px solid var(--lime);padding:clamp(20px,2.6vw,40px);max-height:88vh;overflow-y:auto;overflow-x:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.peek__in{position:relative;outline:none;overscroll-behavior:contain;background:#151515;border:1px solid var(--lime);padding:clamp(20px,2.6vw,40px);max-height:88vh;max-height:88dvh;overflow-y:auto;overflow-x:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .peek[open] .peek__in{animation:peek-in .55s cubic-bezier(.2,.8,.2,1)}
 .peek.closing .peek__in{animation:peek-out .3s cubic-bezier(.6,0,.8,.4) forwards}
 @keyframes peek-in{from{clip-path:inset(50% 0 50% 0);transform:rotate(-1.5deg) scale(.96)}to{clip-path:inset(0);transform:none}}
@@ -208,8 +208,8 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 .peek__grid.one{grid-template-columns:1fr}
 .peek__grid button{all:unset;box-sizing:border-box;display:block;cursor:zoom-in;border:1px solid var(--line2);background:#0A0A0A;border-radius:6px;overflow:hidden;transition:border-color .2s,transform .2s}
 .peek__grid button:hover,.peek__grid button:focus-visible{border-color:var(--lime);transform:translateY(-2px)}
-.peek__grid img{display:block;width:100%;height:auto;max-height:70vh;object-fit:cover;object-position:50% 0}
-.peek__grid.one img{max-height:60vh;object-fit:contain;background:#0A0A0A}
+.peek__grid img{display:block;width:100%;height:auto;max-height:70vh;max-height:70dvh;object-fit:cover;object-position:50% 0}
+.peek__grid.one img{max-height:60vh;max-height:60dvh;object-fit:contain;background:#0A0A0A}
 /* several screens: one sideways row, every card the same size, snaps to each card, arrows above */
 .peek__grid.slide{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin:12px calc(-1*clamp(20px,2.6vw,40px)) 0;padding:4px clamp(20px,2.6vw,40px) 8px;scroll-padding-inline:clamp(20px,2.6vw,40px)}
 .peek__grid.slide::-webkit-scrollbar{display:none}
