@@ -258,3 +258,16 @@ main{overflow-x:clip}
 .dsgrid .dsimg--full{grid-column:1/-1}
 .dsstack{display:flex;flex-direction:column;gap:56px;margin-top:40px}
 @media (max-width:860px){.shots.mob{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.shots.two{grid-template-columns:1fr}.dsstack{gap:32px}}
+
+/* screens as a sideways slide row: runs edge to edge, snaps to each screen, arrows above on the right */
+.shots.slide{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:48px calc(-1*var(--pad)) 0;padding:4px var(--pad) 8px;scroll-padding-inline:var(--pad);overscroll-behavior-x:contain}
+.shots.slide::-webkit-scrollbar{display:none}
+.shots.slide>.zoom{flex:none;width:clamp(300px,40vw,620px);scroll-snap-align:start}
+.shots.slide>.zoom.tall{width:clamp(160px,15vw,240px)}
+.slide-nav{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:40px;font:700 12px var(--mono);letter-spacing:.08em;color:var(--mute)}
+.slide-nav+.shots.slide{margin-top:12px}
+.slide-nav span{margin-right:8px}
+.slide-nav button{all:unset;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;color:#fff;font:700 15px var(--mono);cursor:pointer;transition:border-color .2s,color .2s,opacity .2s}
+.slide-nav button:hover,.slide-nav button:focus-visible{border-color:var(--lime);color:var(--lime)}
+.slide-nav button:disabled{opacity:.25;cursor:default;border-color:var(--line);color:#fff}
+@media (max-width:860px){.shots.slide{gap:12px}.shots.slide>.zoom{width:82vw}.shots.slide>.zoom.tall{width:42vw}}

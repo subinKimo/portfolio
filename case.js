@@ -41,3 +41,30 @@
   lb.querySelector('.lb__next').addEventListener('click', () => show(i + 1));
   lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(i + 1); if (e.key === 'ArrowLeft') show(i - 1); });
 })();
+
+// slide rows of screens: arrows scroll by most of a view, a count shows where you are, arrows dim at the ends
+(() => {
+  document.querySelectorAll('.shots.slide').forEach(row => {
+    const items = [...row.querySelectorAll('.zoom')];
+    const nav = document.createElement('div'); nav.className = 'slide-nav';
+    nav.innerHTML = `<span aria-live="polite"></span><button type="button" aria-label="이전 화면들">←</button><button type="button" aria-label="다음 화면들">→</button>`;
+    row.before(nav);
+    const [count, prev, next] = [nav.querySelector('span'), ...nav.querySelectorAll('button')];
+    const step = () => Math.max(items[0].offsetWidth, row.clientWidth * .8);
+    prev.addEventListener('click', () => row.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => row.scrollBy({ left: step(), behavior: 'smooth' }));
+    const update = () => {
+      const max = row.scrollWidth - row.clientWidth;
+      prev.disabled = row.scrollLeft <= 2; next.disabled = row.scrollLeft >= max - 2;
+      const box = row.getBoundingClientRect();
+      const seen = items.filter(it => { const r = it.getBoundingClientRect(); return r.right > box.left + 8 && r.left < box.right - 8; });
+      const a = items.indexOf(seen[0]) + 1, b = items.indexOf(seen[seen.length - 1]) + 1;
+      count.textContent = seen.length ? (a === b ? `${a} / ${items.length}` : `${a}–${b} / ${items.length}`) : '';
+      nav.hidden = max <= 2;
+    };
+    row.addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    row.querySelectorAll('img').forEach(i => i.complete || i.addEventListener('load', update, { once: true }));
+    update();
+  });
+})();
