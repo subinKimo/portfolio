@@ -81,12 +81,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .row--dim{opacity:.4}
 .ats__hint{font:400 clamp(11px,1.55cqw,16px)/1.2 var(--mono);letter-spacing:.08em;color:var(--mute);text-transform:uppercase;margin-top:1cqw}
 @container (max-width:520px){.row__meta--date,.ats__hint,.ats li:nth-child(n+4){display:none}.row{grid-template-columns:1fr auto;padding:1.9cqw 1.2cqw 1.9cqw 4.8cqw}.ats{padding:3.4cqw 5cqw}}
+@container (max-width:420px){.ats li:nth-child(n+3){display:none}.toast{width:44cqw;padding:2.2cqw 2.6cqw}.toast b{font-size:3cqw}.toast small{font-size:2.6cqw}}
 @keyframes blink{50%{opacity:0}}
 
 /* CRT switching on, right before the site */
 .crt{position:absolute;inset:0;z-index:7;background:#000;opacity:0;pointer-events:none}
 .crt i{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#F8FFE0;box-shadow:0 0 18px var(--lime),0 0 40px var(--lime);transform:scaleX(0)}
-.crt.on{opacity:1;transition:opacity .5s}
+.crt.on{opacity:1;transition:opacity .15s}
+.crt.on i{animation:crt .7s cubic-bezier(.7,0,.3,1) forwards}
 @keyframes crt{0%{transform:scaleX(0)}45%{transform:scaleX(1);height:2px;opacity:1}75%{height:100%;top:0;margin-top:0;opacity:.9}100%{height:100%;top:0;margin-top:0;opacity:0;transform:scaleX(1)}}
 
 /* ---------- film on top of everything ---------- */
@@ -144,7 +146,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <p class="ats__hint">▶ Open the new application</p>
   </section>
 
-  <div class="crt" id="crt"></div>
+  <div class="crt" id="crt"><i></i></div>
 </main>
 
 <div class="fx" aria-hidden="true"><div class="grain"></div><div class="lines"></div><div class="track"></div><div class="vig"></div></div>
@@ -169,7 +171,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   const cover = () => Math.max(innerWidth / IW, innerHeight / IH) * 1.03;
   const natural = i => { const c = cover(), s = SCR[i]; return {x: innerWidth / 2 + (s.x + s.w / 2 - IW / 2) * c, y: innerHeight / 2 + (s.y + s.h / 2 - IH / 2) * c, w: s.w * c}; };
   const shots = {
-    wide: () => wideView() ? {...natural(0), o2: 0, o3: 0} : {x: innerWidth / 2, y: innerHeight * .47, w: innerWidth * .86, o2: 0, o3: 0},
+    wide: () => wideView() ? {...natural(0), o2: 0, o3: 0} : {x: innerWidth / 2, y: innerHeight * .47, w: innerWidth * .92, o2: 0, o3: 0},
     push: () => { const c = shots.wide(); return {...c, w: c.w * 1.05}; },
     desk: () => wideView() ? {...natural(1), o2: 1, o3: 0} : {x: innerWidth / 2, y: innerHeight * .47, w: innerWidth * .94, o2: 1, o3: 1},
     frame: () => wideView() ? {...natural(2), o2: 1, o3: 1} : {x: innerWidth / 2, y: innerHeight / 2, w: innerWidth * 1.02, o2: 1, o3: 1},
@@ -233,7 +235,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     await wait(380);
     await move('frame', 1100);
     $('crt').classList.add('on');
-    await wait(300);
+    await wait(520);
     await move('into', 700, t => t * t * t);
     location.replace('web.html');
   };
