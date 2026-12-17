@@ -87,7 +87,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .row--dim{opacity:.4}
 .ats__hint{font:400 clamp(11px,1.55cqw,16px)/1.2 var(--mono);letter-spacing:.08em;color:var(--mute);text-transform:uppercase;margin-top:1cqw}
 @container (max-width:520px){.row__meta--date,.ats__hint,.ats li:nth-child(n+4){display:none}.row{grid-template-columns:1fr auto;padding:1.9cqw 1.2cqw 1.9cqw 4.8cqw}.ats{padding:3.4cqw 5cqw}}
-@container (max-width:420px){.ats li:nth-child(n+3){display:none}.toast{width:44cqw;padding:2.2cqw 2.6cqw}.toast b{font-size:3cqw}.toast small{font-size:2.6cqw}}
+@container (max-width:420px){.ats li:nth-child(n+3){display:none}.toast{width:56cqw;padding:2.6cqw 3cqw}.toast b{font-size:4.2cqw}.toast small{font-size:3.4cqw}}
 @keyframes blink{50%{opacity:0}}
 
 /* CRT switching on, right before the site */
@@ -121,7 +121,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:820px),(pointer:coarse){.fx .grain{animation:none;opacity:.09;inset:0}.fx .lines{background:repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 1px,transparent 1px 4px)}.screen::before{display:none}.screen{animation:none}.lamp,.ats__count,.row--me::before{animation:none}.steam,.lamp{display:none}.toast{box-shadow:.5cqw .5cqw 0 #0A0A0A}.toast svg{animation:none}.toast.on{animation-timing-function:ease-out}.ats.on{animation-timing-function:ease-out}}
 @media (max-width:820px),(pointer:coarse){.layer{--f:.5}}
 /* tall screens: the pictures are wider than tall, so their top and bottom edges show; fade them into the black */
-@media (max-aspect-ratio:115/100){.layer img{-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}}
+@media (max-aspect-ratio:115/100){.layer img{-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 80%,transparent)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.toast,.ats.on{opacity:1;transform:none;clip-path:none}}
 </style>
 </head>
@@ -184,7 +184,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   const cover = () => Math.max(innerWidth / IW, innerHeight / IH) * 1.03;
   const natural = i => { const c = cover(), s = SCR[i]; return {x: innerWidth / 2 + (s.x + s.w / 2 - IW / 2) * c, y: innerHeight / 2 + (s.y + s.h / 2 - IH / 2) * c, w: s.w * c}; };
   const shots = {
-    wide: () => wideView() ? {...natural(0), o2: 0, o3: 0} : {x: innerWidth / 2, y: innerHeight * .47, w: innerWidth * .92, o2: 0, o3: 0},
+    wide: () => wideView() ? {...natural(0), o2: 0, o3: 0} : {x: innerWidth * .56, y: innerHeight * .45, w: innerWidth * .68, o2: 0, o3: 0},
     push: () => { const c = shots.wide(); return {...c, w: c.w * 1.05}; },
     desk: () => wideView() ? {...natural(1), o2: 1, o3: 0} : {x: innerWidth / 2, y: innerHeight * .47, w: innerWidth * .8, o2: 1, o3: 0},
     frame: () => wideView() ? {...natural(2), o2: 1, o3: 1} : {x: innerWidth / 2, y: innerHeight / 2, w: innerWidth * .88, o2: 1, o3: 1},
@@ -197,7 +197,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       const s = SCR[i], k = c.w / s.w;
       el.style.transform = `translate(${c.x - (s.x + s.w / 2) * k}px,${c.y - (s.y + s.h / 2) * k}px) scale(${k / F})`;
     });
-    layers[1].style.opacity = c.o2; layers[2].style.opacity = c.o3;
+    // a closer picture fades in while the one behind fades out: on tall screens the edge of the one behind showed
+    layers[0].style.opacity = 1 - c.o2 * c.o2;
+    layers[1].style.opacity = c.o2 * (1 - c.o3 * c.o3); layers[2].style.opacity = c.o3;
     // the screen is laid out once per shot (size), then moved and scaled with a transform only:
     // resizing it every frame re-ran layout and the container queries, which stuttered on phones
     if (!base) size(c.w);
