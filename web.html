@@ -113,8 +113,12 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 .ai__list b{font:700 12px/1.4 var(--mono);letter-spacing:.04em;color:var(--mute2)}
 .ai__list strong{font-family:var(--wide);font-weight:800;font-size:clamp(22px,2.2vw,36px);line-height:1;letter-spacing:-.01em;text-transform:uppercase;transition:color .3s}
 .ai__list p{font-size:16px;line-height:1.75;color:var(--mute2);word-break:keep-all}
-.ai__list li:hover{padding-left:10px}
-.ai__list li:hover strong{color:var(--lime)}
+/* not a link: no shift, no title colour; the number lights and a lime line draws under the row */
+.ai__list li{position:relative}
+.ai__list li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ai__list li:hover::after{transform:scaleX(1)}
+.ai__list b{transition:color .3s}
+.ai__list li:hover b{color:var(--lime)}
 @media (max-width:760px){
   .ai__list li{grid-template-columns:1fr;gap:10px}
   .ai__list strong{font-size:5.6vw}
