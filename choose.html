@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kim Subin — UX/UI Designer</title>
+<meta name="description" content="UX/UI 디자이너 김수빈의 포트폴리오. 웹사이트로 보거나 게임으로 둘러볼 수 있습니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kim Subin">
+<meta property="og:title" content="Kim Subin — UX/UI Designer">
+<meta property="og:description" content="UX/UI 디자이너 김수빈의 포트폴리오. 웹사이트로 보거나 게임으로 둘러볼 수 있습니다.">
+<meta property="og:url" content="https://subinkimo.github.io/portfolio/choose.html">
+<meta property="og:image" content="https://subinkimo.github.io/portfolio/img/og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://subinkimo.github.io/portfolio/img/og.jpg?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@700&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/pretendard/pretendard.css">
+<style>
+@font-face{font-family:"Panchang";src:url("fonts/Panchang-Extrabold.woff2") format("woff2");font-weight:800;font-display:swap}
+:root{--lime:#D4FF2A;--hot:#FF4A1C;--paper:#F3F2EE;--pad:clamp(18px,3vw,40px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font:700 12px "Space Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+
+/* two halves, full bleed: lime for the website, black for the game; the one you point at grows */
+.split{position:fixed;inset:0;display:flex}
+.side{position:relative;flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--pad);padding-bottom:calc(var(--pad) + 46px);overflow:hidden;transition:flex-grow .55s cubic-bezier(.2,.7,.2,1)}
+.split:has(.side:hover) .side:not(:hover){flex-grow:.72}
+.side:focus-visible{outline:3px solid var(--hot);outline-offset:-10px}
+.side__n{position:absolute;top:calc(var(--pad) + 34px);left:var(--pad)}
+.side h2{line-height:.86;white-space:nowrap}
+.side p{margin-top:18px;font:500 16px/1.6 "Pretendard Variable",Pretendard,sans-serif;max-width:28em}
+.side .go{display:inline-flex;align-items:center;gap:12px;margin-top:24px;min-height:52px;padding:0 24px;transition:transform .2s}
+.side:hover .go{transform:translateX(6px)}
+
+.web{background:var(--lime) url(img/lime-bg.jpg) repeat;color:#000}
+.web h2{font-family:"Panchang","Inter Tight",sans-serif;font-weight:800;font-size:clamp(56px,9.4vw,180px);letter-spacing:-.04em}
+.web p{color:rgba(0,0,0,.72)}
+.web .go{background:#000;color:var(--lime);border-radius:99px;font:600 16px "Inter Tight",sans-serif}
+.web .plane{position:absolute;right:8%;top:20%;width:clamp(90px,14vw,220px);transform:rotate(-14deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.web:hover .plane{transform:rotate(-14deg) translate(18px,-14px)}
+
+.game{background:#000;color:var(--paper);image-rendering:pixelated}
+.game::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px);pointer-events:none}
+.game .stars{position:absolute;inset:0;pointer-events:none}
+.game .stars i{position:absolute;width:3px;height:3px;background:#fff;opacity:.6}
+.game h2{position:relative;font-family:"Press Start 2P",monospace;font-weight:400;font-size:clamp(34px,5.6vw,104px);line-height:1.12;text-shadow:5px 5px 0 var(--hot)}
+.game p{position:relative;color:#bdbdb8}
+.game .go{position:relative;background:var(--lime) url(img/lime-bg.jpg);color:#000;font:400 13px "Press Start 2P",monospace}
+.game .blink{animation:blink 1s steps(2) infinite}
+.game .ship{position:absolute;right:16%;top:26%;width:clamp(44px,5vw,80px);animation:bob 2.4s ease-in-out infinite}
+.game .side__n{color:#8f9198}
+@keyframes blink{50%{opacity:0}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+
+/* the seam: a round OR badge, like a versus screen */
+.or{position:fixed;left:50%;top:50%;z-index:3;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;display:grid;place-items:center;background:#000;color:var(--lime);border:3px solid var(--lime);font:400 14px "Press Start 2P",monospace;pointer-events:none;transition:left .55s cubic-bezier(.2,.7,.2,1)}
+.split:has(.web:hover) ~ .or{left:58.1%}
+.split:has(.game:hover) ~ .or{left:41.9%}
+
+/* name on top, a ticker at the bottom; both read on lime and on black */
+.top{position:fixed;left:0;right:0;top:0;z-index:4;display:flex;justify-content:space-between;padding:var(--pad);pointer-events:none;color:#000}
+.top span:last-child{color:var(--paper)}
+@media (max-width:760px){.top span:last-child{color:#000}}
+.ticker{position:fixed;left:0;right:0;bottom:0;z-index:4;height:46px;display:flex;align-items:center;overflow:hidden;background:#000;color:var(--paper);border-top:1px solid #222}
+.ticker__run{display:flex;gap:40px;white-space:nowrap;padding-left:40px;animation:run 32s linear infinite}
+.ticker__run span::after{content:"✦";margin-left:40px;color:var(--lime)}
+.ticker a{color:var(--lime);pointer-events:auto}
+.ticker .links{position:absolute;right:0;top:0;bottom:0;display:flex;align-items:center;gap:20px;padding:0 var(--pad);background:#000;box-shadow:-30px 0 30px #000}
+.ticker .links a{min-height:44px;display:inline-flex;align-items:center}
+.ticker .links a:hover{color:#fff}
+@keyframes run{to{transform:translateX(-50%)}}
+
+@media (max-width:760px){
+  html,body{overflow:auto}
+  .split{position:static;flex-direction:column;min-height:100svh}
+  html,body{overflow-x:hidden}
+  /* room at the top for the name bar and the 01 / 02 label, so a short or narrow screen never puts the title over them */
+  .side{flex:none;min-height:calc(50svh - 23px);padding-top:calc(var(--pad) + 64px);padding-bottom:var(--pad);min-width:0}
+  .game.side{padding-top:calc(var(--pad) + 48px)}
+  .web h2{font-size:clamp(48px,15vw,96px)}
+  .game h2{font-size:clamp(28px,9vw,56px)}
+  .split:has(.side:hover) .side:not(:hover){flex-grow:0}
+  .side__n{top:calc(var(--pad) + 26px)}
+  .web .side__n{top:calc(var(--pad) + 30px)}
+  .side .go{width:100%;justify-content:center}
+  .web .plane{top:16%;right:6%}
+  .or{position:absolute;top:calc(50svh - 23px);left:50% !important;width:60px;height:60px;margin:-30px 0 0 -30px;font-size:12px}
+  .ticker{position:sticky}
+  .ticker .links{position:static;box-shadow:none;margin-left:auto}
+  .ticker__run{display:none}
+}
+@media (prefers-reduced-motion:reduce){.ticker__run,.game .blink,.game .ship{animation:none}.side,.or,.web .plane,.side .go{transition:none}}
+</style>
+<script>
+/* ?me=1 once on my own phone or PC: that browser stops being counted (?me=0 undoes it) */
+var noT;try{if(/[?&]me=1/.test(location.search))localStorage.setItem('noTrack','1');if(/[?&]me=0/.test(location.search))localStorage.removeItem('noTrack');noT=localStorage.getItem('noTrack')}catch(e){}
+if(!noT)(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","ztyh14kay5");
+</script>
+</head>
+<body>
+<header class="top mono"><span>Kim Subin</span><span>UX/UI Designer</span></header>
+
+<main class="split" aria-label="포트폴리오 보는 방법 고르기">
+  <a class="side web" href="web.html">
+    <span class="side__n mono">01 · Read it</span>
+    <svg class="plane" viewBox="0 0 100 60" aria-hidden="true"><path d="M2 30 98 2 60 58 46 36z" fill="#000"/><path d="M46 36 98 2 40 44z" fill="#2a3608"/></svg>
+    <h2>WEB<br>SITE</h2>
+    <p>케이스 스터디와 작업을 한 페이지에서 차례로 봅니다.</p>
+    <span class="go">웹사이트로 보기 <span aria-hidden="true">→</span></span>
+  </a>
+  <a class="side game" href="play.html">
+    <span class="stars" aria-hidden="true"></span>
+    <svg class="ship" viewBox="0 0 11 11" aria-hidden="true" shape-rendering="crispEdges"><path fill="#EDEDE8" d="M5 0h1v2h1v3h2v2h1v2H8V8H7v1H4V8H3v1H1V7h1V5h2V2h1z"/><path fill="#FF4A1C" d="M5 3h1v2H5zM4 9h3v1H4z"/><path fill="#D4FF2A" d="M1 7h1v1H1zM9 7h1v1H9z"/></svg>
+    <span class="side__n mono">02 · Play it</span>
+    <h2>ORBIT<br>CAMP</h2>
+    <p>우주 캠프를 날아다니며 같은 작업을 둘러봅니다.</p>
+    <span class="go">Press start <span class="blink" aria-hidden="true">▶</span></span>
+  </a>
+</main>
+<div class="or" aria-hidden="true">OR</div>
+<script>
+/* on a phone the lime half grows with its text, so pin OR to where it really ends, not to half the screen */
+(function(){var or=document.querySelector('.or'),web=document.querySelector('.web'),m=matchMedia('(max-width:760px)');
+function place(){or.style.top=m.matches?(web.offsetTop+web.offsetHeight)+'px':''}
+place();addEventListener('resize',place);addEventListener('load',place);if(window.ResizeObserver)new ResizeObserver(place).observe(web)})();
+</script>
+
+<footer class="ticker mono">
+  <div class="ticker__run" aria-hidden="true">
+    <span>Kim Subin</span><span>UX/UI Designer</span><span>Plan · Design · Build</span><span>LG Apps</span><span>Seller Lounge</span><span>Dodam Harang</span>
+    <span>Kim Subin</span><span>UX/UI Designer</span><span>Plan · Design · Build</span><span>LG Apps</span><span>Seller Lounge</span><span>Dodam Harang</span>
+  </div>
+  <nav class="links" aria-label="바로 가기">
+    <a href="resume-kimsubin.pdf" download="김수빈_이력서.pdf">Résumé ↓</a>
+    <a href="portfolio-kimsubin.pdf" download="김수빈_포트폴리오.pdf">Portfolio PDF ↓</a>
+    <a href="mailto:a47956295@gmail.com?subject=Hiring%20inquiry">Email →</a>
+  </nav>
+</footer>
+<script>
+// a few still stars on the game side
+const s = document.querySelector('.game .stars');
+for (let i = 0; i < 34; i++){
+  const e = document.createElement('i');
+  e.style.left = (Math.random() * 100).toFixed(1) + '%'; e.style.top = (Math.random() * 100).toFixed(1) + '%';
+  if (Math.random() < .2) e.style.background = Math.random() < .5 ? '#D4FF2A' : '#FF4A1C';
+  s.append(e);
+}
+</script>
+</body>
+</html>
