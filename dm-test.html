@@ -26,4 +26,19 @@ body{margin:0;background:#000;color:#F3F2EE;font:16px/1.4 system-ui,sans-serif;p
 <div class="b"><img src="img/dmtest/flat.png" width="110" height="44" alt="">7. PNG 이미지</div>
 <div class="b"><img src="img/dmtest/noise.png" width="110" height="44" alt="">8. PNG 이미지 (미세 노이즈)</div>
 <div class="b"><div class="s" style="background:#0B0F02;border:2px solid #D4FF2A;color:#D4FF2A;box-sizing:border-box">NEW</div>9. 어두운 바탕 + 라임 테두리·글자</div>
+
+<hr style="border-color:#333;margin:28px 0">
+<p><b>감지 테스트</b></p>
+<p id="info" style="font:14px/1.6 monospace;color:#aaa"></p>
+<div class="b"><div class="s det">NEW</div>10. 감지되면 9번 스타일로 자동 전환</div>
+<style>.det{background:#D4FF2A;color:#0A0A0A}
+html.sdark .det{background:#0B0F02;border:2px solid #D4FF2A;color:#D4FF2A;box-sizing:border-box}</style>
+<script>
+(function(){
+var sam=/SamsungBrowser/i.test(navigator.userAgent);
+var dark=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+if(sam&&dark)document.documentElement.classList.add('sdark');
+document.getElementById('info').textContent='삼성 인터넷: '+(sam?'예':'아니오')+' / 다크 모드: '+(dark?'켜짐':'꺼짐')+' → '+(sam&&dark?'감지됨':'감지 안 됨');
+})();
+</script>
 </body></html>
