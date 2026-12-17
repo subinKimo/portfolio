@@ -13,7 +13,11 @@ function mount(host, place, { dots = true, alpha = .3, drift = null, cls = 'spac
   host.prepend(cv);
   const g = cv.getContext('2d');
 
-  let W = 0, H = 0, pr = 1, stars = [], P = {}, planetImg = null, grainImg = null;
+  let W = 0, H = 0, pr = 1, stars = [], P = {}, planetImg = null, grainImg = null, U = null;
+  const TAU = Math.PI * 2;
+  // ellipse angle a -> even position u along the ring (both 0..2pi), and back
+  const uOf = a => { a = ((a % TAU) + TAU) % TAU; const f = a / TAU * (U.length - 1), i = Math.floor(f); return U[i] + (U[Math.min(i + 1, U.length - 1)] - U[i]) * (f - i); };
+  const aOf = u => { u = ((u % TAU) + TAU) % TAU; let lo = 0, hi = U.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; U[m] < u ? lo = m : hi = m; } const k = (u - U[lo]) / ((U[hi] - U[lo]) || 1); return (lo + k) / (U.length - 1) * TAU; };
   const rnd = (a, b) => a + Math.random() * (b - a);
 
   // the planet: a blurred lime disc broken up into grain, drawn once per size
@@ -52,6 +56,11 @@ function mount(host, place, { dots = true, alpha = .3, drift = null, cls = 'spac
     const wide = W > 860;
     P = place(W, H, wide);
     P.rx = P.r * 1.6; P.ry = P.r * .3; P.tilt = .1;
+    // the ring is a flat ellipse: moving evenly in its angle looked like stop-and-go (slow at the ends,
+    // fast across the middle), so the glow travels by distance along the ring instead
+    const N = 720; U = new Float32Array(N + 1); let len = 0;
+    for (let i = 1; i <= N; i++) { const a0 = (i - 1) / N * Math.PI * 2, a1 = i / N * Math.PI * 2; len += Math.hypot(P.rx * (Math.cos(a1) - Math.cos(a0)), P.ry * (Math.sin(a1) - Math.sin(a0))); U[i] = len; }
+    for (let i = 0; i <= N; i++) U[i] = U[i] / len * Math.PI * 2;
     planetImg = planet ? makePlanet(P.r) : null;
     grainImg = grainImg || makeGrain();
     const n = Math.round(W * H / (dots ? 26000 : 40000));
@@ -69,7 +78,7 @@ function mount(host, place, { dots = true, alpha = .3, drift = null, cls = 'spac
     for (let i = 0; i <= N; i++) {
       const phi = i / N * Math.PI * 2;
       const a = Math.atan2(Math.sin(phi) / P.ry, Math.cos(phi) / P.rx);          // ellipse parameter at this angle
-      const k = Math.pow(.5 + .5 * Math.cos(3 * (a - t * .45)), 4);
+      const k = Math.pow(.5 + .5 * Math.cos(3 * (uOf(a) - t * .45)), 4);
       let al = base + (peak - base) * k;
       if (!front) {                                                                // behind the planet: soft fade
         const x = Math.cos(a) * P.rx, y = Math.sin(a) * P.ry;
@@ -105,7 +114,7 @@ function mount(host, place, { dots = true, alpha = .3, drift = null, cls = 'spac
       ringArc(true, rw, t);
 
       // a bright spot running round the ring, hidden behind the planet
-      const a = t * .45, ex = Math.cos(a) * P.rx, ey = Math.sin(a) * P.ry;
+      const a = aOf(t * .45), ex = Math.cos(a) * P.rx, ey = Math.sin(a) * P.ry;
       if (!(Math.sin(a) < 0 && Math.abs(ex) < P.r * .9)) {
         g.save(); g.translate(P.x, P.y); g.rotate(P.tilt);
         g.fillStyle = 'rgba(255,255,255,.75)'; g.beginPath(); g.arc(ex, ey, rw * .9, 0, Math.PI * 2); g.fill();
