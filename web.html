@@ -496,5 +496,32 @@ document.querySelectorAll('.h2').forEach(h => {
 })();
 </script>
 <script src="cursor.js?v=1215184801"></script>
+<script>
+/* menu links glide to their section instead of jumping; a wheel or touch takes over at once */
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  let run = 0;
+  const stop = () => { run++; };
+  ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, stop, {passive: true}));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const el = document.querySelector(a.getAttribute('href')); if (!el) return;
+    e.preventDefault();
+    history.pushState(null, '', a.getAttribute('href'));
+    const from = scrollY, to = el.getBoundingClientRect().top + scrollY, d = to - from;
+    if (still || Math.abs(d) < 2) { scrollTo(0, to); return; }
+    const ms = Math.min(1500, Math.max(700, Math.abs(d) * .25)), t0 = performance.now(), id = ++run;
+    const step = now => {
+      if (id !== run) return;
+      const k = Math.min(1, (now - t0) / ms);
+      scrollTo(0, from + d * ease(k));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+})();
+</script>
 </body>
 </html>
