@@ -103,24 +103,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .bars{position:fixed;inset:0;z-index:9;pointer-events:none;opacity:0;background:linear-gradient(transparent 22%,rgba(212,255,42,.5) 22% 22.6%,transparent 22.6% 61%,rgba(243,242,238,.45) 61% 61.4%,transparent 61.4% 78%,rgba(212,255,42,.35) 78% 79.5%,transparent 79.5%)}
 
 /* ---------- camcorder chrome ---------- */
-.hud{position:fixed;z-index:10;font:700 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(243,242,238,.72);text-shadow:0 0 8px rgba(243,242,238,.25)}
-.hud--tl{top:max(22px,env(safe-area-inset-top));left:24px}
-.hud--tl b{color:var(--lime);animation:blink 1.2s steps(1) infinite}
-.hud--bl{bottom:max(22px,env(safe-area-inset-bottom));left:24px;color:rgba(243,242,238,.45)}
-.hud--br{bottom:max(22px,env(safe-area-inset-bottom));right:24px;color:rgba(243,242,238,.45)}
 .skip{position:fixed;top:max(14px,env(safe-area-inset-top));right:16px;z-index:11;font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(243,242,238,.72);padding:12px 8px;text-decoration:none}
 .skip span{display:inline-block;transition:transform .25s}
 .skip:hover{color:var(--lime)}.skip:hover span{transform:translateX(3px)}
 .skip:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
-@media (max-width:600px){.hud--bl,.hud--br{display:none}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.toast,.ats.on{opacity:1;transform:none;clip-path:none}}
+@media (max-width:600px){@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.toast,.ats.on{opacity:1;transform:none;clip-path:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="web.html">Skip intro <span aria-hidden="true">→</span></a>
-<p class="hud hud--tl" aria-hidden="true"><b>●</b> REC <span id="clock">23:41:00</span></p>
-<p class="hud hud--bl" aria-hidden="true">CAM 01 — HR</p>
-<p class="hud hud--br" aria-hidden="true">TC <span id="tc">00:00:00:00</span></p>
 
 <div class="stage" id="stage" aria-hidden="true">
   <div class="layer" id="l1"><img src="img/intro/scene-1.webp" alt="" width="2720" height="1530"></div>
@@ -221,15 +212,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   });
   layers[0].insertAdjacentHTML('beforeend', '<svg class="steam" viewBox="0 0 150 260" style="left:2094px;top:700px"><path d="M75 250c-22-30 22-50 0-85s20-50 0-90"/><path d="M60 250c-18-28 18-48 0-80s16-46 0-84"/><path d="M92 250c-20-30 20-52 0-86s18-48 0-88"/></svg>');
 
-  // story clock starts at 23:41
-  const t0 = Date.now(), pad = n => String(n).padStart(2, '0');
-  const tick = () => {
-    const e = (Date.now() - t0) / 1000, s = 23 * 3600 + 41 * 60 + Math.floor(e);
-    $('clock').textContent = `${pad(Math.floor(s / 3600) % 24)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
-    $('clock2').textContent = `${pad(Math.floor(s / 3600) % 24)}:${pad(Math.floor(s / 60) % 60)}`;
-    $('tc').textContent = `00:${pad(Math.floor(e / 60))}:${pad(Math.floor(e % 60))}:${pad(Math.floor(e * 30 % 30))}`;
-  };
-  tick(); setInterval(tick, 1000 / 30);
+  const pad = n => String(n).padStart(2, '0');
+  $('clock2').textContent = '23:41';
   const n = new Date(); $('today').textContent = `${String(n.getFullYear()).slice(2)}.${pad(n.getMonth() + 1)}.${pad(n.getDate())}`;
 
   let stage = 0;
