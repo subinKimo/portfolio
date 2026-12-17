@@ -63,10 +63,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes flick{50%{opacity:.85}}
 .glow{text-shadow:-.12em 0 rgba(255,60,90,.35),.12em 0 rgba(60,200,255,.3),0 0 .6em rgba(212,255,42,.25)}
 
-.desk{position:absolute;inset:0;transition:opacity .4s}
+.desk{position:absolute;inset:0;transition:opacity .4s;isolation:isolate}
 .desk__bar{display:flex;justify-content:space-between;padding:1.4cqw 2.2cqw;font:400 clamp(8px,1.8cqw,17px)/1 var(--mono);letter-spacing:.08em;color:rgba(243,242,238,.34);text-transform:uppercase}
 .toast{position:absolute;right:3cqw;bottom:2cqw;width:clamp(120px,31cqw,340px);display:flex;gap:1.6cqw;align-items:center;padding:1.6cqw 1.9cqw;background:var(--lime);color:#0A0A0A;text-align:left;box-shadow:0 0 5cqw rgba(212,255,42,.45),.5cqw .5cqw 0 #0A0A0A;transform:translateY(60%);opacity:0;clip-path:inset(0 0 100% 0)}
 .toast.on{animation:toastIn .5s steps(6) forwards}
+/* once in, the clip comes off so the rings can spread past the alert */
+.toast.live{opacity:1;transform:none;clip-path:none;animation:none}
+/* rings spreading out from under the alert: tap here */
+.ping{position:absolute;left:50%;top:50%;width:70%;aspect-ratio:1;border:.4cqw solid var(--lime);border-radius:50%;z-index:-1;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.3)}
+.toast.live .ping{animation:ping 2.2s cubic-bezier(.2,.6,.3,1) infinite}
+.toast.live .ping+.ping{animation-delay:.73s}.toast.live .ping+.ping+.ping{animation-delay:1.46s}
+@keyframes ping{0%{opacity:.9;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.1)}}
 @keyframes toastIn{to{transform:none;opacity:1;clip-path:inset(0)}}
 .toast.on:hover{filter:brightness(1.06)}
 .toast:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
@@ -165,6 +172,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <button class="toast" id="toast" type="button" aria-label="Open the new application alert">
       <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M1 13 31 1 24 27 15 18 26 6 11 16z" fill="#0A0A0A"/><path d="M11 16 13 26 15 18" fill="#0A0A0A" opacity=".55"/></svg>
       <span><small>New application</small><b>You have a new applicant</b></span>
+      <i class="ping" aria-hidden="true"></i><i class="ping" aria-hidden="true"></i><i class="ping" aria-hidden="true"></i>
     </button>
   </div>
 
@@ -297,7 +305,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   let base = 0;
   const size = w => { base = w; screen.style.width = w + 'px'; screen.style.height = w / A + 'px'; };
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  // a new move stops the one still running: tapping the alert before the slow first push ended
+  // ran both, and the push dragged the camera back to picture 1 with the list on it
+  let moveId = 0;
   const move = (name, ms, curve = ease) => new Promise(done => {
+    const id = ++moveId;
     shot = name;
     const a = cam, b = shots[name]();
     // after the list is up, only scale it: laying it out again at a new width let the px font limits
@@ -306,6 +318,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     if (still || !ms) { cam = b; draw(cam); return done(); }
     const t0 = performance.now();
     const step = now => {
+      if (id !== moveId) return done();
       const k = curve(Math.min(1, (now - t0) / ms)), m = n => a[n] + (b[n] - a[n]) * k;
       cam = {x: m('x'), y: m('y'), w: a.w * Math.pow(b.w / a.w, k), o2: m('o2'), o3: m('o3')};
       draw(cam);
@@ -360,6 +373,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     location.replace('web.html');
   };
   $('toast').addEventListener('click', openList);
+  $('toast').addEventListener('animationend', e => { if (e.animationName === 'toastIn') $('toast').classList.add('live'); });
   $('me').addEventListener('click', openMe);
   addEventListener('keydown', e => { if (e.key === 'Escape') location.href = 'web.html'; });
 

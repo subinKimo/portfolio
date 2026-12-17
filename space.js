@@ -128,8 +128,8 @@ function mount(host, place, { dots = true, alpha = .3, drift = null, cls = 'spac
 
 }
 
-// Process: planet at the top right
-const how = document.getElementById('how');
+// Archive: planet at the top right
+const how = document.getElementById('more');
 if (how) mount(how, (W, H, wide) => wide ? { x: W * .93, y: H * .3, r: Math.min(W, H * 1.5) * .17 } : { x: W * .98, y: W * .62, r: W * .24 });
 
 // Hero: only "+" sparkles and grain over the WebGL stars; no planet, so the poster keeps all the attention

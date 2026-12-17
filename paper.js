@@ -308,7 +308,9 @@ function start() {
   };
   placeFly();
   // nothing on screen at first but space: the plane waits out of view until the scroll
-  gsap.from('.bar, .hint', { opacity: 0, duration: 1, delay: .8 });
+  // the hint fades in with CSS: a gsap fade-in here made the scroll fade-out below read opacity 0
+  // as its start, so the hint never went away
+  gsap.from('.bar', { opacity: 0, duration: 1, delay: .8 });
 
   // scroll: it flies to the centre, opens into the poster, then creases a little
   const st = { c: 0 };
@@ -321,7 +323,7 @@ function start() {
     .to(u.uCrease, { value: .5, duration: .1 }, .82)
     .to(st, { c: 1, duration: .12, ease: 'none' }, .82)
     .to({}, { duration: .06 }, .94);
-  gsap.to('.hint', { opacity: 0, scrollTrigger: { trigger: hero, start: 'top top', end: '+=10%', scrub: true } });
+  gsap.fromTo('.hint', { opacity: 1 }, { opacity: 0, ease: 'none', immediateRender: false, scrollTrigger: { start: 0, end: () => innerHeight * .1, scrub: true } });   // plain page scroll: with the hero as trigger it started only after the pinned story
 
   // shots: once the plane has opened into the poster, a click (or tap) on it punches a dent where it lands
   // and crumples the paper around it, cartoon-style; stop shooting and it slowly smooths back out
