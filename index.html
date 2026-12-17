@@ -161,7 +161,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <main class="screen shoulder" id="screen" aria-label="Recruiter's monitor">
   <div class="desk" id="desk">
-    <div class="desk__bar"><span>Recruit OS</span><span id="clock2">23:41</span></div>
+    <div class="desk__bar"><span>Recruit OS</span><span id="clock2"></span></div>
     <button class="toast" id="toast" type="button" aria-label="Open the new application alert">
       <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M1 13 31 1 24 27 15 18 26 6 11 16z" fill="#0A0A0A"/><path d="M11 16 13 26 15 18" fill="#0A0A0A" opacity=".55"/></svg>
       <span><small>New application</small><b>You have a new applicant</b></span>
@@ -330,8 +330,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   layers[0].insertAdjacentHTML('beforeend', '<svg class="steam" viewBox="0 0 150 260" style="left:2094px;top:700px"><path d="M75 250c-22-30 22-50 0-85s20-50 0-90"/><path d="M60 250c-18-28 18-48 0-80s16-46 0-84"/><path d="M92 250c-20-30 20-52 0-86s18-48 0-88"/></svg>');
 
   const pad = n => String(n).padStart(2, '0');
-  $('clock2').textContent = '23:41';
-  const n = new Date(); $('today').textContent = `${String(n.getFullYear()).slice(2)}.${pad(n.getMonth() + 1)}.${pad(n.getDate())}`;
+  // the visitor's own date and time
+  const tick = () => {
+    const n = new Date(), day = `${String(n.getFullYear()).slice(2)}.${pad(n.getMonth() + 1)}.${pad(n.getDate())}`;
+    $('clock2').textContent = `${day} ${pad(n.getHours())}:${pad(n.getMinutes())}`;
+    $('today').textContent = day;
+  };
+  tick(); setInterval(tick, 15000);
 
   let stage = 0;
   const openList = async () => {
