@@ -272,8 +272,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     wide: () => wideView() ? {...natural(0), o2: 0, o3: 0} : {x: innerWidth * .56, y: innerHeight * .45, w: innerWidth * .68, o2: 0, o3: 0},
     push: () => { const c = shots.wide(); return {...c, w: c.w * 1.05}; },
     desk: () => wideView() ? {...natural(1), o2: 1, o3: 0} : {x: innerWidth / 2, y: innerHeight * .47, w: innerWidth * .8, o2: 1, o3: 0},
-    frame: () => wideView() ? {...natural(2), o2: 1, o3: 1} : {x: innerWidth / 2, y: innerHeight / 2, w: innerWidth * .88, o2: 1, o3: 1},
-    into: () => ({x: innerWidth / 2, y: innerHeight / 2, w: Math.max(innerWidth, innerHeight * A) * 1.6, o2: 1, o3: 1})
+    // tall screens: picture 3 is the monitor alone, so switching to it made the whole room look smaller;
+    // stay in picture 2 and keep pushing in instead
+    frame: () => wideView() ? {...natural(2), o2: 1, o3: 1} : {x: innerWidth / 2, y: innerHeight * .48, w: innerWidth * .96, o2: 1, o3: 0},
+    into: () => ({x: innerWidth / 2, y: innerHeight / 2, w: Math.max(innerWidth, innerHeight * A) * 1.6, o2: 1, o3: wideView() ? 1 : 0})
   };
   let cam = shots.wide(), shot = 'wide';
 
