@@ -88,7 +88,7 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 .proj h3,.proj p,.ai__list strong,.ai__list p{justify-self:start;width:fit-content}
 .proj__n,.proj__y{font:700 12px/1.4 var(--mono);letter-spacing:.04em;color:var(--mute2)}
 .proj__y{text-align:right}
-.proj h3{font-family:var(--wide);text-transform:uppercase;font-weight:800;font-size:clamp(24px,3vw,52px);line-height:.95;letter-spacing:-.01em;transition:color .3s}
+.proj h3{font-family:var(--wide);text-transform:uppercase;font-weight:800;font-size:clamp(22px,2.2vw,36px);line-height:1;letter-spacing:-.01em;transition:color .3s}
 .proj__media{grid-column:2/4;position:relative;aspect-ratio:21/9;margin-top:clamp(20px,2.4vw,36px);border:1px solid var(--line2);border-radius:4px;background:#0B0B0B;overflow:hidden;transition:border-color .3s}
 .proj__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .proj:hover .proj__media img{transform:scale(1.025)}
@@ -111,13 +111,13 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 .ai__list{list-style:none;border-top:1px solid var(--line2)}
 .ai__list li{display:grid;grid-template-columns:clamp(54px,6vw,100px) minmax(0,6fr) minmax(0,5fr);gap:clamp(14px,2.4vw,40px);align-items:baseline;padding:clamp(26px,3vw,44px) 0;border-bottom:1px solid var(--line2);transition:padding .3s}
 .ai__list b{font:700 12px/1.4 var(--mono);letter-spacing:.04em;color:var(--mute2)}
-.ai__list strong{font-family:var(--wide);font-weight:800;font-size:clamp(24px,3vw,52px);line-height:.95;letter-spacing:-.01em;text-transform:uppercase;transition:color .3s}
+.ai__list strong{font-family:var(--wide);font-weight:800;font-size:clamp(22px,2.2vw,36px);line-height:1;letter-spacing:-.01em;text-transform:uppercase;transition:color .3s}
 .ai__list p{font-size:16px;line-height:1.75;color:var(--mute2);word-break:keep-all}
 .ai__list li:hover{padding-left:10px}
 .ai__list li:hover strong{color:var(--lime)}
 @media (max-width:760px){
   .ai__list li{grid-template-columns:1fr;gap:10px}
-  .ai__list strong{font-size:7.4vw}
+  .ai__list strong{font-size:5.6vw}
   .ai__list p{font-size:16px}
   #how .h2{font-size:9.4vw;white-space:nowrap}
 }
@@ -351,11 +351,11 @@ if(!noT)(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(
     <div class="ai__run" aria-hidden="true"><div><span>Claude Code</span><span>Codex</span><span>ChatGPT</span><span>Gemini</span><span>Python</span><span>Selenium</span><span>Claude Code</span><span>Codex</span><span>ChatGPT</span><span>Gemini</span><span>Python</span><span>Selenium</span><span>Claude Code</span><span>Codex</span><span>ChatGPT</span><span>Gemini</span><span>Python</span><span>Selenium</span><span>Claude Code</span><span>Codex</span><span>ChatGPT</span><span>Gemini</span><span>Python</span><span>Selenium</span></div></div>
     <p class="sr">쓰는 도구: Claude Code, Codex, ChatGPT, Gemini, Python, Selenium</p>
     <ol class="ai__list">
-      <li><b>01</b><strong>Typo hunter</strong><p>전 국가 다국어 콘텐츠의 오타를 찾아내는 AI 검수 툴을 개발했습니다.</p></li>
-      <li><b>02</b><strong>Auto locale</strong><p>전 국가 다국어 반영을 자동으로 처리하는 Python 스크립트를 개발했습니다.</p></li>
-      <li><b>03</b><strong>Request → Jira</strong><p>요청서를 작성하면 Jira 이슈가 자동으로 만들어지는 협업 요청 툴을 개발했습니다.</p></li>
-      <li><b>04</b><strong>QA bot</strong><p>반복 QA를 대신 돌리는 자동화 툴을 AI와 Python으로 개발했습니다.</p></li>
-      <li><b>05</b><strong>Guide × AI</strong><p>LG Seller Lounge 디자인 가이드를 AI와 함께 새로 만들었습니다.</p></li>
+      <li><b>01</b><strong>Typo check</strong><p>국가별 다국어 문구의 오타를 AI가 먼저 걸러 내는 검수 툴을 만들었습니다.</p></li>
+      <li><b>02</b><strong>Locale sync</strong><p>국가별 번역 문구를 사이트에 일괄 반영하는 Python 스크립트를 만들었습니다.</p></li>
+      <li><b>03</b><strong>Jira request</strong><p>요청서를 작성하면 Jira 이슈가 자동으로 생성되도록 연결했습니다.</p></li>
+      <li><b>04</b><strong>QA automation</strong><p>반복하던 QA를 AI와 Python으로 자동화했습니다.</p></li>
+      <li><b>05</b><strong>Design guide</strong><p>LG Seller Lounge 디자인 가이드를 AI와 함께 다시 정리했습니다.</p></li>
     </ol>
   </section>
 
