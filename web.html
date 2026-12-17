@@ -210,6 +210,7 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 .contact h2 .cc{display:inline-block}
 @media (max-width:860px){.steps::before{display:none}}
 .peek p:empty{display:none}
+.peek__ext{display:inline-block;margin-top:14px;font:700 13px/1 var(--mono);letter-spacing:.06em;color:var(--lime);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}.peek__ext:hover{opacity:.75}.peek__ext[hidden]{display:none}
 .peek__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--min,300px),1fr));gap:12px;margin-top:24px;align-items:start}
 .peek__grid.phone{--min:150px}
 .peek__grid.one{grid-template-columns:1fr}
@@ -321,7 +322,7 @@ if(!noT)(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(
       <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="arc-gaming.jpg" data-alt="보라색 포털이 열리는 LG Gaming Portal 메인 비주얼과 앱 화면" data-desc="메인 컨셉 · 비주얼"><span>03</span><span>LG Gaming Portal</span><span>Concept / Visual</span></button></li>
       <li><button class="more__btn" type="button" aria-haspopup="dialog" data-img="arc-package.jpg" data-alt="순수한 간식 파우치와 상자, 연어 파우더 병 패키지" data-desc="반려동물 간식 패키지"><span>04</span><span>Sunsuhan Treats</span><span>Package</span></button></li>
       <li><button class="more__btn" type="button" aria-haspopup="dialog" data-ar="1.124" data-imgs="arc/lgoo-01.jpg|arc/lgoo-02.jpg|arc/lgoo-03.jpg|arc/lgoo-04.jpg|arc/lgoo-05.jpg" data-alt="LG Radio+, LG Travel+, LG Movies&amp;TV 배너와 브라질 랜딩 페이지 시안" data-desc="앱 프로모션 배너 · 브라질 랜딩 페이지"><span>05</span><span>LG O&amp;O</span><span>Landing / Brazil</span></button></li>
-      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-ar="3.872" data-imgs="arc/banners-01.jpg|arc/banners-02.jpg|arc/banners-03.jpg|arc/banners-04.jpg|arc/banners-05.jpg|arc/banners-06.jpg|arc/banners-07.jpg|arc/banners-08.jpg|arc/banners-09.jpg|arc/banners-10.jpg|arc/banners-11.jpg|arc/banners-12.jpg|arc/banners-13.jpg|arc/banners-14.jpg|arc/banners-15.jpg|arc/banners-16.jpg|arc/banners-17.jpg" data-alt="시즌별 webOS 배너 모음" data-desc="webOS 배너"><span>06</span><span>Banners</span><span>webOS banner</span></button></li>
+      <li><button class="more__btn" type="button" aria-haspopup="dialog" data-ar="3.872" data-imgs="arc/banners-01.jpg|arc/banners-02.jpg|arc/banners-03.jpg|arc/banners-04.jpg|arc/banners-05.jpg|arc/banners-06.jpg|arc/banners-07.jpg|arc/banners-08.jpg|arc/banners-09.jpg|arc/banners-10.jpg|arc/banners-11.jpg|arc/banners-12.jpg|arc/banners-13.jpg|arc/banners-14.jpg|arc/banners-15.jpg|arc/banners-16.jpg|arc/banners-17.jpg" data-alt="시즌별 webOS 배너 모음" data-desc="webOS 배너. 제가 디자인한 LG Channels 배너가 LG전자 브랜드 광고 「공간과 미래를 연결하다」(2024) 속 TV 화면에 나옵니다." data-link="https://www.youtube.com/watch?v=HoVmJGD1Jkc&amp;t=18s" data-link-text="광고 보기 · 0:18 (YouTube) ↗"><span>06</span><span>Banners</span><span>webOS banner</span></button></li>
       <li><button class="more__btn" type="button" aria-haspopup="dialog" data-ar="1.778" data-imgs="arc/tvshop-01.jpg|arc/tvshop-02.jpg|arc/tvshop-03.jpg|arc/tvshop-04.jpg|arc/tvshop-05.jpg|arc/tvshop-06.jpg" data-alt="LG Shoptime 화면 Favorites, Alerts, Support, On sale, Chat" data-desc="TV 쇼핑 앱 화면"><span>07</span><span>LG Shoptime</span><span>Screens</span></button></li>
       <li><button class="more__btn" type="button" aria-haspopup="dialog" data-ar=".462" data-imgs="arc/wellbess-01.jpg|arc/wellbess-02.jpg|arc/wellbess-03.jpg|arc/wellbess-04.jpg|arc/wellbess-05.jpg|arc/wellbess-06.jpg" data-kind="phone" data-alt="웰니스 그룹 사내 쇼핑몰 앱 화면" data-desc="웰니스 그룹 사내 쇼핑몰 앱"><span>08</span><span>Wellbess Group</span><span>App</span></button></li>
       <li><button class="more__btn" type="button" aria-haspopup="dialog" data-ar=".462" data-imgs="arc/shop-01.jpg|arc/shop-02.jpg|arc/shop-03.jpg|arc/shop-04.jpg" data-kind="phone" data-alt="가구와 소품 쇼핑 앱 화면" data-desc="가구 쇼핑 앱 컨셉"><span>09</span><span>Shop App</span><span>Concept</span></button></li>
@@ -338,6 +339,7 @@ if(!noT)(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(
       <div class="peek__grid"></div>
       <div class="peek__view" hidden><div class="peek__vbar"><span class="peek__vno">1 / 1</span><span><button type="button" class="peek__vprev" aria-label="이전 화면">←</button><button type="button" class="peek__vnext" aria-label="다음 화면">→</button><button type="button" class="peek__vx">Close ×</button></span></div><div class="peek__vimg"><img alt="" src="" decoding="async"></div></div>
       <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <a class="peek__ext" href="#" target="_blank" rel="noopener" hidden></a>
       <div class="peek__nav"><button type="button" class="peek__prev">← Prev</button><button type="button" class="peek__next">Next →</button></div>
     </div>
   </dialog>
@@ -439,7 +441,7 @@ document.querySelectorAll('.h2').forEach(h => {
     dlg.querySelector('.peek__meta').textContent = desc;
     const b = rows[cur].dataset, grid = dlg.querySelector('.peek__grid');
     shots = (b.imgs ? b.imgs.split('|') : b.img ? [b.img] : []).map(f => 'img/' + f);
-    if (b.tpl) { shots = []; grid.className = 'peek__grid list'; grid.replaceChildren(document.getElementById(b.tpl).content.cloneNode(true)); dlg.querySelector('.peek p').textContent = b.desc || ''; dlg.querySelector('.peek__in').scrollTop = 0; requestAnimationFrame(snavUpdate); return; }
+    if (b.tpl) { dlg.querySelector('.peek__ext').hidden = true; shots = []; grid.className = 'peek__grid list'; grid.replaceChildren(document.getElementById(b.tpl).content.cloneNode(true)); dlg.querySelector('.peek p').textContent = b.desc || ''; dlg.querySelector('.peek__in').scrollTop = 0; requestAnimationFrame(snavUpdate); return; }
     grid.className = 'peek__grid' + (shots.length === 1 ? ' one' : ' slide');
     grid.style.setProperty('--ar', b.ar || (b.kind === 'phone' ? .462 : 1.6));
     grid.replaceChildren(...shots.map((src, k) => {
@@ -451,6 +453,7 @@ document.querySelectorAll('.h2').forEach(h => {
       btn.append(im); btn.addEventListener('click', () => view(k)); return btn;
     }));
     dlg.querySelector('.peek p').textContent = b.desc || '';
+    const ext = dlg.querySelector('.peek__ext'); ext.hidden = !b.link; if (b.link) { ext.href = b.link; ext.textContent = b.linkText || b.link; }
     dlg.querySelector('.peek__in').scrollTop = 0;
     grid.scrollLeft = 0; requestAnimationFrame(snavUpdate);
   };
