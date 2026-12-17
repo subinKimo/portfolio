@@ -241,7 +241,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   // ---------- sound: Space Lo-Fi, notification and synthesized effects ----------
   // browsers only start audio after a tap or key press, so it waits for the first one
   const snd = (() => {
-    let ctx, out, hum, noise, music, on = true;
+    let ctx, out, hum, noise, music, on = false;
     // the music bed and the alert sound (made for this intro), fetched at once and decoded once sound may start
     const files = {}, bufs = {};
     ['space-lo-fi', 'new-applicant'].forEach(n => { files[n] = fetch(`audio/${n}.mp3`).then(r => r.arrayBuffer()).catch(() => null); });
@@ -254,7 +254,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       // Match the live preview's 7% level after the shared output gain.
       music.gain.setTargetAtTime(.07 / out.gain.value, ctx.currentTime, 1.2);
     });
-    try { on = localStorage.getItem('introSound') !== '0'; } catch (e) {}
+    try { on = localStorage.getItem('introSound') === '1'; } catch (e) {}
     const btn = $('sound');
     const label = () => { btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.querySelector('span').textContent = on ? 'Sound on' : 'Sound off'; };
     const make = () => {
