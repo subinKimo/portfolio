@@ -235,7 +235,7 @@ function start() {
   fly.add(mesh); tilt.add(fly); out.add(tilt); scene.add(out);
 
 
-  let visW = 1, visH = 1, scale = 1;
+  let visW = 1, visH = 1, scale = 1, G = .22;
   const size = () => {
     const w = hero.clientWidth, h = hero.clientHeight;
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2, Math.sqrt(MAXPX / Math.max(1, w * h))));
@@ -243,7 +243,12 @@ function start() {
     camera.aspect = w / h; camera.updateProjectionMatrix();
     visH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     visW = visH * camera.aspect;
-    scale = Math.min(1.45, visW * .84 / PW, visH * .72 / PH);
+    // the opened poster at its biggest (fully grown, before the crease) keeps clear of the menu above
+    // and leaves about 11% each side, so on phones it no longer runs off the edges
+    const bar = document.querySelector('.bar'), top = (bar ? bar.offsetHeight : 80) + 12;
+    const fit = Math.min(visW * .78 / PW, visH * Math.max(.5, 1 - 2 * top / h) / PH);
+    scale = Math.min(1.45, visW * .84 / PW, visH * .72 / PH, fit);
+    G = Math.max(0, Math.min(.22, fit / scale - 1));
     tilt.scale.setScalar(scale);
   };
   size();
@@ -307,6 +312,9 @@ function start() {
     fly.scale.setScalar(1 - (1 - sf) * air);
   };
   placeFly();
+  // the plane starts out of view, so the browser only built its shader the moment it first flew in:
+  // a 3-4 s freeze on a first visit. Build it now, in the background where the browser allows it.
+  renderer.compileAsync?.(scene, camera).catch(() => {});
   // nothing on screen at first but space: the plane waits out of view until the scroll
   // the hint fades in with CSS: a gsap fade-in here made the scroll fade-out below read opacity 0
   // as its start, so the hint never went away
@@ -385,7 +393,7 @@ function start() {
     out.rotation.x = -st.c * .35 * calm;
     // aim at the top lines of type while closing in, then fly through them
     out.position.set(0, st.c * .25 * calm - k * 1.3 * tilt.scale.x, k * 9.6);
-    out.scale.setScalar((1 + grow.g * .22) * (1 - st.c * .1 * calm));
+    out.scale.setScalar((1 + grow.g * G) * (1 - st.c * .1 * calm));
     tilt.rotation.y += ((ptr.x * .3) - tilt.rotation.y) * .06;
     tilt.rotation.x += ((ptr.y * .2) - tilt.rotation.x) * .06;
     tilt.position.set((Math.random() - .5) * kick * .08, (Math.random() - .5) * kick * .08, -kick * .15);

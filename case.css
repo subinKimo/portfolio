@@ -282,3 +282,8 @@ main{overflow-x:clip}
 .slide-nav button:hover,.slide-nav button:focus-visible{border-color:var(--lime);color:var(--lime)}
 .slide-nav button:disabled{opacity:.25;cursor:default;border-color:var(--line);color:#fff}
 @media (max-width:860px){.shots.slide{gap:12px}.shots.slide>.zoom{width:82vw}.shots.slide>.zoom.tall{width:42vw}}
+/* a next-project name wider than the screen slides to its end and back */
+.next strong.slide{width:max-content;animation:nextSlide var(--dur,6s) ease-in-out infinite alternate}
+.next:hover strong.slide{transform:none}
+@keyframes nextSlide{0%,15%{transform:translateX(0)}85%,100%{transform:translateX(var(--over))}}
+@media (prefers-reduced-motion:reduce){.next strong.slide{animation:none;white-space:normal;width:auto}}

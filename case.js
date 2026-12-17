@@ -70,3 +70,16 @@
     update();
   });
 })();
+
+// next project: a name too long for a small screen slides slowly to show its end, then back
+(() => {
+  const a = document.querySelector('.next'), s = a && a.querySelector('strong');
+  if (!s) return;
+  const fit = () => {
+    s.classList.remove('slide'); s.style.removeProperty('--over');
+    const cs = getComputedStyle(a), room = a.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const over = s.scrollWidth - room;
+    if (over > 2) { s.style.setProperty('--over', -(over + 8) + 'px'); s.style.setProperty('--dur', Math.max(4, over / 30) + 's'); s.classList.add('slide'); }
+  };
+  addEventListener('resize', fit); document.fonts.ready.then(fit); fit();
+})();
