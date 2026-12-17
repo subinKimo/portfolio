@@ -314,9 +314,9 @@ function start() {
 
   // scroll: it flies to the centre, opens into the poster, then creases a little
   const st = { c: 0 };
-  // long pinned story: loop-the-loop flight → unfold → grow → slight crease → hold
+  // pinned story, about half its old length (visitors found the 380% flight slow): loop-the-loop flight → unfold → grow → slight crease → hold
   const dive = { k: 0 }, grow = { g: 0 };
-  gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: '+=380%', pin: true, scrub: .8 } })
+  gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: '+=200%', pin: true, scrub: .8 } })
     .to(f, { s: 1, duration: .62, ease: 'none' }, 0)
     .to(u.uPlane, { value: 0, duration: .12, ease: 'power2.inOut' }, .6)
     .to(grow, { g: 1, duration: .1, ease: 'power2.out' }, .7)
@@ -363,7 +363,11 @@ function start() {
   const ptr = { x: 0, y: 0 };
   addEventListener('pointermove', e => { ptr.x = e.clientX / innerWidth - .5; ptr.y = e.clientY / innerHeight - .5; });
 
+  // nothing is drawn once the hero has scrolled away: it kept the phone's GPU busy down at Contact
+  let heroOn = true;
+  new IntersectionObserver(e => { heroOn = e[0].isIntersecting; }).observe(hero);
   gsap.ticker.add((t, dt) => {
+    if (!heroOn) { lastY = scrollY; return; }
     u.uTime.value = t;
     // stars drift toward us; a scroll gives them a burst of speed
     const dy = Math.abs(scrollY - lastY); lastY = scrollY;

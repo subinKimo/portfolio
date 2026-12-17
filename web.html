@@ -375,7 +375,7 @@ if(!noT)(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
-<script type="module" src="paper.js?v=12171810"></script>
+<script type="module" src="paper.js?v=12172010"></script>
 <script type="module" src="space.js?v=12171900"></script>
 <script>
 (() => {
@@ -487,7 +487,7 @@ document.querySelectorAll('.h2').forEach(h => {
   rows.forEach((b, i) => b.addEventListener('click', () => { opener = b; show(i); dlg.showModal(); lock(true); moveCursor(true); }));
   const close = () => {
     if (!dlg.open || dlg.classList.contains('closing')) return;
-    const done = () => { dlg.classList.remove('closing'); dlg.close(); lock(false); moveCursor(false); opener?.focus({ preventScroll: true }); };
+    const done = () => { vw.hidden = true; dlg.classList.remove('closing'); dlg.close(); lock(false); moveCursor(false); opener?.focus({ preventScroll: true }); };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
     dlg.classList.add('closing'); setTimeout(done, 280);
   };

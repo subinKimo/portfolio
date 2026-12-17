@@ -314,7 +314,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   const move = (name, ms, curve = ease) => new Promise(done => {
     const id = ++moveId;
     shot = name;
-    const a = cam, b = shots[name]();
+    const a = cam; let b = shots[name]();
     // after the list is up, only scale it: laying it out again at a new width let the px font limits
     // (clamp) change the text's size against the screen, so the list seemed to shrink a little
     if (name !== 'into' && name !== 'frame') size(b.w);
@@ -322,6 +322,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     const t0 = performance.now();
     const step = now => {
       if (id !== moveId) return done();
+      // the target is read again each frame: a phone turned, or its address bar moving, mid-move
+      // left the camera aimed at the old screen size
+      b = shots[name]();
       const k = curve(Math.min(1, (now - t0) / ms)), m = n => a[n] + (b[n] - a[n]) * k;
       cam = {x: m('x'), y: m('y'), w: a.w * Math.pow(b.w / a.w, k), o2: m('o2'), o3: m('o3')};
       draw(cam);
@@ -391,7 +394,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   const img = layers[0].querySelector('img');
   // decode all three pictures first, so the first cross-fade does not stall on a decode
   const ready = () => Promise.all(layers.map(l => l.querySelector('img').decode().catch(() => {}))).then(begin);
-  img.complete ? ready() : img.addEventListener('load', ready, {once: true});
+  // a picture that fails to load still lets the intro start (the alert and the list need no picture)
+  if (img.complete) ready(); else { img.addEventListener('load', ready, {once: true}); img.addEventListener('error', ready, {once: true}); }
 })();
 </script>
 </body>
