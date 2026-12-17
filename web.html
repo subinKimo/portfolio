@@ -109,6 +109,47 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 .ai__run span{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute2);padding-right:3em}
 .ai__run span::before{content:"✦ ";color:var(--lime)}
 @keyframes airun{to{transform:translateX(-50%)}}
+.ai__intro{font-family:var(--wide);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(20px,2.2vw,36px);line-height:1.15;color:#F3F2EE;max-width:900px;word-break:keep-all;margin-top:clamp(36px,4vw,60px)}
+.ai__kpi{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,32px);margin-top:clamp(36px,4vw,60px)}
+.ai__kpi li{border-top:1px solid var(--lime);padding-top:18px}
+.ai__kpi strong{display:block;font-family:var(--wide);font-weight:800;font-size:clamp(26px,2.9vw,48px);line-height:1;letter-spacing:-.02em;color:var(--lime);white-space:nowrap}
+.ai__kpi span{display:block;margin-top:14px;font:700 12px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute2)}
+.ai__ops{margin-top:0}
+.ai__ops summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid var(--line2)}
+.ai__ops summary::-webkit-details-marker{display:none}
+.ai__ops summary span{font:700 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
+.ai__ops summary em{font-style:normal;font:700 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#BDBDB8;display:flex;align-items:center;gap:10px}
+.ai__ops summary em::after{content:"+";font:400 24px/1 var(--mono);color:var(--lime);transition:transform .3s}
+.ai__ops[open] summary em::after{transform:rotate(45deg)}
+.ai__ops summary:hover em{color:#F3F2EE}
+.ai__ops .ai__sum{padding-top:22px}
+.ai__ops .ai__list{border-top:0}
+.ai__ops .ai__kpi{margin-top:36px}
+.ai__kpi strong u{text-decoration:none;color:#3A3A38}
+.ai__split{margin:clamp(40px,4vw,64px) 0 0;border-top:1px solid var(--line2);padding-top:22px}
+.ai__split figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font:700 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute2)}
+.ai__split figcaption b{font-family:var(--wide);font-weight:800;font-size:clamp(20px,2vw,32px);letter-spacing:-.01em;color:var(--lime)}
+.ai__seg{display:flex;gap:4px;height:clamp(56px,6vw,88px);margin-top:18px}
+.ai__seg i{flex:var(--f) 1 0;min-width:22px;position:relative;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.ai__seg i:nth-child(1){background:var(--lime);transition-delay:.1s}
+.ai__seg i:nth-child(2){background:repeating-linear-gradient(-45deg,var(--lime) 0 6px,#000 6px 10px);transition-delay:.25s}
+.ai__seg i:nth-child(3){background:#F3F2EE;transition-delay:.4s}
+.ai__seg i:nth-child(4){background:repeating-linear-gradient(-45deg,#F3F2EE 0 6px,#000 6px 10px);transition-delay:.55s}
+.ai__seg i:nth-child(5){background:none;box-shadow:inset 0 0 0 1px var(--lime);transition-delay:.7s}
+.ai__seg em{position:absolute;left:8px;top:8px;font:700 11px/1 var(--mono);font-style:normal;color:#000;background:inherit}
+.ai__seg i:nth-child(2) em,.ai__seg i:nth-child(4) em{background:#000;color:#F3F2EE;padding:3px 4px;left:6px;top:6px}
+.ai__seg i:nth-child(5) em{color:var(--lime);left:5px}
+.ai__ops[open] .ai__seg i{transform:scaleX(1)}
+.ai__key{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:16px;font:700 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute2)}
+.ai__key li{display:flex;gap:8px;align-items:baseline}
+.ai__key em{font-style:normal;color:var(--lime)}
+.ai__key b{color:#F3F2EE}
+@media (prefers-reduced-motion:reduce){.ai__seg i{transition:none;transform:none}}
+.ai__sum{font-size:15px;line-height:1.7;color:#BDBDB8;max-width:900px;word-break:keep-all;padding:0 0 22px}
+.ai__group{font:700 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--lime);margin-top:clamp(56px,6vw,96px);padding-bottom:16px}
+.ai__more{font-size:16px;line-height:1.7;color:#BDBDB8;padding:clamp(22px,2.6vw,36px) 0;border-bottom:1px solid var(--line2);word-break:keep-all}
+.ai__note{font-size:12px;line-height:1.4;color:var(--mute2);margin-top:16px}
+@media (max-width:860px){.ai__kpi{grid-template-columns:1fr}.ai__kpi strong{font-size:8.6vw}}
 .ai__list{list-style:none;border-top:1px solid var(--line2)}
 .ai__list li{display:grid;grid-template-columns:clamp(54px,6vw,100px) minmax(0,6fr) minmax(0,5fr);gap:clamp(14px,2.4vw,40px);align-items:baseline;padding:clamp(26px,3vw,44px) 0;border-bottom:1px solid var(--line2);transition:padding .3s}
 .ai__list b{font:700 12px/1.4 var(--mono);letter-spacing:.04em;color:var(--mute2)}
@@ -355,13 +396,39 @@ if(!noT)(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(
     <h2 class="h2" id="how-h">AI at work</h2>
     <div class="ai__run" aria-hidden="true"><div><span>Claude Code</span><span>Codex</span><span>ChatGPT</span><span>Gemini</span><span>Python</span><span>Selenium</span><span>Claude Code</span><span>Codex</span><span>ChatGPT</span><span>Gemini</span><span>Python</span><span>Selenium</span><span>Claude Code</span><span>Codex</span><span>ChatGPT</span><span>Gemini</span><span>Python</span><span>Selenium</span><span>Claude Code</span><span>Codex</span><span>ChatGPT</span><span>Gemini</span><span>Python</span><span>Selenium</span></div></div>
     <p class="sr">쓰는 도구: Claude Code, Codex, ChatGPT, Gemini, Python, Selenium</p>
-    <ol class="ai__list">
-      <li><b>01</b><strong>Typo check</strong><p>국가별 다국어 문구의 오타를 AI가 먼저 걸러 내는 검수 툴을 만들었습니다.</p></li>
-      <li><b>02</b><strong>Locale sync</strong><p>국가별 번역 문구를 사이트에 일괄 반영하는 Python 스크립트를 만들었습니다.</p></li>
-      <li><b>03</b><strong>Jira request</strong><p>요청서를 작성하면 Jira 이슈가 자동으로 생성되도록 연결했습니다.</p></li>
-      <li><b>04</b><strong>QA automation</strong><p>반복하던 QA를 AI와 Python으로 자동화했습니다.</p></li>
-      <li><b>05</b><strong>Design guide</strong><p>LG Seller Lounge 디자인 가이드를 AI와 함께 다시 정리했습니다.</p></li>
-    </ol>
+      
+      <ol class="ai__list">
+        <li><b>01</b><strong>Screen spec</strong><p>화면정의서 182장을 Figma로 현행화, 쪽 번호·화면 목록·링크·대조표 자동 정리</p></li>
+        <li><b>02</b><strong>Figma rebuild</strong><p>운영 중인 사이트 화면을 Figma MCP로 편집 가능한 레이어로 재구성</p></li>
+        <li><b>03</b><strong>Typo check</strong><p>배너와 다국어 문구의 오탈자를 AI가 먼저 걸러 내는 검수 툴</p></li>
+        <li><b>04</b><strong>Locale sync</strong><p>국가별 번역 문구를 사이트에 일괄 반영하는 Python 스크립트</p></li>
+        <li><b>05</b><strong>Design request</strong><p>담당자마다 제각각이던 디자인 요청을 하나의 양식으로 통일</p></li>
+      </ol>
+      <details class="ai__ops">
+        <summary><span>Operations &amp; QA</span><em>View results</em></summary>
+      <ul class="ai__kpi">
+        <li><strong><u>900+ →</u> 100</strong><span>Apps waiting for review, cleared to one day’s intake within a month</span></li>
+        <li><strong>11h / day</strong><span>Manual work saved per day, at about 100 new apps a day</span></li>
+        <li><strong><u>600 →</u> 2,700</strong><span>Apps passed on to functional testing once the first QA backlog cleared</span></li>
+      </ul>
+      <figure class="ai__split" aria-label="Time saved per day: Pre-test 283 min, Final reject 210 min, Schedule 100 min, 1:1 inquiry 60+ min, Jira 20 min">
+        <figcaption><span>Time saved / day</span><b>673 min ≈ 11h</b></figcaption>
+        <div class="ai__seg" aria-hidden="true">
+          <i style="--f:283"><em>01</em></i><i style="--f:210"><em>02</em></i><i style="--f:100"><em>03</em></i><i style="--f:60"><em>04</em></i><i style="--f:20"><em>05</em></i>
+        </div>
+        <ol class="ai__key" aria-hidden="true">
+          <li><em>01</em>Pre-test<b>283</b></li><li><em>02</em>Final reject<b>210</b></li><li><em>03</em>Schedule<b>100</b></li><li><em>04</em>1:1 inquiry<b>60+</b></li><li><em>05</em>Jira<b>20</b></li>
+        </ol>
+      </figure>
+     <ol class="ai__list" start="6">
+        <li><b>06</b><strong>Pre-test</strong><p>앱 등록 사전 검수, 앱당 3분 → 10초, 하루 약 4시간 43분 단축</p></li>
+        <li><b>07</b><strong>Final reject</strong><p>최종 반려 처리, 하루 약 70건(신규 앱 승인률 약 30%), 3시간 30분 단축</p></li>
+        <li><b>08</b><strong>Schedule</strong><p>검수 일정 등록, 하루 1시간 40분 단축</p></li>
+        <li><b>09</b><strong>1:1 inquiry</strong><p>하루 50~60건 중 약 절반, AI가 답변 초안을 엑셀로 정리하고 담당자가 확인 후 발송</p></li>
+      </ol>
+      <p class="ai__more">외 운영·QA 자동화 20건 이상 (앱 배포·노출 처리, 이슈 자동 등록, 메신저 알림, 데이터 정리 등)</p>
+        <p class="ai__note">수치는 현업 담당자 확인 기준</p>
+      </details>
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-h">
