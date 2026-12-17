@@ -299,7 +299,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   const move = (name, ms, curve = ease) => new Promise(done => {
     shot = name;
     const a = cam, b = shots[name]();
-    if (name !== 'into') size(b.w);
+    // after the list is up, only scale it: laying it out again at a new width let the px font limits
+    // (clamp) change the text's size against the screen, so the list seemed to shrink a little
+    if (name !== 'into' && name !== 'frame') size(b.w);
     if (still || !ms) { cam = b; draw(cam); return done(); }
     const t0 = performance.now();
     const step = now => {
