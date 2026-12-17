@@ -12,11 +12,11 @@
 <meta property="og:title" content="Kim Subin — UX/UI Designer">
 <meta property="og:description" content="Portfolio of Kim Subin, a UX/UI designer who plans, designs and publishes apps and websites.">
 <meta property="og:url" content="https://subinkimo.github.io/portfolio/web.html">
-<meta property="og:image" content="https://subinkimo.github.io/portfolio/img/og.jpg?v=2">
+<meta property="og:image" content="https://subinkimo.github.io/portfolio/img/og-intro.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://subinkimo.github.io/portfolio/img/og.jpg?v=2">
+<meta name="twitter:image" content="https://subinkimo.github.io/portfolio/img/og-intro.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="fonts/pretendard/pretendard.css">
@@ -55,8 +55,9 @@ a{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.bgfx .grain{animation:none}}
 #paper{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
 .poster-still{position:absolute;left:50%;top:50%;height:66%;transform:translate(-50%,-48%);box-shadow:0 40px 80px -20px rgba(0,0,0,.7);z-index:1}
-.hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:12px;letter-spacing:.14em;color:var(--soft);z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px}
-.hint i{width:1px;height:34px;background:linear-gradient(#9A9CA3,transparent);animation:drip 2.4s ease-in-out infinite}
+/* scroll hint: in the middle of the empty first screen, so nobody waits for something to happen */
+.hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 14px/1 "Space Mono",ui-monospace,monospace;letter-spacing:.24em;padding-left:.24em;color:#D4FF2A;z-index:5;display:flex;flex-direction:column;align-items:center;gap:14px;pointer-events:none}
+.hint i{width:1px;height:48px;background:linear-gradient(#D4FF2A,transparent);animation:drip 2.4s ease-in-out infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* ── body: same black as the hero, lime as the one accent, flat colour only ── */
@@ -275,7 +276,7 @@ if(!noT)(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(
       <div class="corner r">APP / WEB<br>UX/UI</div>
     </div>
     <canvas id="paper" aria-hidden="true"></canvas>
-    <div class="hint" aria-hidden="true">SCROLL<i></i></div>
+    <div class="hint" aria-hidden="true">SCROLL DOWN<i></i></div>
   </section>
 
   <section id="work" aria-labelledby="work-h">
