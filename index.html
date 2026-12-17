@@ -238,20 +238,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wideView = () => innerWidth / innerHeight > 1.15;
 
-  // ---------- sound: tiny chip sounds made in the browser, no files ----------
+  // ---------- sound: Space Lo-Fi, notification and synthesized effects ----------
   // browsers only start audio after a tap or key press, so it waits for the first one
   const snd = (() => {
     let ctx, out, hum, noise, music, on = true;
     // the music bed and the alert sound (made for this intro), fetched at once and decoded once sound may start
     const files = {}, bufs = {};
-    ['night-shift', 'new-applicant'].forEach(n => { files[n] = fetch(`audio/${n}.mp3`).then(r => r.arrayBuffer()).catch(() => null); });
+    ['space-lo-fi', 'new-applicant'].forEach(n => { files[n] = fetch(`audio/${n}.mp3`).then(r => r.arrayBuffer()).catch(() => null); });
     const decode = n => files[n].then(ab => ab && (bufs[n] || (bufs[n] = new Promise(ok => ctx.decodeAudioData(ab.slice(0), ok, () => ok(null)))))).catch(() => null);
-    const bed = () => decode('night-shift').then(buf => {
+    const bed = () => decode('space-lo-fi').then(buf => {
       if (!buf || music || !ctx) return;
       const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true;
       music = ctx.createGain(); music.gain.value = 0;
       s.connect(music).connect(out); s.start();
-      music.gain.setTargetAtTime(.22, ctx.currentTime, 1.2);   // fades in under the room tone and the alert
+      // Match the live preview's 3% level after the shared output gain.
+      music.gain.setTargetAtTime(.03 / out.gain.value, ctx.currentTime, 1.2);
     });
     try { on = localStorage.getItem('introSound') !== '0'; } catch (e) {}
     const btn = $('sound');
