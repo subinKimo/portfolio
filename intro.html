@@ -7,12 +7,12 @@
 <meta name="description" content="A new application just landed on the recruiter's screen. Portfolio of Kim Subin, UX/UI designer.">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="fonts/pretendard/pretendard.css">
 <link rel="preload" as="image" href="img/intro/scene-1.webp">
 <link rel="prefetch" href="img/intro/scene-2.webp"><link rel="prefetch" href="img/intro/scene-3.webp"><link rel="prefetch" href="web.html">
 <style>
-:root{--lime:#D4FF2A;--paper:#F3F2EE;--mute:#8C8C88;--mono:"Space Mono",monospace;--text:"Pretendard Variable",Pretendard,system-ui,sans-serif}
+:root{--lime:#D4FF2A;--paper:#F3F2EE;--mute:#8C8C88;--mono:"VT323",monospace;--pix:"Silkscreen",monospace;--text:"Space Grotesk","Pretendard Variable",Pretendard,system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#000;color:var(--paper);font-family:var(--text);overflow:hidden;-webkit-font-smoothing:antialiased;word-break:keep-all}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .glow{text-shadow:-.12em 0 rgba(255,60,90,.35),.12em 0 rgba(60,200,255,.3),0 0 .6em rgba(212,255,42,.25)}
 
 .desk{position:absolute;inset:0;transition:opacity .4s}
-.desk__bar{display:flex;justify-content:space-between;padding:1.4cqw 2.2cqw;font:700 clamp(5px,1.25cqw,12px)/1 var(--mono);letter-spacing:.06em;color:rgba(243,242,238,.3);text-transform:uppercase}
+.desk__bar{display:flex;justify-content:space-between;padding:1.4cqw 2.2cqw;font:400 clamp(8px,1.8cqw,17px)/1 var(--mono);letter-spacing:.08em;color:rgba(243,242,238,.34);text-transform:uppercase}
 .toast{position:absolute;right:3cqw;bottom:2cqw;width:clamp(120px,31cqw,340px);display:flex;gap:1.6cqw;align-items:center;padding:1.6cqw 1.9cqw;background:var(--lime);color:#0A0A0A;text-align:left;box-shadow:0 0 5cqw rgba(212,255,42,.45),.5cqw .5cqw 0 #0A0A0A;transform:translateY(60%);opacity:0;clip-path:inset(0 0 100% 0)}
 .toast.on{animation:toastIn .5s steps(6) forwards}
 @keyframes toastIn{to{transform:none;opacity:1;clip-path:inset(0)}}
@@ -50,24 +50,25 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .toast:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
 .toast svg{flex:none;width:clamp(12px,3.6cqw,34px);height:auto;animation:bob 1.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translate(2px,-2px) rotate(-6deg)}}
-.toast small{display:block;font:700 clamp(5px,1.05cqw,11px)/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.6}
-.toast b{display:block;font-weight:800;font-size:clamp(7px,1.8cqw,17px);line-height:1.3;margin-top:.3cqw}
-.toast em{display:block;font-style:normal;font-size:clamp(6px,1.35cqw,13px);line-height:1.3;opacity:.75}
+.toast small{display:block;font:400 clamp(8px,1.55cqw,15px)/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.toast b{display:block;font:700 clamp(7px,1.65cqw,16px)/1.25 var(--pix);letter-spacing:-.01em;margin-top:.5cqw}
+.toast em{display:block;font-style:normal;font-weight:500;font-size:clamp(6px,1.3cqw,13px);line-height:1.3;opacity:.75;margin-top:.2cqw}
 
 .ats{position:absolute;inset:0;display:flex;flex-direction:column;padding:3cqw 3.6cqw;opacity:0;visibility:hidden}
 .ats.on{visibility:visible;animation:boot .55s steps(5) forwards}
 @keyframes boot{0%{opacity:0;clip-path:inset(49% 0 49% 0)}40%{opacity:1;clip-path:inset(49% 0 49% 0)}100%{opacity:1;clip-path:inset(0)}}
 .ats__top{display:flex;justify-content:space-between;align-items:baseline;gap:2cqw;border-bottom:1px dashed #34343A;padding-bottom:1.6cqw}
-.ats__top small{font:700 clamp(8px,1.15cqw,12px)/1.3 var(--mono);letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
-.ats h1{font-size:clamp(15px,3.2cqw,34px);font-weight:800;letter-spacing:-.01em;margin-top:.5cqw}
-.ats__count{font:700 clamp(8px,1.15cqw,12px)/1 var(--mono);letter-spacing:.06em;color:var(--lime);white-space:nowrap;animation:blink 1s steps(1) infinite}
+.ats__top small{font:400 clamp(11px,1.65cqw,17px)/1.1 var(--mono);letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.ats h1{font:700 clamp(17px,4.2cqw,46px)/1 var(--pix);letter-spacing:-.02em;margin-top:.8cqw;color:var(--lime);text-shadow:0 0 1.6cqw rgba(212,255,42,.45),.25cqw 0 0 rgba(255,60,120,.35),-.25cqw 0 0 rgba(60,200,255,.35)}
+.ats__count{font:400 clamp(11px,1.65cqw,17px)/1 var(--mono);letter-spacing:.08em;color:var(--lime);white-space:nowrap;animation:blink 1s steps(1) infinite}
 .ats ol{list-style:none;margin-top:.8cqw;flex:1;overflow:hidden}
 .ats li{border-bottom:1px solid #222226}
-.row{width:100%;display:grid;grid-template-columns:1fr auto auto;gap:2.4cqw;align-items:center;padding:1.4cqw .9cqw 1.4cqw 2.6cqw;text-align:left;font-size:clamp(11px,1.6cqw,16px)}
+.row{width:100%;display:grid;grid-template-columns:1fr auto auto;gap:2.4cqw;align-items:center;padding:1.4cqw .9cqw 1.4cqw 2.6cqw;text-align:left;font-family:var(--mono);font-size:clamp(15px,2.3cqw,24px)}
 .row__name{display:flex;align-items:center;gap:1.2cqw;min-width:0}
-.row__name em{font-style:normal;color:var(--mute);font-size:.85em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row__meta{color:var(--mute);font:700 .75em/1 var(--mono);letter-spacing:.04em;white-space:nowrap}
-.tag{font:700 clamp(8px,1cqw,11px)/1 var(--mono);letter-spacing:.06em;padding:.55em .8em;border:1px solid #3A3A3E;color:var(--mute);white-space:nowrap}
+.row__name strong{font:700 .72em/1 var(--pix);letter-spacing:0;white-space:nowrap}
+.row__name em{font-style:normal;color:var(--mute);font-size:.9em;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row__meta{color:var(--mute);font:400 .9em/1 var(--mono);letter-spacing:.06em;white-space:nowrap}
+.tag{font:400 clamp(11px,1.45cqw,15px)/1 var(--mono);letter-spacing:.08em;padding:.55em .8em;border:1px solid #3A3A3E;color:var(--mute);white-space:nowrap}
 .row--me{position:relative;background:rgba(212,255,42,.08);cursor:pointer;transition:background .2s}
 .row--me::before{content:"▶";position:absolute;left:.8cqw;color:var(--lime);font-size:.7em;animation:blink 1s steps(1) infinite}
 .row--me .tag{background:var(--lime);border-color:var(--lime);color:#0A0A0A}
@@ -78,15 +79,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .row--me.picked em,.row--me.picked .row__meta{color:#0A0A0A}
 .row--me.picked .tag{background:#0A0A0A;color:var(--lime)}
 .row--dim{opacity:.4}
-.ats__hint{font:700 clamp(8px,1.05cqw,11px)/1.3 var(--mono);letter-spacing:.06em;color:var(--mute);text-transform:uppercase;margin-top:1cqw}
-@container (max-width:520px){.row__meta--date,.ats__hint,.ats li:nth-child(n+4){display:none}.row{grid-template-columns:1fr auto;padding:1.9cqw 1.2cqw 1.9cqw 3.4cqw}.ats{padding:3.4cqw 5cqw}}
+.ats__hint{font:400 clamp(11px,1.55cqw,16px)/1.2 var(--mono);letter-spacing:.08em;color:var(--mute);text-transform:uppercase;margin-top:1cqw}
+@container (max-width:520px){.row__meta--date,.ats__hint,.ats li:nth-child(n+4){display:none}.row{grid-template-columns:1fr auto;padding:1.9cqw 1.2cqw 1.9cqw 4.8cqw}.ats{padding:3.4cqw 5cqw}}
 @keyframes blink{50%{opacity:0}}
 
 /* CRT switching on, right before the site */
 .crt{position:absolute;inset:0;z-index:7;background:#000;opacity:0;pointer-events:none}
 .crt i{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#F8FFE0;box-shadow:0 0 18px var(--lime),0 0 40px var(--lime);transform:scaleX(0)}
-.crt.on{opacity:1;transition:opacity .15s}
-.crt.on i{animation:crt .7s cubic-bezier(.7,0,.3,1) forwards}
+.crt.on{opacity:1;transition:opacity .5s}
 @keyframes crt{0%{transform:scaleX(0)}45%{transform:scaleX(1);height:2px;opacity:1}75%{height:100%;top:0;margin-top:0;opacity:.9}100%{height:100%;top:0;margin-top:0;opacity:0;transform:scaleX(1)}}
 
 /* ---------- film on top of everything ---------- */
@@ -105,7 +105,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .bars{position:fixed;inset:0;z-index:9;pointer-events:none;opacity:0;background:linear-gradient(transparent 22%,rgba(212,255,42,.5) 22% 22.6%,transparent 22.6% 61%,rgba(243,242,238,.45) 61% 61.4%,transparent 61.4% 78%,rgba(212,255,42,.35) 78% 79.5%,transparent 79.5%)}
 
 /* ---------- camcorder chrome ---------- */
-.skip{position:fixed;top:max(14px,env(safe-area-inset-top));right:16px;z-index:11;font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(243,242,238,.72);padding:12px 8px;text-decoration:none}
+.skip{position:fixed;top:max(14px,env(safe-area-inset-top));right:16px;z-index:11;font:400 18px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(243,242,238,.72);padding:12px 8px;text-decoration:none}
 .skip span{display:inline-block;transition:transform .25s}
 .skip:hover{color:var(--lime)}.skip:hover span{transform:translateX(3px)}
 .skip:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
@@ -126,7 +126,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="desk__bar"><span>Recruit OS</span><span id="clock2">23:41</span></div>
     <button class="toast" id="toast" type="button" aria-label="Open the new application alert">
       <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M1 13 31 1 24 27 15 18 26 6 11 16z" fill="#0A0A0A"/><path d="M11 16 13 26 15 18" fill="#0A0A0A" opacity=".55"/></svg>
-      <span><small>New application</small><b>You have a new applicant</b><em>UX/UI Designer · Kim Subin</em></span>
+      <span><small>New application</small><b>You have a new applicant</b></span>
     </button>
   </div>
 
@@ -136,7 +136,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <span class="ats__count">● NEW 1</span>
     </div>
     <ol>
-      <li><button class="row row--me" id="me" type="button"><span class="row__name"><strong>Kim Subin</strong><em>UX/UI Designer · 10 yrs</em></span><span class="row__meta row__meta--date" id="today">TODAY</span><span class="tag">NEW</span></button></li>
+      <li><button class="row row--me" id="me" type="button"><span class="row__name"><strong>Kim Subin</strong><em>UX/UI Designer</em></span><span class="row__meta row__meta--date" id="today">TODAY</span><span class="tag">NEW</span></button></li>
       <li class="row row--dim"><span class="row__name"><strong>J. L●●</strong><em>UI Designer</em></span><span class="row__meta row__meta--date">-3D</span><span class="tag">IN REVIEW</span></li>
       <li class="row row--dim"><span class="row__name"><strong>M. P●●</strong><em>Product Designer</em></span><span class="row__meta row__meta--date">-5D</span><span class="tag">REVIEWED</span></li>
       <li class="row row--dim"><span class="row__name"><strong>S. C●●</strong><em>UX Designer</em></span><span class="row__meta row__meta--date">-7D</span><span class="tag">REVIEWED</span></li>
@@ -144,7 +144,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <p class="ats__hint">▶ Open the new application</p>
   </section>
 
-  <div class="crt" id="crt"><i></i></div>
+  <div class="crt" id="crt"></div>
 </main>
 
 <div class="fx" aria-hidden="true"><div class="grain"></div><div class="lines"></div><div class="track"></div><div class="vig"></div></div>
@@ -221,7 +221,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   let stage = 0;
   const openList = async () => {
     if (stage !== 1) return; stage = 2;
-    cut();
     $('desk').style.opacity = 0;
     await move('desk', 1500);
     screen.classList.remove('shoulder');
@@ -232,10 +231,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     if (stage !== 2) return; stage = 3;
     $('me').classList.add('picked');
     await wait(380);
-    cut();
     await move('frame', 1100);
     $('crt').classList.add('on');
-    await wait(520);
+    await wait(300);
     await move('into', 700, t => t * t * t);
     location.replace('web.html');
   };
