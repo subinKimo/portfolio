@@ -112,10 +112,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .skip span{display:inline-block;transition:transform .25s}
 .skip:hover{color:var(--lime)}.skip:hover span{transform:translateX(3px)}
 .skip:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
-.sub{position:fixed;left:50%;bottom:max(64px,calc(env(safe-area-inset-bottom) + 48px));transform:translateX(-50%);z-index:10;width:max-content;max-width:min(90vw,640px);text-align:center;font-size:clamp(15px,1.6vw,20px);font-weight:600;line-height:1.5;color:var(--paper);text-shadow:0 2px 0 #000,0 0 14px rgba(0,0,0,.9)}
-.sub:empty{display:none}
-.sub .caret{display:inline-block;width:.5em;height:1.05em;margin-left:2px;vertical-align:-.15em;background:var(--lime);animation:blink .8s steps(1) infinite}
-@media (max-width:600px){.hud--bl,.hud--br{display:none}.sub{bottom:max(40px,calc(env(safe-area-inset-bottom) + 28px))}}
+@media (max-width:600px){.hud--bl,.hud--br{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.toast,.ats.on{opacity:1;transform:none;clip-path:none}}
 </style>
 </head>
@@ -157,7 +154,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="crt" id="crt"><i></i></div>
 </main>
 
-<p class="sub" id="sub" aria-live="polite"></p>
 <div class="fx" aria-hidden="true"><div class="grain"></div><div class="lines"></div><div class="track"></div><div class="vig"></div></div>
 <div class="bars" aria-hidden="true"></div>
 
@@ -236,33 +232,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   tick(); setInterval(tick, 1000 / 30);
   const n = new Date(); $('today').textContent = `${String(n.getFullYear()).slice(2)}.${pad(n.getMonth() + 1)}.${pad(n.getDate())}`;
 
-  // subtitles, typed
-  const sub = $('sub');
-  let typing = 0;
-  const type = async text => {
-    const id = ++typing;
-    if (still) { sub.textContent = text; return; }
-    for (let i = 1; i <= text.length; i++) {
-      if (id !== typing) return;
-      sub.textContent = text.slice(0, i); sub.insertAdjacentHTML('beforeend', '<span class="caret"></span>');
-      await new Promise(r => setTimeout(r, 55));
-    }
-  };
-  const clearSub = () => { typing++; sub.textContent = ''; };
-
   let stage = 0;
   const openList = async () => {
     if (stage !== 1) return; stage = 2;
-    clearSub(); cut();
+    cut();
     $('desk').style.opacity = 0;
     await move('desk', 1500);
     $('ats').classList.add('on');
     $('me').focus({preventScroll: true});
-    type('…경력 10년, UX/UI.');
   };
   const openMe = async () => {
     if (stage !== 2) return; stage = 3;
-    clearSub();
     $('me').classList.add('picked');
     await wait(380);
     cut();
@@ -281,13 +261,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   const begin = async () => {
     $('stage').classList.add('on'); screen.classList.add('on');
     move('push', 5200, t => t);
-    await wait(900);
-    await type('오늘 들어온 지원서만 마흔여덟 통째.');
-    await wait(1100);
+    await wait(1800);
     $('toast').classList.add('on'); stage = 1;
-    await type('…또 왔네.');
-    await wait(1200);
-    if (stage === 1) type('알림을 눌러 보세요');
   };
   const img = layers[0].querySelector('img');
   img.complete ? begin() : img.addEventListener('load', begin, {once: true});
