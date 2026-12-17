@@ -46,6 +46,7 @@ a{color:inherit;text-decoration:none}
 .points li{padding:20px 0;border-bottom:1px solid var(--line)}
 .points b{display:block;font-size:17px;font-weight:700}
 .points span{display:block;font-size:15px;line-height:1.7;color:var(--mute);margin-top:6px}
+.points li.key{grid-column:1/-1}.points li.key b{color:var(--lime);font-size:20px}.points li.key span{color:#BDBDB8;font-size:16px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 
 /* sideways gallery, pinned on wide screens */
