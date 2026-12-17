@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>New application — Kim Subin</title>
-<meta name="description" content="채용담당자의 모니터에 새 지원서가 도착했습니다. UX/UI 디자이너 김수빈의 포트폴리오.">
+<meta name="description" content="A new application just landed on the recruiter's screen. Portfolio of Kim Subin, UX/UI designer.">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&display=swap" rel="stylesheet">
@@ -33,6 +33,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- the monitor: real HTML on top of the drawn screen ---------- */
 .screen{position:fixed;left:0;top:0;container-type:inline-size;overflow:hidden;background:#111113;border-radius:2px;opacity:0;transition:opacity .9s ease;animation:hum 4s ease-in-out infinite}
 .screen.on{opacity:1}
+/* the recruiter's shoulder sits in front of the drawn screen in picture 1 */
+.screen.shoulder{clip-path:polygon(0 0,100% 0,100% 100%,7.9% 100%,7.3% 97.5%,6.6% 95.4%,5.1% 94%,3.7% 92.6%,2.2% 91.4%,0 90.5%)}
 @keyframes hum{50%{box-shadow:0 0 3cqw rgba(212,255,42,.10)}}
 .screen::before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;animation:flick .12s steps(2) infinite}
 .screen::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;box-shadow:inset 0 0 6cqw rgba(0,0,0,.85);background:radial-gradient(120% 90% at 80% 100%,rgba(212,255,42,.06),transparent 60%)}
@@ -119,25 +121,25 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="layer" id="l3" style="opacity:0"><img src="img/intro/scene-3.webp" alt="" width="2720" height="1530"></div>
 </div>
 
-<main class="screen" id="screen" aria-label="채용담당자의 모니터">
+<main class="screen shoulder" id="screen" aria-label="Recruiter's monitor">
   <div class="desk" id="desk">
     <div class="desk__bar"><span>Recruit OS</span><span id="clock2">23:41</span></div>
-    <button class="toast" id="toast" type="button" aria-label="새로운 지원 알림 열기">
+    <button class="toast" id="toast" type="button" aria-label="Open the new application alert">
       <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M1 13 31 1 24 27 15 18 26 6 11 16z" fill="#0A0A0A"/><path d="M11 16 13 26 15 18" fill="#0A0A0A" opacity=".55"/></svg>
-      <span><small>New application</small><b>새로운 지원이 있습니다</b><em>UX/UI 디자이너 · 김수빈</em></span>
+      <span><small>New application</small><b>You have a new applicant</b><em>UX/UI Designer · Kim Subin</em></span>
     </button>
   </div>
 
   <section class="ats" id="ats" aria-labelledby="ats-h">
     <div class="ats__top">
-      <div><small>Recruit OS / UX·UI Designer</small><h1 id="ats-h" class="glow">지원 현황</h1></div>
+      <div><small>Recruit OS / UX·UI Designer</small><h1 id="ats-h" class="glow">Applicants</h1></div>
       <span class="ats__count">● NEW 1</span>
     </div>
     <ol>
-      <li><button class="row row--me" id="me" type="button"><span class="row__name"><strong>김수빈</strong><em>UX/UI 디자이너 · 10년</em></span><span class="row__meta row__meta--date" id="today">TODAY</span><span class="tag">NEW</span></button></li>
-      <li class="row row--dim"><span class="row__name"><strong>이○○</strong><em>UI 디자이너</em></span><span class="row__meta row__meta--date">-3D</span><span class="tag">검토 중</span></li>
-      <li class="row row--dim"><span class="row__name"><strong>박○○</strong><em>프로덕트 디자이너</em></span><span class="row__meta row__meta--date">-5D</span><span class="tag">검토 완료</span></li>
-      <li class="row row--dim"><span class="row__name"><strong>최○○</strong><em>UX 디자이너</em></span><span class="row__meta row__meta--date">-7D</span><span class="tag">검토 완료</span></li>
+      <li><button class="row row--me" id="me" type="button"><span class="row__name"><strong>Kim Subin</strong><em>UX/UI Designer · 10 yrs</em></span><span class="row__meta row__meta--date" id="today">TODAY</span><span class="tag">NEW</span></button></li>
+      <li class="row row--dim"><span class="row__name"><strong>J. L●●</strong><em>UI Designer</em></span><span class="row__meta row__meta--date">-3D</span><span class="tag">IN REVIEW</span></li>
+      <li class="row row--dim"><span class="row__name"><strong>M. P●●</strong><em>Product Designer</em></span><span class="row__meta row__meta--date">-5D</span><span class="tag">REVIEWED</span></li>
+      <li class="row row--dim"><span class="row__name"><strong>S. C●●</strong><em>UX Designer</em></span><span class="row__meta row__meta--date">-7D</span><span class="tag">REVIEWED</span></li>
     </ol>
     <p class="ats__hint">▶ Open the new application</p>
   </section>
@@ -222,6 +224,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     cut();
     $('desk').style.opacity = 0;
     await move('desk', 1500);
+    screen.classList.remove('shoulder');
     $('ats').classList.add('on');
     $('me').focus({preventScroll: true});
   };
