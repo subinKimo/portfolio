@@ -249,6 +249,10 @@ function start() {
     const fit = Math.min(visW * .78 / PW, visH * Math.max(.5, 1 - 2 * top / h) / PH);
     scale = Math.min(1.45, visW * .84 / PW, visH * .72 / PH, fit);
     G = Math.max(0, Math.min(.22, fit / scale - 1));
+    // tall phones: the screen is much taller than the poster, so when the hero scrolls away the empty
+    // starfield under it is long; let the work section come up over most of that empty part
+    const posterPx = PH * scale * (1 + G) / visH * h;
+    document.documentElement.style.setProperty('--pull', (h > w * 1.3 ? Math.max(0, Math.round((h - posterPx) / 2 - 56)) : 0) + 'px');
     tilt.scale.setScalar(scale);
   };
   size();
