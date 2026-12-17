@@ -22,7 +22,9 @@
 <link rel="stylesheet" href="case.css?v=1216900000">
 <script src="transition.js?v=1215190254"></script>
 <script>
-(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","ztyh14kay5");
+/* ?me=1 once on my own phone or PC: that browser stops being counted (?me=0 undoes it) */
+var noT;try{if(/[?&]me=1/.test(location.search))localStorage.setItem('noTrack','1');if(/[?&]me=0/.test(location.search))localStorage.removeItem('noTrack');noT=localStorage.getItem('noTrack')}catch(e){}
+if(!noT)(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","ztyh14kay5");
 </script>
 </head>
 <body>
