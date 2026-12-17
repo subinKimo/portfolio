@@ -118,7 +118,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .skip:hover{color:var(--lime)}.skip:hover span{transform:translateX(3px)}
 .skip:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 /* phones: the fine scanlines and moving grain shimmer on dense screens, so keep it calm */
-@media (max-width:820px),(pointer:coarse){.fx .grain{animation:none;opacity:.09;inset:0}.fx .lines{background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 5px)}.screen::before{animation:none;mix-blend-mode:normal;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,transparent 2px 5px)}.screen{animation:none}.lamp,.ats__count,.row--me::before{animation:none}.steam,.lamp{display:none}.toast{box-shadow:.5cqw .5cqw 0 #0A0A0A}.toast svg{animation:none}.toast.on{animation-timing-function:ease-out}.ats.on{animation-timing-function:ease-out}}
+@media (max-width:820px),(pointer:coarse){.fx .grain{animation:none;opacity:.09;inset:0}.fx .lines{background:repeating-linear-gradient(0deg,rgba(0,0,0,.1) 0 1px,transparent 1px 4px)}.screen::before{display:none}.screen{animation:none}.lamp,.ats__count,.row--me::before{animation:none}.steam,.lamp{display:none}.toast{box-shadow:.5cqw .5cqw 0 #0A0A0A}.toast svg{animation:none}.toast.on{animation-timing-function:ease-out}.ats.on{animation-timing-function:ease-out}}
 @media (max-width:820px),(pointer:coarse){.layer{--f:.5}}
 /* tall screens: the pictures are wider than tall, so their top and bottom edges show; fade them into the black */
 @media (max-aspect-ratio:115/100){.layer img{-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}}
