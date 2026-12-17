@@ -314,7 +314,9 @@ function start() {
   placeFly();
   // the plane starts out of view, so the browser only built its shader the moment it first flew in:
   // a 3-4 s freeze on a first visit. Build it now, in the background where the browser allows it.
-  renderer.compileAsync?.(scene, camera).catch(() => {});
+  // until it is ready the plane is simply not drawn (it is still off screen at first), so nothing waits on it
+  let planeReady = !renderer.compileAsync;
+  renderer.compileAsync?.(scene, camera).then(() => { planeReady = true; }, () => { planeReady = true; });
   // nothing on screen at first but space: the plane waits out of view until the scroll
   // the hint fades in with CSS: a gsap fade-in here made the scroll fade-out below read opacity 0
   // as its start, so the hint never went away
@@ -340,6 +342,11 @@ function start() {
   const pickMat = new THREE.ShaderMaterial({ uniforms: u, side: THREE.DoubleSide, vertexShader: mat.vertexShader,
     fragmentShader: 'varying vec2 vP; void main(){ gl_FragColor = vec4(vP, 1., 1.); }' });
   const pickRT = new THREE.WebGLRenderTarget(1, 1, { type: THREE.FloatType }), px = new Float32Array(4);
+  // build the pick shader and the shooting-star lines now too, so the first click or star doesn't stall
+  if (renderer.compileAsync) {
+    mesh.material = pickMat; renderer.compileAsync(out, camera, scene).catch(() => {}); mesh.material = mat;
+    shots.forEach(o => { o.l.visible = true; }); renderer.compileAsync(scene, camera).catch(() => {}); shots.forEach(o => { o.l.visible = false; });
+  }
   const pick = (cx, cy) => {
     const r = cv.getBoundingClientRect(), x = cx - r.left, y = cy - r.top;
     if (x < 0 || y < 0 || x > r.width || y > r.height) return null;
@@ -386,7 +393,7 @@ function start() {
     for (let i = 2; i < pa.length; i += 3) { pa[i] += v; if (pa[i] > -1) pa[i] -= 40; }
     sg2.attributes.position.needsUpdate = true;
     stars.rotation.z = t * .01 + ptr.x * .05; stars.rotation.x = ptr.y * .04;
-    f.t = t; placeFly(); tickHits(Math.min(dt / 1000, .05));
+    f.t = t; placeFly(); mesh.visible = planeReady; tickHits(Math.min(dt / 1000, .05));
     u.uCrumple.value = st.c * .26;
     const k = dive.k, calm = 1 - Math.min(k * 2, 1);
     out.rotation.z = -st.c * .12 * calm;
