@@ -18,7 +18,7 @@ html,body{height:100%;background:#000;color:var(--paper);font-family:var(--text)
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* the illustration, moved by the camera */
-.scene{position:fixed;left:0;top:0;width:1672px;height:941px;transform-origin:0 0;will-change:transform;opacity:0;transition:opacity 1.2s ease}
+.scene{position:fixed;left:0;top:0;width:2000px;height:1125px;transform-origin:0 0;will-change:transform;opacity:0;transition:opacity 1.2s ease}
 .scene.on{opacity:1}
 .scene::after{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(#000,transparent 14%,transparent 86%,#000),linear-gradient(90deg,#000,transparent 10%,transparent 90%,#000)}
 .scene img{display:block;width:100%;height:100%;-webkit-mask:radial-gradient(130% 120% at 54% 45%,#000 55%,transparent 100%);mask:radial-gradient(130% 120% at 54% 45%,#000 55%,transparent 100%)}
@@ -87,7 +87,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <body>
 <a class="skip" href="web.html">Skip intro <span aria-hidden="true">→</span></a>
 
-<div class="scene" id="scene" aria-hidden="true"><img src="img/intro/office-1.webp" alt="" width="1672" height="941"></div>
+<div class="scene" id="scene" aria-hidden="true"><img src="img/intro/office-1.webp" alt="" width="2000" height="1125"></div>
 
 <main class="screen" id="screen" aria-label="채용담당자의 모니터">
   <div class="desk" id="desk">
@@ -119,8 +119,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <script>
 (() => {
-  const IW = 1672, IH = 941;
-  const SCR = {x: 571, y: 245, w: 672, h: 323};          // the drawn screen, in picture pixels
+  const IW = 2000, IH = 1125;
+  const SCR = {x: 684, y: 294, w: 802, h: 385};          // the drawn screen, in picture pixels
   const scene = document.getElementById('scene'), screen = document.getElementById('screen');
   const $ = id => document.getElementById(id);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -133,8 +133,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   };
   const shots = {
     wide: () => innerWidth / innerHeight > 1.2
-      ? {cx: 860, cy: 470, s: Math.max(innerWidth / IW, innerHeight / IH) * 1.02}
-      : fit({x: 530, y: 120, w: 740, h: 700}, 1, 'contain'),
+      ? {cx: 1029, cy: 562, s: Math.max(innerWidth / IW, innerHeight / IH) * 1.02}
+      : fit({x: 634, y: 144, w: 885, h: 837}, 1, 'contain'),
     push: () => { const c = shots.wide(); return {cx: c.cx + (SCR.x + SCR.w / 2 - c.cx) * .12, cy: c.cy + (SCR.y + SCR.h / 2 - c.cy) * .12, s: c.s * 1.06}; },
     desk: () => fit(SCR, innerWidth < 700 ? 1.03 : 1.18, 'contain'),
     into: () => fit(SCR, 1, 'cover')
