@@ -138,7 +138,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* CRT switching on, right before the site */
 .crt{position:absolute;inset:0;z-index:7;background:#000;opacity:0;pointer-events:none}
 .crt i{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#F8FFE0;box-shadow:0 0 18px var(--lime),0 0 40px var(--lime);transform:scaleX(0)}
-.crt.on{opacity:1;transition:opacity .15s}
+.crt.on{opacity:1;transition:opacity .42s ease-in}
 .crt.on i{animation:crt .7s cubic-bezier(.7,0,.3,1) forwards}
 @keyframes crt{0%{transform:scaleX(0)}45%{transform:scaleX(1);height:2px;opacity:1}75%{height:100%;top:0;margin-top:0;opacity:.9}100%{height:100%;top:0;margin-top:0;opacity:0;transform:scaleX(1)}}
 
@@ -324,10 +324,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     wide: () => wideView() ? {...natural(0), o2: 0, o3: 0} : {x: innerWidth * .56, y: innerHeight * .45, w: innerWidth * .68, o2: 0, o3: 0},
     push: () => { const c = shots.wide(); return {...c, w: c.w * 1.05}; },
     desk: () => wideView() ? {...natural(1), o2: 1, o3: 0} : {x: innerWidth / 2, y: innerHeight * .47, w: innerWidth * .8, o2: 1, o3: 0},
-    // tall screens: picture 3 is the monitor alone, so switching to it made the whole room look smaller;
-    // stay in picture 2 and keep pushing in instead
-    frame: () => wideView() ? {...natural(2), o2: 1, o3: 1} : {x: innerWidth / 2, y: innerHeight * .48, w: innerWidth * .96, o2: 1, o3: 0},
-    into: () => ({x: innerWidth / 2, y: innerHeight / 2, w: Math.max(innerWidth, innerHeight * A) * 1.6, o2: 1, o3: wideView() ? 1 : 0})
+    // Keep the room in view until the camera reaches the monitor bezel.
+    into: () => ({x: innerWidth / 2, y: innerHeight / 2, w: Math.max(innerWidth, innerHeight * A) * 2.3, o2: 1, o3: wideView() ? 1 : 0})
   };
   let cam = shots.wide(), shot = 'wide';
 
@@ -371,7 +369,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     // the desk move lays the screen out only at its end: done at the start, the alert (still fading out)
     // was laid out at the bigger width, where its px size limits made it flash small on wide monitors
     const late = name === 'desk';
-    if (name !== 'into' && name !== 'frame' && !late) size(b.w);
+    if (name !== 'into' && !late) size(b.w);
     const end = () => { if (late && id === moveId) { size(b.w); draw(cam); } done(); };
     if (still || !ms) { cam = b; draw(cam); return end(); }
     const t0 = performance.now();
@@ -380,8 +378,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       // the target is read again each frame: a phone turned, or its address bar moving, mid-move
       // left the camera aimed at the old screen size
       b = shots[name]();
-      const k = curve(Math.min(1, (now - t0) / ms)), m = n => a[n] + (b[n] - a[n]) * k;
+      const t = Math.max(0, Math.min(1, (now - t0) / ms));
+      const k = curve(t), m = n => a[n] + (b[n] - a[n]) * k;
       cam = {x: m('x'), y: m('y'), w: a.w * Math.pow(b.w / a.w, k), o2: m('o2'), o3: m('o3')};
+      if (name === 'into') {
+        // Show the tight shot only when its edges are outside the viewport.
+        cam.o3 = wideView() ? ease(Math.max(0, Math.min(1, (cam.w / natural(2).w - .98) / .23))) : 0;
+        if (t >= .62 && !$('crt').classList.contains('on')) {
+          $('crt').classList.add('on');
+          snd.play('crt');
+          snd.play('into');
+        }
+      }
       draw(cam);
       now - t0 < ms ? requestAnimationFrame(step) : end();
     };
@@ -391,7 +399,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   const cut = () => { if (still) return; document.body.classList.remove('cut'); void document.body.offsetWidth; document.body.classList.add('cut'); setTimeout(() => document.body.classList.remove('cut'), 400); };
   // phones fire resize when the address bar or a browser prompt comes and goes: lay the list out again
   // only while it is not on screen, or its text jumps against the screen
-  addEventListener('resize', () => { F = small.matches ? .5 : 1; cam = shots[shot](); if (shot === 'wide' || shot === 'push') size(cam.w); draw(cam); });
+  addEventListener('resize', () => { F = small.matches ? .5 : 1; if (shot === 'into') return; cam = shots[shot](); if (shot === 'wide' || shot === 'push') size(cam.w); draw(cam); });
 
   // life in picture 1: windows going dark now and then, steam from the mug
   // Only the first two shots have open sky. Keep the window mullions clear.
@@ -466,12 +474,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   const openMe = async () => {
     if (stage !== 2) return; stage = 3;
     $('me').classList.add('picked'); snd.play('pick');
-    await wait(380);
-    await move('frame', 1100);
-    $('crt').classList.add('on'); snd.play('crt');
-    await wait(520);
-    snd.play('into');
-    await move('into', 700, t => t * t * t);
+    await wait(240);
+    // One uninterrupted accelerating move; the last 0.7s overlaps the CRT.
+    await move('into', 1850, t => t * t);
     location.replace('web.html');
   };
   $('toast').addEventListener('click', openList);
