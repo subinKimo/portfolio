@@ -15,8 +15,8 @@
 @font-face{font-family:"Space Grotesk";font-weight:300 700;font-display:swap;src:url(fonts/intro/spacegrotesk.woff2) format("woff2")}
 </style>
 <link rel="stylesheet" href="fonts/pretendard/pretendard.css">
-<link rel="preload" as="image" href="img/intro/scene-1.webp">
-<link rel="prefetch" href="img/intro/scene-2.webp"><link rel="prefetch" href="img/intro/scene-3.webp"><link rel="prefetch" href="web.html">
+<link rel="preload" as="image" href="img/intro/scene-1.webp" media="(min-width:821px) and (pointer:fine)"><link rel="preload" as="image" href="img/intro/scene-1-sm.webp" media="(max-width:820px),(pointer:coarse)">
+<link rel="prefetch" href="img/intro/scene-2.webp" media="(min-width:821px) and (pointer:fine)"><link rel="prefetch" href="img/intro/scene-3.webp" media="(min-width:821px) and (pointer:fine)"><link rel="prefetch" href="img/intro/scene-2-sm.webp" media="(max-width:820px),(pointer:coarse)"><link rel="prefetch" href="img/intro/scene-3-sm.webp" media="(max-width:820px),(pointer:coarse)"><link rel="prefetch" href="web.html">
 <style>
 :root{--lime:#D4FF2A;--paper:#F3F2EE;--mute:#8C8C88;--mono:"VT323",monospace;--pix:"Silkscreen",monospace;--text:"Space Grotesk","Pretendard Variable",Pretendard,system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- the three pictures, moved together by one camera ---------- */
 .stage{position:fixed;inset:0;opacity:0;transition:opacity 1.4s ease}
 .stage.on{opacity:1}
-.layer{position:absolute;left:0;top:0;width:2720px;height:1530px;transform-origin:0 0;will-change:transform,opacity}
+.layer{position:absolute;left:0;top:0;width:calc(2720px * var(--f,1));height:calc(1530px * var(--f,1));transform-origin:0 0;will-change:transform,opacity}
 .layer img{display:block;width:100%;height:100%}
 .layer::after{content:"";position:absolute;inset:-2px;pointer-events:none;background:linear-gradient(#000,transparent 13%,transparent 87%,#000),linear-gradient(90deg,#000,transparent 9%,transparent 91%,#000)}
 .lamp{position:absolute;background:#0B0B0D;opacity:0;animation:lamp var(--d) steps(1) var(--w) infinite}
@@ -102,8 +102,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .fx .grain{position:absolute;inset:-50%;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(4) infinite}
 @keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}100%{transform:translate(3%,3%)}}
 .fx .lines{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 4px)}
-.fx .track{position:absolute;left:0;right:0;height:9vh;top:-10vh;background:linear-gradient(transparent,rgba(243,242,238,.05) 40%,rgba(243,242,238,.09) 50%,transparent);animation:track 7s linear infinite}
-@keyframes track{0%{top:-10vh}55%,100%{top:110vh}}
+.fx .track{position:absolute;left:0;right:0;height:9vh;top:0;will-change:transform;background:linear-gradient(transparent,rgba(243,242,238,.05) 40%,rgba(243,242,238,.09) 50%,transparent);animation:track 7s linear infinite}
+@keyframes track{0%{transform:translateY(-10vh)}55%,100%{transform:translateY(110vh)}}
 .fx .vig{position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.65))}
 
 /* glitch cut between shots */
@@ -118,7 +118,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .skip:hover{color:var(--lime)}.skip:hover span{transform:translateX(3px)}
 .skip:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 /* phones: the fine scanlines and moving grain shimmer on dense screens, so keep it calm */
-@media (max-width:820px),(pointer:coarse){.fx .grain{animation:none;opacity:.05}.fx .lines,.fx .track,.screen::before{display:none}.screen{animation:none}.lamp,.ats__count,.row--me::before{animation:none}.steam{display:none}}
+@media (max-width:820px),(pointer:coarse){.fx .grain{animation:none;opacity:.09;inset:0}.fx .lines{background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 5px)}.screen::before{animation:none;mix-blend-mode:normal;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,transparent 2px 5px)}.screen{animation:none}.lamp,.ats__count,.row--me::before{animation:none}.steam,.lamp{display:none}.toast{box-shadow:.5cqw .5cqw 0 #0A0A0A}.toast svg{animation:none}.toast.on{animation-timing-function:ease-out}.ats.on{animation-timing-function:ease-out}}
+@media (max-width:820px),(pointer:coarse){.layer{--f:.5}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.toast,.ats.on{opacity:1;transform:none;clip-path:none}}
 </style>
 </head>
@@ -126,9 +127,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <a class="skip" href="web.html">Skip intro <span aria-hidden="true">→</span></a>
 
 <div class="stage" id="stage" aria-hidden="true">
-  <div class="layer" id="l1"><img src="img/intro/scene-1.webp" alt="" width="2720" height="1530"></div>
-  <div class="layer" id="l2" style="opacity:0"><img src="img/intro/scene-2.webp" alt="" width="2720" height="1530"></div>
-  <div class="layer" id="l3" style="opacity:0"><img src="img/intro/scene-3.webp" alt="" width="2720" height="1530"></div>
+  <div class="layer" id="l1"><picture><source media="(max-width:820px),(pointer:coarse)" srcset="img/intro/scene-1-sm.webp"><img src="img/intro/scene-1.webp" alt="" width="2720" height="1530"></picture></div>
+  <div class="layer" id="l2" style="opacity:0"><picture><source media="(max-width:820px),(pointer:coarse)" srcset="img/intro/scene-2-sm.webp"><img src="img/intro/scene-2.webp" alt="" width="2720" height="1530"></picture></div>
+  <div class="layer" id="l3" style="opacity:0"><picture><source media="(max-width:820px),(pointer:coarse)" srcset="img/intro/scene-3-sm.webp"><img src="img/intro/scene-3.webp" alt="" width="2720" height="1530"></picture></div>
 </div>
 
 <main class="screen shoulder" id="screen" aria-label="Recruiter's monitor">
@@ -172,6 +173,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   const A = SCR[0].w / SCR[0].h;
   const $ = id => document.getElementById(id);
   const layers = [$('l1'), $('l2'), $('l3')], screen = $('screen');
+  // layer size factor: half-size layers on phones (must match the --f media rule)
+  const F = matchMedia('(max-width:820px),(pointer:coarse)').matches ? .5 : 1;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wideView = () => innerWidth / innerHeight > 1.15;
 
@@ -190,7 +193,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   const draw = c => {
     layers.forEach((el, i) => {
       const s = SCR[i], k = c.w / s.w;
-      el.style.transform = `translate(${c.x - (s.x + s.w / 2) * k}px,${c.y - (s.y + s.h / 2) * k}px) scale(${k})`;
+      el.style.transform = `translate(${c.x - (s.x + s.w / 2) * k}px,${c.y - (s.y + s.h / 2) * k}px) scale(${k / F})`;
     });
     layers[1].style.opacity = c.o2; layers[2].style.opacity = c.o3;
     // the screen is laid out once per shot (size), then moved and scaled with a transform only:
@@ -266,7 +269,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     $('toast').classList.add('on'); stage = 1;
   };
   const img = layers[0].querySelector('img');
-  img.complete ? begin() : img.addEventListener('load', begin, {once: true});
+  // decode all three pictures first, so the first cross-fade does not stall on a decode
+  const ready = () => Promise.all(layers.map(l => l.querySelector('img').decode().catch(() => {}))).then(begin);
+  img.complete ? ready() : img.addEventListener('load', ready, {once: true});
 })();
 </script>
 </body>
