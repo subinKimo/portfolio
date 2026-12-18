@@ -256,6 +256,8 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 .step b{background:linear-gradient(90deg,var(--lime) calc(var(--fill) * 1%),transparent 0);-webkit-background-clip:text;background-clip:text}
 .contact h2{clip-path:inset(-20% -100vw 0 -20%);padding-bottom:.04em;white-space:nowrap}
 .contact h2 .cc{display:inline-block}
+.contact{container-type:inline-size}
+.contact h2{font-size:min(230px,calc(100cqw / 7.75))}
 @media (max-width:860px){.steps::before{display:none}}
 .peek p:empty{display:none}
 .peek__ext{display:inline-block;margin-top:14px;font:700 13px/1 var(--mono);letter-spacing:.06em;color:var(--lime);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}.peek__ext:hover{opacity:.75}.peek__ext[hidden]{display:none}
