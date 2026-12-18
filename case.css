@@ -333,3 +333,5 @@ main{overflow-x:clip}
 .dsimg[hidden]{display:none}
 .ds-more{all:unset;display:inline-flex;align-items:center;min-height:44px;margin-top:24px;font:700 14px var(--mono);letter-spacing:.04em;color:var(--ink);cursor:pointer;border-bottom:1px solid var(--line);transition:color .2s,border-color .2s}
 .ds-more:hover,.ds-more:focus-visible{color:var(--lime);border-color:var(--lime)}
+
+.ds-count{margin-top:24px;font:700 14px var(--mono);letter-spacing:.04em;color:var(--mute,#99998F)}

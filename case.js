@@ -99,22 +99,3 @@
   });
 })();
 
-// components: the first six show, the rest open from a button under the grid
-(() => {
-  document.querySelectorAll('.dsgrid').forEach(g => {
-    const rest = [...g.children].slice(6);
-    if (!rest.length) return;
-    const label = `+ ${rest.length} more components`;
-    rest.forEach(x => { x.hidden = true; });
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'ds-more'; b.textContent = label; b.setAttribute('aria-expanded', 'false');
-    g.after(b);
-    b.addEventListener('click', () => {
-      const open = b.getAttribute('aria-expanded') === 'true';
-      rest.forEach(x => { x.hidden = open; });
-      b.setAttribute('aria-expanded', String(!open));
-      b.textContent = open ? label : '− Show fewer';
-      if (open) g.scrollIntoView({ block: 'nearest' });
-    });
-  });
-})();
