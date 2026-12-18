@@ -83,3 +83,38 @@
   };
   addEventListener('resize', fit); document.fonts.ready.then(fit); fit();
 })();
+
+// foundations: each guide sheet sits under a title row that opens and closes it; the first starts open
+(() => {
+  document.querySelectorAll('.dsstack').forEach(st => {
+    st.classList.add('has-acc');
+    [...st.querySelectorAll(':scope > .dsimg')].forEach((pic, k) => {
+      const img = pic.querySelector('img');
+      const title = (img?.alt || '').replace(/\s*[가-힣][가-힣,\s]*$/, '').trim();
+      const d = document.createElement('details'); d.className = 'acc'; if (k === 0) d.open = true;
+      const s = document.createElement('summary');
+      s.innerHTML = '<span></span><i aria-hidden="true"></i>'; s.firstChild.textContent = title;
+      st.insertBefore(d, pic); d.append(s, pic);
+    });
+  });
+})();
+
+// components: the first six show, the rest open from a button under the grid
+(() => {
+  document.querySelectorAll('.dsgrid').forEach(g => {
+    const rest = [...g.children].slice(6);
+    if (!rest.length) return;
+    const label = `+ ${rest.length} more components`;
+    rest.forEach(x => { x.hidden = true; });
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ds-more'; b.textContent = label; b.setAttribute('aria-expanded', 'false');
+    g.after(b);
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') === 'true';
+      rest.forEach(x => { x.hidden = open; });
+      b.setAttribute('aria-expanded', String(!open));
+      b.textContent = open ? label : '− Show fewer';
+      if (open) g.scrollIntoView({ block: 'nearest' });
+    });
+  });
+})();
