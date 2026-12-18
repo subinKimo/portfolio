@@ -112,7 +112,7 @@ a{color:inherit;text-decoration:none}
   .cover .slot.shot{aspect-ratio:auto}.cover .slot.shot img{height:auto;object-fit:initial}
   .slot.shot picture{display:block}
 }
-main>.blk:last-child{padding-bottom:clamp(90px,11vw,160px)}
+main>.blk:last-of-type{padding-bottom:clamp(90px,11vw,160px)}
 
 /* screens as thumbnails; click to see one large */
 .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;margin-top:48px;align-items:start}
