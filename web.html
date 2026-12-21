@@ -164,6 +164,7 @@ section{padding:clamp(96px,12vw,170px) var(--pad)}
 .ai__list li:hover::after{transform:scaleX(1)}
 .ai__list b{transition:color .3s}
 .ai__list li:hover b{color:var(--lime)}
+.ai__own b,.ai__own a{color:var(--lime)}
 @media (max-width:760px){
   .ai__list li{grid-template-columns:1fr;gap:10px}
   .ai__list strong{font-size:5.6vw}
@@ -407,6 +408,7 @@ if(!noT)(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(
     <p class="sr">쓰는 도구: Claude Code, Codex, ChatGPT, Gemini, Python, Selenium</p>
       
       <ol class="ai__list">
+        <li class="ai__own"><b>PERSONAL</b><strong><a href="case-pyeolchim.html">Planning agent</a></strong><p>서비스 기획서 두 개, 508쪽을 쓰고 Figma에 그린 에이전트. <br>독서모임 393쪽은 직접 고친 장 없음</p></li>
         <li><b>01</b><strong>Screen spec</strong><p>화면정의서 182장을 Figma로 현행화, 쪽 번호·화면 목록·링크·대조표 자동 정리</p></li>
         <li><b>02</b><strong>Figma rebuild</strong><p>운영 중인 사이트 화면을 Figma MCP로 편집 가능한 레이어로 재구성</p></li>
         <li><b>03</b><strong>Typo check</strong><p>배너와 다국어 문구의 오탈자를 AI가 먼저 걸러 내는 검수 툴</p></li>
