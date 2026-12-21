@@ -30,6 +30,7 @@ AI 에이전트는 작업을 시작하기 전에 이 파일을 끝까지 읽습�
 | `case-seller.html` | 케이스 3: LG Seller Lounge |
 | `case-dodam.html` | 케이스 4: Dodam Harang(도담하랑) |
 | `case-mungsim.html` | 케이스 5: Mungsim(멍심) |
+| `case-agent.html`, `case-agent.css` | 기획 에이전트 소개 상세. 메인 AI at work의 PLANNING AGENT에서 열리고, 맨 아래 CLOSE로 돌아갑니다. |
 | `case.css`, `case.js` | 케이스 페이지 공통 스타일과 스크립트 |
 | `case-pyeolchim.css` | 펼침 케이스 전용 스타일(표, 여정 지도, 화면 목록) |
 | `paper.js` | Hero 종이비행기(Three.js, GSAP ScrollTrigger). 고정 구간은 `+=200%`입니다. |
@@ -105,12 +106,13 @@ AI 에이전트는 작업을 시작하기 전에 이 파일을 끝까지 읽습�
 - 확인된 숫자가 없는 효과는 결과로 쓰지 않고 설계 의도로 씁니다.
 - '노후된', '오래된'처럼 직설적인 표현은 피합니다. 예: '기업 홈페이지에 가까웠던'
 - 다른 사람을 깎아내리는 비교(예: '다른 디자이너와 달리')는 쓰지 않습니다.
-- AI 도구는 제품 이름 대신 'AI'라고 씁니다. 펼침 케이스만 예외로 Codex, Claude, Antigravity 이름을 그대로 둡니다.
+- AI 도구는 제품 이름 대신 'AI'라고 씁니다. 펼침 케이스와 기획 에이전트 상세만 예외로 Codex, Claude, Antigravity 이름을 그대로 둡니다.
 - 검수 의견으로 받은 수정 문구는 임의로 합치거나 줄이지 않습니다. 바꾼 곳이 있으면 보고합니다.
 
 ### 케이스별
 
 - **Pyeolchim:** Selected Work의 1번째 케이스입니다. 기간은 '2026'으로만 적습니다. My role 섹션은 넣지 않습니다. 책 표지와 비교한 서비스 이름은 그대로 둡니다. 실제 사용자 검증 전이므로 검증 기준을 결과처럼 쓰지 않습니다.
+- **Planning agent:** 개인 프로젝트로 표시합니다. '직접 고친 곳 없음' 같은 표현은 쓰지 않습니다. 문제와 규칙은 처음 보는 사람도 알 수 있는 말로 씁니다.
 - **LG Apps:** 고객지원을 통합한 이유는 '고객이 답을 기다리는 시간 단축'입니다. 운영 리소스 절감으로 쓰지 않습니다. 디자인 개편은 '기업 홈페이지 같던 화면을 앱스토어처럼'이 핵심입니다. 사이트는 2026.12에 오픈했습니다.
 - **Seller Lounge:** List & detail, Metadata Partner는 수빈님이 직접 한 작업입니다. 지우지 않습니다.
 - **Dodam Harang:** 기간은 '2023'으로만 적습니다. 월 단위 기간이나 고용 형태는 적지 않습니다. 서비스와 화면, 성과 숫자만 다루고 회사 사정 이야기는 넣지 않습니다. Results 숫자는 흰색, 성장 그래프는 마지막 막대만 라임색입니다.
@@ -137,7 +139,7 @@ AI 에이전트는 작업을 시작하기 전에 이 파일을 끝까지 읽습�
 
 ## 9. Figma와 사이트
 
-- 케이스 페이지의 기준은 Figma 포트폴리오 파일의 '사이트 ·' 페이지입니다(Pyeolchim, LG Apps, Seller Lounge, Dodam Harang, Mungsim, Archive).
+- 케이스 페이지의 기준은 Figma 포트폴리오 파일의 '사이트 ·' 페이지입니다(Pyeolchim, Planning agent, LG Apps, Seller Lounge, Dodam Harang, Mungsim, Archive).
 - 수정은 항상 Figma 먼저, 그다음 HTML입니다. 수빈님이 Figma 화면을 OK한 뒤에 HTML에 같은 문구와 구조를 반영합니다.
 - Figma 작업 전에는 로그인된 계정이 맞는지 확인합니다.
 
