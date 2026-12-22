@@ -349,3 +349,4 @@ main{overflow-x:clip}
 .points li.hl b{color:var(--lime);font-size:20px}.points li.hl span{color:#BDBDB8;font-size:16px}
 .growth__bars.m11{grid-template-columns:repeat(11,minmax(0,56px));justify-content:space-between}
 @media (max-width:600px){.growth__bars.m11 li:nth-child(even) span{display:none}}
+.points li.wide{grid-column:1/-1}
