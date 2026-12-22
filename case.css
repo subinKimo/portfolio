@@ -335,3 +335,17 @@ main{overflow-x:clip}
 .ds-more:hover,.ds-more:focus-visible{color:var(--lime);border-color:var(--lime)}
 
 .ds-count{margin-top:24px;font:700 14px var(--mono);letter-spacing:.04em;color:var(--mute,#99998F)}
+/* Seller Lounge: automated tasks */
+.tasks{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:clamp(40px,4vw,64px)}
+.tasks li{background:#0B0B0B;border:1px solid var(--line);border-radius:6px;padding:20px 20px 24px}
+.tasks em{display:block;font-style:normal;font-size:14px;font-weight:700;color:var(--lime)}
+.tasks b{display:block;font-size:18px;margin-top:10px}
+.tasks span{display:block;font-size:14px;line-height:1.6;color:var(--mute);margin-top:6px}
+.ds-nums2.ops-n{margin-top:clamp(40px,4vw,64px)}
+.ops-note{font-size:14px;color:var(--mute);margin-top:28px}
+@media (max-width:1080px){.tasks{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.tasks{gap:12px}.tasks li{padding:16px 16px 18px}.tasks li:last-child{grid-column:1/-1}}
+
+.points li.hl b{color:var(--lime);font-size:20px}.points li.hl span{color:#BDBDB8;font-size:16px}
+.growth__bars.m11{grid-template-columns:repeat(11,minmax(0,56px));justify-content:space-between}
+@media (max-width:600px){.growth__bars.m11 li:nth-child(even) span{display:none}}

@@ -23,6 +23,9 @@
 .rs td.sc{color:#BDBDB8}
 .rs .num{font-family:var(--wide);font-weight:800;font-size:22px}
 .rs .num.on{color:var(--lime)}
+.pn.dev{padding-top:28px;padding-bottom:30px;border-color:var(--lime);background:#000}
+.dev h3{font-size:clamp(20px,1.9vw,26px);line-height:1.4;margin-top:10px}
+.dev p{font-size:16px;line-height:1.75;color:#BDBDB8;margin-top:12px}
 .shots.sheets.two{grid-template-columns:1fr 1fr}
 .sheets.two .zoom img{aspect-ratio:1400/761}
 @media (max-width:1080px) and (min-width:861px){.ins p br,.hw dd b{display:none}.fl{padding:0 18px;font-size:12px}}

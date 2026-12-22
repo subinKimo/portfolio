@@ -26,10 +26,10 @@ AI 에이전트는 작업을 시작하기 전에 이 파일을 끝까지 읽습�
 | `web.html` | 메인 포트폴리오. 순서는 Hero(종이비행기) → Selected Work → Archive(`#more`) → AI at work(`#how`) → Contact입니다. |
 | `case-pyeolchim.html` | 케이스 1: Pyeolchim(펼침) |
 | `case-pyeolchim-full.html` | 펼침 원본 장표 전체 보기. 케이스 1의 `View full case study` 버튼으로 연결됩니다. |
-| `case-lgapps.html` | 케이스 2: LG Apps |
-| `case-seller.html` | 케이스 3: LG Seller Lounge |
+| `case-seller.html` | 케이스 2: LG Seller Lounge |
+| `case-lgapps.html` | 케이스 3: LG Apps |
 | `case-dodam.html` | 케이스 4: Dodam Harang(도담하랑) |
-| `case-mungsim.html` | 케이스 5: Mungsim(멍심) |
+| `case-mungsim.html` | Archive 11번: Mungsim(멍심). Archive 팝업의 링크로 열립니다. |
 | `case-agent.html`, `case-agent.css` | 기획 에이전트 소개 상세. 메인 AI at work의 PLANNING AGENT에서 열리고, 맨 아래 CLOSE로 돌아갑니다. |
 | `case.css`, `case.js` | 케이스 페이지 공통 스타일과 스크립트 |
 | `case-pyeolchim.css` | 펼침 케이스 전용 스타일(표, 여정 지도, 화면 목록) |
@@ -53,7 +53,7 @@ AI 에이전트는 작업을 시작하기 전에 이 파일을 끝까지 읽습�
   - `fonts.html`, `land-compare.html`, `life.html`
   - `img/ds/`, `img/lga/ds/`, `img/lga/ds-apps.png`, `img/lga/ds-banner.jpg`
   - `COLLAB.md`(로컬 협업 메모, `.git/info/exclude`에 등록됨)
-- 확인을 마친 수정은 main에 바로 커밋하고 푸시합니다. 보고할 때 커밋 id를 적습니다.
+- 커밋과 푸시는 항상 수빈님께 먼저 묻고, OK를 받은 뒤 main에 합니다. 보고할 때 커밋 id를 적습니다.
 - 단, 디자인이나 문구가 크게 바뀌는 수정은 먼저 캡처를 보여 주고 OK를 받은 뒤 올립니다.
 - 커밋 메시지는 영어로, 무엇을 바꿨는지 짧게 씁니다.
 
@@ -113,10 +113,10 @@ AI 에이전트는 작업을 시작하기 전에 이 파일을 끝까지 읽습�
 
 - **Pyeolchim:** Selected Work의 1번째 케이스입니다. 기간은 '2026'으로만 적습니다. My role 섹션은 넣지 않습니다. 책 표지와 비교한 서비스 이름은 그대로 둡니다. 실제 사용자 검증 전이므로 검증 기준을 결과처럼 쓰지 않습니다.
 - **Planning agent:** 개인 프로젝트로 표시합니다. '직접 고친 곳 없음' 같은 표현은 쓰지 않습니다. 문제와 규칙은 처음 보는 사람도 알 수 있는 말로 씁니다.
-- **LG Apps:** 고객지원을 통합한 이유는 '고객이 답을 기다리는 시간 단축'입니다. 운영 리소스 절감으로 쓰지 않습니다. 디자인 개편은 '기업 홈페이지 같던 화면을 앱스토어처럼'이 핵심입니다. 사이트는 2026.12에 오픈했습니다.
+- **LG Apps:** 고객지원을 통합한 이유는 '고객이 답을 기다리는 시간 단축'입니다. 운영 리소스 절감으로 쓰지 않습니다. 디자인 개편은 '기업 홈페이지 같던 화면을 앱스토어처럼'이 핵심입니다. 사이트는 2026.11에 오픈했습니다(1차 11월 초, 2차 11월 18일). 트래픽 실제 수치는 쓰지 않고 비율만 씁니다.
 - **Seller Lounge:** List & detail, Metadata Partner는 수빈님이 직접 한 작업입니다. 지우지 않습니다.
 - **Dodam Harang:** 기간은 '2023'으로만 적습니다. 월 단위 기간이나 고용 형태는 적지 않습니다. 서비스와 화면, 성과 숫자만 다루고 회사 사정 이야기는 넣지 않습니다. Results 숫자는 흰색, 성장 그래프는 마지막 막대만 라임색입니다.
-- **Mungsim:** 수빈님 역할은 'UX 설계 및 디자인'으로 씁니다. 기획을 했다고 쓰지 않습니다. Selected Work의 5번째 케이스입니다.
+- **Mungsim:** 수빈님 역할은 'UX 설계 및 디자인'으로 씁니다. 기획을 했다고 쓰지 않습니다. Selected Work가 아니라 Archive 11번에 둡니다.
 - **회사 내부 자료:** 공개되지 않은 내부 수치, 내부 계획, 협력사와 경쟁사 이름, 관리자 화면 이름은 쓰지 않습니다. 애매하면 쓰기 전에 묻습니다.
 
 ## 7. 개인 정보
